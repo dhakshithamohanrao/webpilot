@@ -54,15 +54,23 @@ class Redactor:
         ]
         self._names = names
 
+    def label(self, text: str) -> str:
+        """For labels of buttons and fields, which the language model often takes for names."""
+        return self._fixed(text)
+
     def text(self, text: str) -> str:
+        text = self._fixed(text)
+        if self._names:
+            for name in sorted(set(self._names(text)), key=len, reverse=True):
+                if not set(name) & set("[]\"'"):
+                    text = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", "[NAME]", text)
+        return text
+
+    def _fixed(self, text: str) -> str:
         for pattern in self._known:
             text = pattern.sub("[PERSONAL]", text)
         for label, pattern in _PATTERNS:
             text = pattern.sub(f"[{label}]", text)
-        if self._names:
-            for name in sorted(set(self._names(text)), key=len, reverse=True):
-                if "[" not in name and "]" not in name:
-                    text = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", "[NAME]", text)
         return text
 
     def data(self, value: Any) -> Any:

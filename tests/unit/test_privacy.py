@@ -44,6 +44,12 @@ def test_unknown_names_are_found_by_the_language_model() -> None:
     assert "Jonas" not in Redactor(names=finder).text("Mein Bruder Jonas Groß fährt auch mit.")
 
 
+def test_labels_keep_words_that_only_look_like_names() -> None:
+    redactor = Redactor(["Lena"], names=lambda _: ["Weiter"])
+    assert redactor.label('button "Weiter" Lena') == 'button "Weiter" [PERSONAL]'
+    assert redactor.text("Weiter") == "[NAME]"
+
+
 def test_the_profile_is_unreadable_on_disk(tmp_path: Path) -> None:
     path, key = tmp_path / "profile.enc", Fernet.generate_key().decode()
     Profile({"nachname": "Hoffmann"}).save(path, key)

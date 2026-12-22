@@ -99,6 +99,8 @@ class RunFolder:
         row = self._redactor.data(record.model_dump(mode="json", exclude={"input_hash", "at"}))
         # Hashes and ids look like numbers to the masking rules, so they go around it.
         row |= {
+            "action": row["action"] | {"kind": record.action.kind},
+            "target": self._redactor.label(record.target),
             "input_hash": record.input_hash,
             "at": record.at.isoformat(),
             "approval_id": record.approval_id,

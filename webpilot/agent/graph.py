@@ -249,7 +249,8 @@ def run_agent(
         usage = Usage()
         if check.outcome == "unsure" and time_left() > 0:
             expected = (
-                f"This goal has been fully reached: {state.goal}"
+                f"This goal has been fully reached: {state.goal}\n\n"
+                "WebPilot carried out and checked these steps:\n" + "\n".join(state.history())
                 if isinstance(action, Finish)
                 else f"This step has taken effect: {action.reason}"
             )

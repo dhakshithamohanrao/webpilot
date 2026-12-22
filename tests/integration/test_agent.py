@@ -98,6 +98,13 @@ def test_an_unconfirmed_finish_is_not_a_success(open_page: Open) -> None:
     assert "failed" in model.seen_history[1][0]
 
 
+def test_the_final_check_knows_what_was_done_before(open_page: Open) -> None:
+    model = ScriptedModel([always(WAIT), always(DONE)])
+    run_agent("Ziel", open_page("button.html"), model, gate=None)
+    assert "Ziel" in model.checks[-1]
+    assert "1. wait" in model.checks[-1]
+
+
 def test_a_click_without_visible_effect_is_judged_by_the_model(open_page: Open) -> None:
     model = ScriptedModel(
         [lambda p: Click(element_id=find(p, "Ohne"), reason="Knopf drücken"), always(DONE)]
