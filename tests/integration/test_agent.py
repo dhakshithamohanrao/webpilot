@@ -18,6 +18,7 @@ from webpilot.cli import main
 from webpilot.models.base import Usage
 from webpilot.models.scripted import ScriptedModel, find
 from webpilot.perception.page_state import PageState
+from webpilot.policy.gate import Gate
 
 WAIT = Wait(ms=0, reason="r")
 DONE = Finish(summary="fertig", success=True, reason="r")
@@ -28,8 +29,8 @@ def always(action: Action) -> Callable[[PageState], Action]:
 
 
 def test_a_german_form_is_filled_and_an_error_corrected(tmp_path: Path) -> None:
-    assert main(["demo", "--runs", str(tmp_path)]) == 0
-    (folder,) = tmp_path.iterdir()
+    assert main(["demo", "--trace", "--runs", str(tmp_path)]) == 0
+    (folder,) = (path for path in tmp_path.iterdir() if path.is_dir())
     steps = [json.loads(line) for line in (folder / "steps.jsonl").open(encoding="utf-8")]
     failed = [s for s in steps if s["check"]["outcome"] == "failed"]
     assert [s["check"]["detail"] for s in failed] == [
@@ -48,7 +49,7 @@ def test_the_demo_stops_before_submitting() -> None:
     url = demo.FORM.as_uri()
     with BrowserSession(Allowlist.for_start_url(url), key_delay_ms=0) as session:
         session.goto(url)
-        state = run_agent(demo.GOAL, session, demo.scripted_model())
+        state = run_agent(demo.GOAL, session, demo.scripted_model(), gate=Gate())
         assert state.status == "success"
         assert session.page.evaluate("window.submissions") is None
         assert "80331" in session.page.locator("#review").inner_text()
@@ -56,13 +57,13 @@ def test_the_demo_stops_before_submitting() -> None:
 
 def test_step_cap(open_page: Open) -> None:
     model = ScriptedModel(repeat(always(WAIT)))
-    state = run_agent("x", open_page("button.html"), model, caps=Caps(max_steps=3))
+    state = run_agent("x", open_page("button.html"), model, gate=None, caps=Caps(max_steps=3))
     assert (state.status, len(state.steps)) == ("step_cap", 3)
 
 
 def test_cost_cap(open_page: Open) -> None:
     model = ScriptedModel(repeat(always(WAIT)), usage=Usage(cost_usd=0.2))
-    state = run_agent("x", open_page("button.html"), model, caps=Caps(max_cost_usd=0.5))
+    state = run_agent("x", open_page("button.html"), model, gate=None, caps=Caps(max_cost_usd=0.5))
     assert (state.status, len(state.steps)) == ("cost_cap", 3)
     assert state.usage.cost_usd == pytest.approx(0.6)
 
@@ -73,6 +74,7 @@ def test_time_cap(open_page: Open) -> None:
         "x",
         open_page("button.html"),
         ScriptedModel(repeat(always(WAIT))),
+        gate=None,
         caps=Caps(max_seconds=200),
         clock=lambda: float(next(ticks)),
     )
@@ -82,13 +84,15 @@ def test_time_cap(open_page: Open) -> None:
 
 def test_repeating_the_same_failure_stops_the_run(open_page: Open) -> None:
     missing = Click(element_id=99, reason="r")
-    state = run_agent("x", open_page("button.html"), ScriptedModel(repeat(always(missing))))
+    state = run_agent(
+        "x", open_page("button.html"), ScriptedModel(repeat(always(missing))), gate=None
+    )
     assert (state.status, len(state.steps)) == ("stuck", 3)
 
 
 def test_an_unconfirmed_finish_is_not_a_success(open_page: Open) -> None:
     model = ScriptedModel([always(DONE), always(WAIT)], verdict=False)
-    state = run_agent("Ziel", open_page("button.html"), model)
+    state = run_agent("Ziel", open_page("button.html"), model, gate=None)
     assert state.status == "model_error"  # the script ran out: the loop went on
     assert "finish" in model.seen_history[1][0]
     assert "failed" in model.seen_history[1][0]
@@ -98,7 +102,7 @@ def test_a_click_without_visible_effect_is_judged_by_the_model(open_page: Open) 
     model = ScriptedModel(
         [lambda p: Click(element_id=find(p, "Ohne"), reason="Knopf drücken"), always(DONE)]
     )
-    state = run_agent("Ziel", open_page("button.html"), model)
+    state = run_agent("Ziel", open_page("button.html"), model, gate=None)
     assert state.steps[0].check.by == "model"
     assert "Knopf drücken" in model.checks[0]
 
@@ -106,7 +110,9 @@ def test_a_click_without_visible_effect_is_judged_by_the_model(open_page: Open) 
 def test_the_users_answer_reaches_the_model(open_page: Open) -> None:
     question = AskHuman(question="Welche PLZ?", reason="r")
     model = ScriptedModel([always(question), always(DONE)])
-    state = run_agent("x", open_page("button.html"), model, ask=lambda q: f"80331 zu {q}")
+    state = run_agent(
+        "x", open_page("button.html"), model, gate=None, ask=lambda q: f"80331 zu {q}"
+    )
     assert state.status == "success"
     assert "80331 zu Welche PLZ?" in model.seen_history[1][0]
 

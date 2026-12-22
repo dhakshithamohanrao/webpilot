@@ -73,12 +73,19 @@
     const secret = e.type === "password";
     out.push({
       id, tag: e.tagName.toLowerCase(), role: roleOf(e), name: labelOf(e),
+      text: clean(/^(submit|button|reset)$/.test(e.type || "") && e.tagName === "INPUT" ? e.value
+        : /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) ? "" : e.innerText),
+      input_type: e.tagName === "INPUT"
+        ? (/^cc-/.test(e.autocomplete || "") ? "payment" : e.type) : "",
+      submits: !!e.form && /^(submit|image)$/.test(e.type || ""),
       value: secret ? (e.value ? "(hidden)" : "")
         : e.tagName === "SELECT" ? clean(e.selectedOptions[0]?.textContent)
         : /^(checkbox|radio|submit|button|reset|file)$/.test(e.type || "") ? ""
         : clean(e.value ?? ""),
       checked: /^(checkbox|radio)$/.test(e.type || "") ? e.checked
         : e.hasAttribute("aria-checked") ? e.getAttribute("aria-checked") === "true" : null,
+      expanded: e.hasAttribute("aria-expanded") ? e.getAttribute("aria-expanded") === "true"
+        : e.tagName === "SUMMARY" ? !!e.parentElement?.open : null,
       options: e.tagName === "SELECT" ? [...e.options].slice(0, 60).map((o) => clean(o.textContent))
         : [],
       required: !!e.required || e.getAttribute("aria-required") === "true",

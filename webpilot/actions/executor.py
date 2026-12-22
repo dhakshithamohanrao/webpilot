@@ -32,6 +32,7 @@ from webpilot.actions.schema import (
     Wait,
 )
 from webpilot.perception.ax_tree import scan
+from webpilot.perception.elements import Box
 from webpilot.perception.page_state import PageState
 from webpilot.policy.allowlist import Allowlist
 
@@ -39,6 +40,24 @@ from webpilot.policy.allowlist import Allowlist
 _PICKER_TYPES = {"date", "time", "month", "week", "datetime-local", "color", "range"}
 # Used instead of Playwright's default folder on drive C: if it exists (see README).
 _LOCAL_BROWSERS = Path(__file__).parents[2] / ".cache" / "browsers"
+_READING = {"GET", "HEAD", "OPTIONS"}
+_TEXT_BOXES_JS = """() => {
+  const out = [];
+  const add = (text, r) => {
+    if (text.trim() && r.width && r.height && r.bottom > 0 && r.top < innerHeight)
+      out.push([text, r.x, r.y, r.width, r.height]);
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) add(node.data, r);
+  }
+  document.querySelectorAll("input, textarea").forEach((e) => {
+    if (!/^(checkbox|radio|hidden)$/.test(e.type)) add(e.value, e.getBoundingClientRect());
+  });
+  return out;
+}"""
 _GONE = ("not attached", "detached", "context was destroyed", "stale")
 
 
@@ -70,6 +89,9 @@ class BrowserSession:
         self._browser: Browser | None = None
         self._borrowed = page is not None
         self._page = page
+        self.guard_sending = False
+        """While True, pages can only send data during an action that `may_send`."""
+        self._may_send = False
         self.blocked: list[str] = []
 
     # --- lifecycle -----------------------------------------------------------------
@@ -129,8 +151,11 @@ class BrowserSession:
         self._page = page  # follow links that open a new tab
 
     def _filter(self, route: Route) -> None:
-        url = route.request.url
-        if self._allowlist.allows(url):
+        url, method = route.request.url, route.request.method
+        if self.guard_sending and not self._may_send and method not in _READING:
+            self.blocked.append(f"{method} {url}")
+            route.abort("aborted")  # leaves the page as it is
+        elif self._allowlist.allows(url):
             route.continue_()
         else:
             self.blocked.append(url)
@@ -177,14 +202,20 @@ class BrowserSession:
                 self.page.wait_for_timeout(300)
         raise AssertionError("unreachable")
 
+    def text_boxes(self) -> list[tuple[str, Box]]:
+        """Every piece of visible text with its place, for masking stored screenshots."""
+        found = self.page.evaluate(_TEXT_BOXES_JS)
+        return [(text, Box(x=x, y=y, width=w, height=h)) for text, x, y, w, h in found]
+
     def _settle(self) -> None:
         self.page.wait_for_load_state("domcontentloaded")
         self.page.wait_for_timeout(100)
 
     # --- acting --------------------------------------------------------------------
 
-    def execute(self, action: Action) -> ActionResult:
+    def execute(self, action: Action, *, may_send: bool = False) -> ActionResult:
         """Run one action. Problems come back as a result, so the agent can react."""
+        self._may_send = may_send
         for attempt in range(3):
             try:
                 result = self._perform(action)

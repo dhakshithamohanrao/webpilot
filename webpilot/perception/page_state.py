@@ -77,6 +77,8 @@ def _line(e: Element) -> str:
         bits.append("checked" if e.checked else "unchecked")
     elif e.is_field:
         bits.append(f'value="{e.value}"')
+    if e.expanded is not None:
+        bits.append("open" if e.expanded else "closed")
     if e.options:
         bits.append("options: " + " | ".join(e.options))
     flags = {

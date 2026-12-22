@@ -65,6 +65,7 @@ def run_task(
                 inner.goal_object[0]["text"],
                 session,
                 model,
+                gate=None,  # sealed practice pages, nothing can be sent
                 caps=CAPS,
                 recorder=recorder,
                 stop_when=lambda: bool(inner.page.evaluate("WOB_DONE_GLOBAL")),

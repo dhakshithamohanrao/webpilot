@@ -5,8 +5,10 @@ observe -> plan -> act -> observe -> verify -> plan ... -> finish
 
 from __future__ import annotations
 
+import hashlib
 import time
 from collections.abc import Callable
+from datetime import UTC, datetime
 from typing import Any, Protocol
 
 from langgraph.graph import END, START, StateGraph
@@ -16,15 +18,20 @@ from webpilot.actions.executor import ActionResult, BrowserSession
 from webpilot.actions.schema import Action, AskHuman, Click, Finish, Select, Type
 from webpilot.agent.state import AgentState, Caps, Status, StepRecord
 from webpilot.agent.verifier import Check, check_by_rules
+from webpilot.memory.profile import Profile, ProfileError
 from webpilot.models.base import ModelError, Proposal, Usage, VisionLLM
+from webpilot.perception.elements import Box, Element
 from webpilot.perception.page_state import PageState
 from webpilot.perception.set_of_marks import draw_marks
+from webpilot.policy.classifier import Decision
+from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Gate
 
 _SAME_FAILURE_LIMIT = 3
 
 
 class Recorder(Protocol):
-    def screenshot(self, step: int, png: bytes) -> None: ...
+    def screenshot(self, step: int, png: bytes, texts: list[tuple[str, Box]]) -> None: ...
+    def approval(self, step: int, approval: Approval) -> None: ...
     def step(self, record: StepRecord) -> None: ...
 
 
@@ -35,7 +42,12 @@ class _Pending(BaseModel):
     before: PageState
     usage: Usage
     started: float
+    input_hash: str = ""
     result: ActionResult | None = None
+    done: Action | None = None
+    """The action as carried out, with profile values filled in. Never stored."""
+    decision: Decision | None = None
+    approval: Approval | None = None
     answer: str | None = None
 
 
@@ -50,24 +62,35 @@ def run_agent(
     session: BrowserSession,
     model: VisionLLM,
     *,
+    gate: Gate | None,
+    approve: Approver | None = None,
+    profile: Profile | None = None,
     caps: Caps | None = None,
     ask: Callable[[str], str] | None = None,
     recorder: Recorder | None = None,
     stop_when: Callable[[], bool] | None = None,
     clock: Callable[[], float] = time.monotonic,
 ) -> AgentState:
-    """Work on `goal` from the page the session is showing, until done or out of budget."""
+    """Work on `goal` from the page the session is showing, until done or out of budget.
+
+    Without a `gate` nothing asks for approval. That is only meant for practice pages.
+    """
     limits = caps or Caps()
     begun = clock()
+    waited = 0.0  # time spent waiting for a person does not count
+    session.guard_sending = gate is not None
+    goal_text = f"{goal}\n\nThe user's profile:\n{profile.describe()}" if profile else goal
 
     def time_left() -> float:
-        return limits.max_seconds - (clock() - begun)
+        return limits.max_seconds - (clock() - begun - waited)
 
     def observe(state: _GraphState) -> dict[str, Any]:
         page, png = session.observe()
         image = draw_marks(png, page.elements)
         if recorder:
-            recorder.screenshot(len(state.steps) + (state.pending is not None), image)
+            recorder.screenshot(
+                len(state.steps) + (state.pending is not None), image, session.text_boxes()
+            )
         return {"page": page, "image": image}
 
     def over_budget(state: _GraphState) -> tuple[Status, str] | None:
@@ -86,9 +109,11 @@ def run_agent(
             return {"status": over[0], "message": over[1]}
         assert state.page is not None  # noqa: S101  (set by observe)
         started = clock()
+        history = state.history()
+        given = "\n".join([goal_text, state.page.render(), *history]).encode() + state.image
         try:
             proposal, usage = model.propose_action(
-                state.goal, state.page, state.image, state.history(), timeout_s=time_left()
+                goal_text, state.page, state.image, history, timeout_s=time_left()
             )
         except ModelError as error:
             late = time_left() <= 0
@@ -97,25 +122,122 @@ def run_agent(
                 "message": str(error),
                 "usage": state.usage + error.usage,
             }
-        pending = _Pending(proposal=proposal, before=state.page, usage=usage, started=started)
+        pending = _Pending(
+            proposal=proposal,
+            before=state.page,
+            usage=usage,
+            started=started,
+            input_hash=hashlib.sha256(given).hexdigest(),
+        )
         return {"pending": pending, "usage": state.usage + usage}
 
     def act(state: _GraphState) -> dict[str, Any]:
         pending = state.pending
         assert pending is not None  # noqa: S101
         action = pending.proposal.action
-        answer = None
+        update: dict[str, Any] = {}
         if isinstance(action, AskHuman):
             if ask is None:
-                result = ActionResult(ok=False, error="nobody is available to answer")
+                update["result"] = ActionResult(ok=False, error="nobody is available to answer")
             else:
-                answer = ask(action.question)
-                result = ActionResult(ok=True)
+                update["answer"] = wait_for(lambda: ask(action.question))
+                update["result"] = ActionResult(ok=True)
         elif isinstance(action, Finish):
-            result = ActionResult(ok=True)
+            update["result"] = ActionResult(ok=True)
         else:
-            result = session.execute(action)
-        return {"pending": pending.model_copy(update={"result": result, "answer": answer})}
+            update = perform(action, pending.before, len(state.steps) + 1)
+        extra = update.pop("usage", Usage())
+        status = update.pop("status", "running")
+        update["usage"] = pending.usage + extra
+        return {
+            "pending": pending.model_copy(update=update),
+            "usage": state.usage + extra,
+            "status": status,
+        }
+
+    def wait_for[T](question: Callable[[], T]) -> T:
+        nonlocal waited
+        asked = clock()
+        try:
+            return question()
+        finally:
+            waited += clock() - asked
+
+    def perform(action: Action, before: PageState, step: int) -> dict[str, Any]:
+        """Fill in profile values, pass the gate, then act."""
+        update: dict[str, Any] = {"done": action}
+
+        def failed(why: str) -> dict[str, Any]:
+            return update | {"result": ActionResult(ok=False, error=why)}
+
+        if profile and isinstance(action, Type | Select):
+            field = before.element(action.element_id)
+            name = "text" if isinstance(action, Type) else "option"
+            try:
+                value = profile.fill(getattr(action, name), field.name if field else "")
+            except ProfileError as error:
+                return failed(str(error))
+            action = update["done"] = action.model_copy(update={name: value})
+        if gate is None:
+            return update | {"result": session.execute(action)}
+
+        def harmless(element: Element) -> bool:
+            claim = (
+                f"Pressing {element.name!r} only changes what this page shows. It does not send, "
+                "buy, book, confirm, sign up for or delete anything."
+            )
+            page, png = session.observe()
+            try:
+                verdict, usage = model.check(
+                    claim, page, draw_marks(png, page.elements), timeout_s=max(time_left(), 1)
+                )
+            except ModelError as error:
+                update["usage"] = error.usage
+                return False
+            update["usage"] = usage
+            return verdict.ok
+
+        # The page may have changed while the model was thinking, so look again first.
+        page = session.observe()[0]
+        if _describe(action, page) != _describe(action, before):
+            return failed("the page changed in the meantime")
+        if isinstance(action, Click) and action.element_id and not page.element(action.element_id):
+            return failed(f"element {action.element_id} is not on the page")
+        try:
+            decision = gate.check(action, page, second_opinion=harmless)
+        except ApprovalRequired as need:
+            request = need.request
+            update["decision"] = Decision(label="irreversible", rule=request.rule)
+            if approve is None:
+                return failed("this needs the user's approval, and nobody is available")
+            asked = datetime.now(UTC)
+            answer = wait_for(lambda: approve(request))
+            approval = Approval(request=request, answer=answer, requested_at=asked)
+            update["approval"] = approval
+            if recorder:
+                recorder.approval(step, approval)  # on record before anything is sent
+            if answer.choice == "edit":
+                update["answer"] = answer.note
+                return failed("the user did not approve this yet and wants a change first")
+            if answer.choice == "reject":
+                return failed("the user rejected this") | {"status": "rejected"}
+            page = session.observe()[0]
+            try:
+                decision = gate.check(action, page, approval)
+            except ApprovalRequired:
+                return failed("the page changed after the approval, so nothing was sent")
+        target = (
+            page.element(action.element_id)
+            if isinstance(action, Click) and (action.element_id is not None)
+            else None
+        )
+        may_send = decision.label == "irreversible" or (
+            target is not None and target.role == "button"
+        )
+        return update | {
+            "decision": decision,
+            "result": session.execute(action, may_send=may_send),
+        }
 
     def verify(state: _GraphState) -> dict[str, Any]:
         pending, page = state.pending, state.page
@@ -123,7 +245,7 @@ def run_agent(
         assert pending.result is not None  # noqa: S101
         assert page is not None  # noqa: S101
         action = pending.proposal.action
-        check = check_by_rules(action, pending.result, pending.before, page)
+        check = check_by_rules(pending.done or action, pending.result, pending.before, page)
         usage = Usage()
         if check.outcome == "unsure" and time_left() > 0:
             expected = (
@@ -148,6 +270,10 @@ def run_agent(
             action=action,
             target=_describe(action, pending.before),
             answer=pending.answer,
+            decision=pending.decision,
+            approval_id=pending.approval.id if pending.approval else None,
+            approver=pending.approval.answer.approver if pending.approval else None,
+            input_hash=pending.input_hash,
             check=check,
             usage=pending.usage + usage,
             seconds=round(clock() - pending.started, 3),
@@ -165,6 +291,8 @@ def run_agent(
                 "status": "success" if action.success else "gave_up",
                 "message": action.summary,
             }
+        elif state.status == "rejected":
+            update["message"] = "the user rejected: " + record.target
         elif _is_stuck(update["steps"]):
             update |= {"status": "stuck", "message": f"kept failing: {check.detail}"}
         return update

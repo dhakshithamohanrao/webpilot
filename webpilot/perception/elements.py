@@ -19,8 +19,15 @@ class Element(BaseModel):
     tag: str
     role: str
     name: str
+    text: str = ""
+    """The visible wording, which can differ from the name given to screen readers."""
+    input_type: str = ""
+    submits: bool = False
+    """Pressing it sends the form it belongs to."""
     value: str = ""
     checked: bool | None = None
+    expanded: bool | None = None
+    """For headings and menus that open and close: whether it is open now."""
     options: tuple[str, ...] = ()
     required: bool = False
     invalid: bool = False

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import sys
 import tempfile
 from importlib.metadata import version
 from pathlib import Path
 
 import anthropic
+from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 from playwright.sync_api import Error as BrowserError
 
@@ -17,10 +20,14 @@ from webpilot.actions.executor import BrowserSession
 from webpilot.agent.graph import run_agent
 from webpilot.agent.prompts import prompt_hash
 from webpilot.agent.state import AgentState, Caps, StepRecord
+from webpilot.memory.profile import KEY_VARIABLE, Profile
 from webpilot.models.base import VisionLLM
 from webpilot.models.choose import KEYS, choose_model, provider
 from webpilot.policy.allowlist import Allowlist, NotAllowedError
-from webpilot.runs import RunFolder
+from webpilot.policy.gate import Answer, ApprovalRequest, Gate
+from webpilot.runs import RunFolder, purge
+from webpilot.security.pii import Redactor, german_name_finder
+from webpilot.storage.audit import AuditLog, database_url
 
 
 class _PrintingFolder(RunFolder):
@@ -36,32 +43,106 @@ def _ask(question: str) -> str:
     return input("Your answer: ").strip()
 
 
+def approve_in_terminal(request: ApprovalRequest) -> Answer:
+    """Show what would be sent and wait for y, n or edit. Anything unclear is not a yes."""
+    print(f"\n--- Approval needed: {request.target} ({request.rule})")
+    print(f"Page: {request.url}")
+    for name, value in request.fields.items():
+        print(f"  {name}: {value or '(empty)'}")
+    print("The page shows:")
+    print("\n".join(f"  {line}" for line in request.page_text.splitlines()))
+    while True:
+        reply = input("Send this? [y = yes, n = no and stop, edit = change something] ")
+        match reply.strip().lower():
+            case "y" | "yes" | "ja":
+                return Answer(choice="approve")
+            case "n" | "no" | "nein":
+                return Answer(choice="reject")
+            case "e" | "edit":
+                return Answer(choice="edit", note=input("What should be changed? ").strip())
+            case _:
+                print("Please type y, n or edit.")
+
+
+def _load_profile(path: Path) -> Profile:
+    if not path.is_file():
+        return Profile()
+    return Profile.load(path, _profile_key())
+
+
+def _profile_key() -> str:
+    if key := os.environ.get(KEY_VARIABLE):
+        return key
+    raise ValueError(f"set {KEY_VARIABLE} in .env first (`webpilot profile new-key` makes one)")
+
+
+def _profile(args: argparse.Namespace) -> int:
+    if args.action == "new-key":
+        key = Fernet.generate_key().decode()
+        print(f"Add this line to .env and keep it secret:\n{KEY_VARIABLE}={key}")
+    elif args.action == "import":
+        values = json.loads(args.source.read_text(encoding="utf-8"))
+        Profile(values).save(args.profile, _profile_key())
+        print(
+            f"Saved {len(values)} fields, encrypted, in {args.profile}. "
+            f"You can delete {args.source} now."
+        )
+    else:
+        print(_load_profile(args.profile))
+    return 0
+
+
 def _as_url(text: str) -> str:
     return Path(text).resolve().as_uri() if "://" not in text and Path(text).is_file() else text
 
 
 def _run(
-    url: str, goal: str, model: VisionLLM, caps: Caps, *, headed: bool, slow: bool, runs: Path
+    url: str,
+    goal: str,
+    model: VisionLLM,
+    caps: Caps,
+    *,
+    headed: bool,
+    slow: bool,
+    runs: Path,
+    trace: bool = False,
+    profile: Profile | None = None,
 ) -> AgentState:
-    folder = _PrintingFolder(runs)
+    profile = profile or Profile()
+    names = german_name_finder()
+    runs.mkdir(parents=True, exist_ok=True)
+    log = AuditLog(database_url(runs))
+    folder = _PrintingFolder(runs, Redactor(profile.private_values, names), log)
+    folder.start(url=url, goal=goal, model=model.name, prompt=prompt_hash())
     session = BrowserSession(
         Allowlist.for_start_url(url), headless=not headed, key_delay_ms=60 if slow else 15
     )
     with session:
-        session.start_trace()
+        if trace:
+            session.start_trace()
         try:
             session.goto(url)
-            state = run_agent(goal, session, model, caps=caps, ask=_ask, recorder=folder)
+            state = run_agent(
+                goal,
+                session,
+                model,
+                gate=Gate(),
+                approve=approve_in_terminal,
+                profile=profile if profile.private_values else None,
+                caps=caps,
+                ask=_ask,
+                recorder=folder,
+            )
         finally:
-            session.stop_trace(folder.trace_path)
+            if trace:
+                session.stop_trace(folder.trace_path)
         folder.finish(
             state,
-            url=url,
-            model=model.name,
-            prompt=prompt_hash(),
             caps=caps.model_dump(),
             blocked=session.blocked,
+            released=profile.released,
         )
+    log.close()
     print(f"\n{state.status}: {state.message}")
     print(f"{len(state.steps)} steps, {state.usage.cost_usd:.4f} USD, saved in {folder.path}")
     return state
@@ -78,6 +159,8 @@ def _doctor() -> int:
     ok = [element.name for element in state.elements] == ["Weiter"]
     print(f"browser: {'ok' if ok else 'started, but the page could not be read'}")
     chosen = provider()
+    names = german_name_finder()
+    print(f"name masking: {'ok' if names else 'off (run `uv sync --group ner`)'}")
     print(f"API key: {KEYS[chosen] if chosen else 'none (only `webpilot demo` works without one)'}")
     return 0 if ok else 1
 
@@ -94,9 +177,23 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--max-seconds", type=float, default=Caps().max_seconds)
     run.add_argument("--max-cost", type=float, default=Caps().max_cost_usd, help="in USD")
 
+    run.add_argument("--profile", type=Path, default=Path("profile.enc"), help="encrypted profile")
+
+    profile = commands.add_parser("profile", help="your personal data, stored encrypted")
+    profile.add_argument("action", choices=["new-key", "import", "show"])
+    profile.add_argument("source", type=Path, nargs="?", help="JSON file, for `import`")
+    profile.add_argument("--profile", type=Path, default=Path("profile.enc"))
+
+    clean = commands.add_parser("purge", help="delete old runs and their audit records")
+    clean.add_argument("--days", type=int, default=7)
+    clean.add_argument("--runs", type=Path, default=Path("runs"))
+
     play = commands.add_parser("demo", help="replay a fixed script on a practice form, no key")
     for command in (run, play):
         command.add_argument("--headed", action="store_true", help="show the browser window")
+        command.add_argument(
+            "--trace", action="store_true", help="save a Playwright trace (NOT masked)"
+        )
         command.add_argument("--runs", type=Path, default=Path("runs"), help="output folder")
     commands.add_parser("doctor", help="check that everything needed is installed")
     return parser
@@ -111,6 +208,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "doctor":
             return _doctor()
+        if args.command == "profile":
+            if args.action == "import" and not args.source:
+                raise ValueError("name the JSON file to import")
+            return _profile(args)
+        if args.command == "purge":
+            log = AuditLog(database_url(args.runs))
+            count = purge(args.runs, log, args.days)
+            log.close()
+            print(f"Deleted {count} runs older than {args.days} days.")
+            return 0
         if args.command == "demo":
             print("Scripted demo: the steps are fixed, no AI model is involved.\n")
             state = _run(
@@ -121,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
                 headed=args.headed,
                 slow=args.headed,
                 runs=args.runs,
+                trace=args.trace,
             )
         else:
             caps = Caps(
@@ -136,8 +244,10 @@ def main(argv: list[str] | None = None) -> int:
                 headed=args.headed,
                 slow=False,
                 runs=args.runs,
+                trace=args.trace,
+                profile=_load_profile(args.profile),
             )
-    except (NotAllowedError, ValueError, BrowserError, anthropic.AnthropicError) as error:
+    except (NotAllowedError, ValueError, BrowserError, OSError, anthropic.AnthropicError) as error:
         print(f"webpilot: {error}", file=sys.stderr)
         return 2
     return 0 if state.status == "success" else 1

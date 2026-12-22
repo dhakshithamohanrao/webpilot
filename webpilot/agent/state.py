@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -9,6 +10,7 @@ from pydantic import BaseModel, Field
 from webpilot.actions.schema import Action
 from webpilot.agent.verifier import Check
 from webpilot.models.base import Usage
+from webpilot.policy.classifier import Decision
 
 Status = Literal[
     "running",
@@ -19,6 +21,7 @@ Status = Literal[
     "cost_cap",
     "stuck",
     "model_error",
+    "rejected",
     "stopped",
 ]
 
@@ -43,6 +46,12 @@ class StepRecord(BaseModel):
     action: Action
     target: str = ""
     answer: str | None = None
+    decision: Decision | None = None
+    approval_id: str | None = None
+    approver: str | None = None
+    input_hash: str = ""
+    """Hash of everything the model was given for this step."""
+    at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     check: Check
     usage: Usage
     seconds: float
