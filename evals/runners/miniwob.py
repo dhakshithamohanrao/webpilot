@@ -9,7 +9,7 @@ import argparse
 import json
 import os
 import subprocess
-from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -104,22 +104,34 @@ def report(results: list[TaskResult], model: str, now: datetime) -> dict[str, An
     }
 
 
-def main(make_model: Callable[[], VisionLLM] = choose_model) -> int:
+def _run_one(task: str, seed: int, html: Path) -> TaskResult:
+    load_dotenv(Path(".env"))
+    return run_task(task, seed, choose_model(), html)
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, required=True, help="miniwob-plusplus/miniwob/html")
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--jobs", type=int, default=4, help="tasks at the same time")
     parser.add_argument("--tasks", nargs="+", default=TASKS, choices=TASKS, metavar="TASK")
     args = parser.parse_args()
     load_dotenv(Path(".env"))
-    model = make_model()
+    name = choose_model().name  # also fails early if the key is missing
     results = []
-    for task in args.tasks:
-        result = run_task(task, args.seed, model, args.html.resolve())
-        results.append(result)
-        print(f"{'pass' if result.success else 'FAIL'}  {task}  ({result.status})", flush=True)
+    with ProcessPoolExecutor(args.jobs) as pool:
+        jobs = [pool.submit(_run_one, t, args.seed, args.html.resolve()) for t in args.tasks]
+        for job in jobs:
+            result = job.result()
+            results.append(result)
+            print(
+                f"{'pass' if result.success else 'FAIL'}  {result.task}  "
+                f"({result.status}, {result.steps} steps, {result.message[:150]})",
+                flush=True,
+            )
     now = datetime.now(UTC)
-    summary = report(results, model.name, now)
+    summary = report(results, name, now)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"miniwob_{now:%Y-%m-%d_%H%M%S}.json"
     path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
