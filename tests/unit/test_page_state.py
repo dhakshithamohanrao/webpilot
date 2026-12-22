@@ -64,4 +64,4 @@ def test_marks_are_drawn_only_around_visible_elements() -> None:
     assert image.getpixel((50, 65)) != (255, 255, 255)
     assert image.getpixel((100, 65)) == (255, 255, 255)  # the content stays readable
     hidden = draw_marks(blank.getvalue(), [element(7, in_viewport=False)])
-    assert Image.open(BytesIO(hidden)).convert("L").getextrema() == (255, 255)
+    assert Image.open(BytesIO(hidden)).tobytes() == b"\xff" * (300 * 200 * 3)

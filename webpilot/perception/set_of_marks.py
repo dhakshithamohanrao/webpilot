@@ -26,8 +26,8 @@ def draw_marks(png: bytes, elements: Iterable[Element]) -> bytes:
         label = str(element.id)
         left, top, end, base = draw.textbbox((0, 0), label, font=font)
         width, height = end - left + 6, base - top + 6
-        # Above the box where possible, so the label does not cover the field's content.
-        x = min(max(box.x, 0), image.width - width)
+        # Above the right corner: field labels usually sit above the left one.
+        x = min(max(right - width, 0), image.width - width)
         y = box.y - height if box.y >= height else max(box.y, 0)
         draw.rectangle((x, y, x + width, y + height), fill=colour)
         draw.text((x + 3 - left, y + 3 - top), label, fill="white", font=font)
