@@ -97,10 +97,13 @@ class RunFolder:
 
     def step(self, record: StepRecord) -> None:
         row = self._redactor.data(record.model_dump(mode="json", exclude={"input_hash", "at"}))
+        decision = record.decision
+        rule = self._redactor.label(decision.rule) if decision else "does not touch the page"
         # Hashes and ids look like numbers to the masking rules, so they go around it.
         row |= {
             "action": row["action"] | {"kind": record.action.kind},
             "target": self._redactor.label(record.target),
+            "decision": decision.model_dump() | {"rule": rule} if decision else None,
             "input_hash": record.input_hash,
             "at": record.at.isoformat(),
             "approval_id": record.approval_id,
@@ -108,7 +111,6 @@ class RunFolder:
         with (self.path / "steps.jsonl").open("a", encoding="utf-8") as file:
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
         if self._log:
-            decision = record.decision
             self._log.add(
                 audit.Step(
                     run_id=self.id,
@@ -121,7 +123,7 @@ class RunFolder:
                     action=row["action"],
                     target=row["target"],
                     policy_label=decision.label if decision else "read",
-                    policy_rule=decision.rule if decision else "does not touch the page",
+                    policy_rule=rule,
                     approval_id=record.approval_id,
                     approver=record.approver,
                     outcome=record.check.outcome,
