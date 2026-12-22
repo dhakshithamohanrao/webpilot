@@ -1,0 +1,217 @@
+{
+  "suite": "miniwob-smoke",
+  "date": "2026-12-22T19:42:12+00:00",
+  "commit": "8670cf436edcc1eedc4fade23645d7266183a7bf",
+  "model": "gemini-helium",
+  "prompt": "1534543596ed",
+  "n": 20,
+  "passed": 18,
+  "success_rate": 0.9,
+  "wilson_95": [
+    0.699,
+    0.972
+  ],
+  "cost_usd": 0.4649,
+  "tasks": [
+    {
+      "task": "click-test",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 8.2,
+      "cost_usd": 0.009499500000000001
+    },
+    {
+      "task": "click-button",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 11.2,
+      "cost_usd": 0.009722999999999999
+    },
+    {
+      "task": "click-checkboxes",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 2,
+      "seconds": 15.6,
+      "cost_usd": 0.0179805
+    },
+    {
+      "task": "click-dialog",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 6.7,
+      "cost_usd": 0.0068205
+    },
+    {
+      "task": "click-link",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 9.1,
+      "cost_usd": 0.0098175
+    },
+    {
+      "task": "click-option",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 2,
+      "seconds": 15.5,
+      "cost_usd": 0.017064
+    },
+    {
+      "task": "click-tab",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 7.2,
+      "cost_usd": 0.0072945
+    },
+    {
+      "task": "click-collapsible",
+      "seed": 0,
+      "success": false,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 9.2,
+      "cost_usd": 0.011203499999999998
+    },
+    {
+      "task": "enter-text",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 2,
+      "seconds": 17.6,
+      "cost_usd": 0.0180195
+    },
+    {
+      "task": "enter-password",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 3,
+      "seconds": 27.8,
+      "cost_usd": 0.025494000000000003
+    },
+    {
+      "task": "enter-date",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 3,
+      "seconds": 35.6,
+      "cost_usd": 0.0338295
+    },
+    {
+      "task": "enter-time",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 2,
+      "seconds": 18.6,
+      "cost_usd": 0.017733
+    },
+    {
+      "task": "focus-text",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 9.4,
+      "cost_usd": 0.010950000000000001
+    },
+    {
+      "task": "login-user",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 3,
+      "seconds": 24.6,
+      "cost_usd": 0.023692500000000002
+    },
+    {
+      "task": "choose-list",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 9.8,
+      "cost_usd": 0.012041999999999999
+    },
+    {
+      "task": "choose-date",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 12,
+      "seconds": 143.7,
+      "cost_usd": 0.13928400000000005
+    },
+    {
+      "task": "search-engine",
+      "seed": 0,
+      "success": false,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 4,
+      "seconds": 32.7,
+      "cost_usd": 0.030417
+    },
+    {
+      "task": "navigate-tree",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 1,
+      "seconds": 9.4,
+      "cost_usd": 0.0109245
+    },
+    {
+      "task": "read-table",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 2,
+      "seconds": 29.3,
+      "cost_usd": 0.017427
+    },
+    {
+      "task": "use-autocomplete",
+      "seed": 0,
+      "success": true,
+      "status": "stopped",
+      "message": "the task ended",
+      "steps": 4,
+      "seconds": 41.1,
+      "cost_usd": 0.035647500000000006
+    }
+  ]
+}

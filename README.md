@@ -4,7 +4,7 @@
 
 WebPilot is a web agent for German online forms. You say what you want in a sentence. It reads the page, fills in the form step by step and checks its own work.
 
-**Status: early development.** The agent loop works and is tested with a scripted stand-in for the AI model. There are no benchmark scores yet. WebPilot opens only pages on your own computer; approval before submitting comes in the next phase.
+**Status: early development.** The agent loop works and passes 18 of 20 tasks in a first smoke test. WebPilot opens only pages on your own computer; approval before submitting comes in the next phase.
 
 ![The scripted demo filling in a practice registration form](docs/gifs/p1_first_run.gif)
 
@@ -47,6 +47,14 @@ Every field, button and link gets a number, both on the screenshot and in a text
 
 The scope and its safety reasoning are in [ADR-001](docs/adr/ADR-001-scope.md).
 
+## Results
+
+| Test | Model | Passed | 95% interval | Cost |
+|---|---|---|---|---|
+| MiniWoB++ smoke test, 20 tasks, one try each | `gemini-helium` | **18 of 20** (90%) | 70% to 97% | 0.46 USD |
+
+MiniWoB++ tasks are small: one short page each, 48 steps in total. The score shows that the loop works, not that it can handle a long form. [What the two failures were](docs/evals.md#first-result-22-december-2026) · [raw result](results/miniwob_2026-12-22_194212.json)
+
 ## Development
 
 ```
@@ -60,7 +68,7 @@ uv run ruff check .
 ## Roadmap
 
 - [x] Agent loop, page reading, command line
-- [ ] MiniWoB++ smoke test score (the runner is ready)
+- [x] MiniWoB++ smoke test: 18 of 20
 - [ ] German practice portals, approval before submitting, encrypted profile, audit log
 - [ ] 60-task German forms benchmark and a prompt-injection test suite
 - [ ] Self-hosted open model
