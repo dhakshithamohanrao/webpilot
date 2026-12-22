@@ -4,15 +4,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 
-- Three German practice portals with 15 tasks, and a runner that scores the stored records. No AI score yet.
+- Three German practice portals with 15 tasks, and a runner that scores the stored records. First score: 15 of 15.
 - Approval before every irreversible action, in the terminal: approve, edit or reject.
 - Fixed rules that label actions, and a block on sending data during harmless steps.
 - An encrypted profile. The model works with placeholders instead of private values.
 - Masking of personal data in logs and saved screenshots.
 - An audit log of runs, steps and approvals in SQLite or Postgres, and `webpilot purge`.
 - SAFETY.md, with the rules, their tests and the open risks.
+
+### Fixed
+
+- Runs that submitted correctly no longer end as failed because the confirmation page is short.
 
 ### Changed
 

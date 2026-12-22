@@ -4,7 +4,7 @@
 
 WebPilot is a web agent for German online forms. You say what you want in a sentence. It reads the page, fills in the form step by step and checks its own work.
 
-**Status: early development.** The agent loop works and passes 18 of 20 tasks in a first smoke test. It asks for your approval before anything is submitted. WebPilot opens only pages on your own computer for now.
+**Status: early development.** The agent loop works and filled in all 15 practice forms of our own German test correctly. It asks for your approval before anything is submitted. WebPilot opens only pages on your own computer for now.
 
 ![The scripted demo filling in a practice registration form](docs/gifs/p1_first_run.gif)
 
@@ -68,7 +68,10 @@ The scope and its safety reasoning are in [ADR-001](docs/adr/ADR-001-scope.md).
 
 | Test | Model | Passed | 95% interval | Cost |
 |---|---|---|---|---|
+| DE-Forms, 15 German form tasks, one try each | `gemini-helium` | **15 of 15** (100%) | 80% to 100% | 3.27 USD |
 | MiniWoB++ smoke test, 20 tasks, one try each | `gemini-helium` | **18 of 20** (90%) | 70% to 97% | 0.46 USD |
+
+[DE-Forms](docs/de_forms.md) are practice websites written for this project, so the score says little about real websites. A task counts only if every stored field is right. All 15 submissions had an approval on record. In 4 of the 15 runs the agent submitted correctly but then reported that it had not finished ([details](docs/de_forms.md#first-result-22-december-2026), [raw result](results/de_forms_2026-12-22_205200.json)).
 
 MiniWoB++ tasks are small: one short page each, 48 steps in total. The score shows that the loop works, not that it can handle a long form. [What the two failures were](docs/evals.md#first-result-22-december-2026) · [raw result](results/miniwob_2026-12-22_194212.json)
 
@@ -87,7 +90,7 @@ uv run ruff check .
 - [x] Agent loop, page reading, command line
 - [x] MiniWoB++ smoke test: 18 of 20
 - [x] Three German practice portals, approval before submitting, encrypted profile, audit log
-- [ ] Score on the first 15 German form tasks (the runner is ready)
+- [x] First 15 German form tasks: 15 of 15
 - [ ] 60-task German forms benchmark and a prompt-injection test suite
 - [ ] Self-hosted open model
 - [ ] Web interface and hosted demo

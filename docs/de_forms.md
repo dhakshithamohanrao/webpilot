@@ -20,6 +20,14 @@ Each portal has five [tasks](../evals/de_forms/tasks) (two easy, two medium, one
 
 During the evaluation a stand-in for the user approves every request, so the score measures the agent alone. Each approval is still recorded.
 
+## First result, 22 December 2026
+
+15 of 15 with `gemini-helium`, one try per task, every field right ([raw result](../results/de_forms_2026-12-22_205200.json)). A task took 19 to 25 steps, about 3.5 minutes and 0.22 USD. There were 15 submissions, each with an approval on record.
+
+In 4 runs (`anmeldung_05`, `kfz_02`, `kfz_03`, `kfz_04`) the form was submitted correctly, but the run ended as "gave up" or "stuck". The last check only looked at the thank-you page, which does not repeat the entered data, and so did not believe that the goal was reached. The check now also gets the list of steps already done. A repeat of `kfz_02` with this change ended as "success"; the other three were not repeated, and the score above keeps the first run.
+
+With 15 tasks and one try each, the true rate could be as low as 80% (95% interval). The tasks were written by the same project as the agent, so this is not a measure of how it does on real websites.
+
 ## Try it
 
 ```
