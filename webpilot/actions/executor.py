@@ -37,6 +37,8 @@ from webpilot.policy.allowlist import Allowlist
 
 # Browsers format these themselves, so typing key by key does not work.
 _PICKER_TYPES = {"date", "time", "month", "week", "datetime-local", "color", "range"}
+# Used instead of Playwright's default folder on drive C: if it exists (see README).
+_LOCAL_BROWSERS = Path(__file__).parents[2] / ".cache" / "browsers"
 _GONE = ("not attached", "detached", "context was destroyed", "stale")
 
 
@@ -74,6 +76,8 @@ class BrowserSession:
 
     def __enter__(self) -> Self:
         if self._page is None:
+            if _LOCAL_BROWSERS.is_dir():
+                os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(_LOCAL_BROWSERS))
             self._playwright = sync_playwright().start()
             try:
                 self._launch(self._playwright)

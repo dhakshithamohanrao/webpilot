@@ -22,6 +22,8 @@ uv run playwright install chromium
 uv run webpilot demo --headed
 ```
 
+To keep the browser inside the project folder instead of your user folder, set `PLAYWRIGHT_BROWSERS_PATH` to the full path of `.cache/browsers` in the project before `playwright install`. WebPilot finds it there by itself.
+
 To let the AI model decide the steps, copy `.env.example` to `.env`, add a Google Gemini or Anthropic API key, and run:
 
 ```

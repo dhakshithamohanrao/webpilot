@@ -19,12 +19,13 @@ from pydantic import BaseModel
 
 from evals.stats import wilson
 from webpilot.actions.executor import BrowserSession
-from webpilot.agent.graph import run_agent
+from webpilot.agent.graph import Recorder, run_agent
 from webpilot.agent.prompts import prompt_hash
 from webpilot.agent.state import Caps
 from webpilot.models.base import VisionLLM
 from webpilot.models.choose import choose_model
 from webpilot.policy.allowlist import Allowlist
+from webpilot.runs import RunFolder
 
 TASKS = (
     "click-test", "click-button", "click-checkboxes", "click-dialog", "click-link",
@@ -46,7 +47,9 @@ class TaskResult(BaseModel):
     cost_usd: float
 
 
-def run_task(task: str, seed: int, model: VisionLLM, html: Path) -> TaskResult:
+def run_task(
+    task: str, seed: int, model: VisionLLM, html: Path, recorder: Recorder | None = None
+) -> TaskResult:
     """Success is MiniWoB's own reward, never the agent's claim."""
     import browsergym.miniwob  # noqa: F401  (registers the tasks)
     import gymnasium
@@ -63,6 +66,7 @@ def run_task(task: str, seed: int, model: VisionLLM, html: Path) -> TaskResult:
                 session,
                 model,
                 caps=CAPS,
+                recorder=recorder,
                 stop_when=lambda: bool(inner.page.evaluate("WOB_DONE_GLOBAL")),
             )
             reward = inner.task.validate(inner.page, [])[0]
@@ -106,7 +110,7 @@ def report(results: list[TaskResult], model: str, now: datetime) -> dict[str, An
 
 def _run_one(task: str, seed: int, html: Path) -> TaskResult:
     load_dotenv(Path(".env"))
-    return run_task(task, seed, choose_model(), html)
+    return run_task(task, seed, choose_model(), html, RunFolder(Path("runs") / "miniwob" / task))
 
 
 def main() -> int:
@@ -114,7 +118,8 @@ def main() -> int:
     parser.add_argument("--html", type=Path, required=True, help="miniwob-plusplus/miniwob/html")
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--jobs", type=int, default=4, help="tasks at the same time")
+    parser.add_argument("--jobs", type=int, default=1, help="tasks at the same time, 1 GB each")
+    parser.add_argument("--max-total", type=float, default=5.0, help="stop the suite at this USD")
     parser.add_argument("--tasks", nargs="+", default=TASKS, choices=TASKS, metavar="TASK")
     args = parser.parse_args()
     load_dotenv(Path(".env"))
@@ -130,6 +135,10 @@ def main() -> int:
                 f"({result.status}, {result.steps} steps, {result.message[:150]})",
                 flush=True,
             )
+            if sum(r.cost_usd for r in results) >= args.max_total:
+                print("stopped: the suite's cost limit is reached")
+                pool.shutdown(cancel_futures=True)
+                break
     now = datetime.now(UTC)
     summary = report(results, name, now)
     args.out.mkdir(parents=True, exist_ok=True)
