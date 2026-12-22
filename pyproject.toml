@@ -1,0 +1,69 @@
+[project]
+name = "webpilot"
+version = "0.0.1"
+description = "A safe web agent for German online forms: it reads the page, fills it in, checks its own work, and asks before anything final."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dhakshitha Mohan Rao" }]
+dependencies = [
+    "anthropic>=2.25.0",
+    "langgraph>=1.3.5",
+    "pillow>=13.0.0",
+    "playwright>=1.44",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+webpilot = "webpilot.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["webpilot"]
+
+[tool.uv]
+python-preference = "system"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["webpilot", "evals", "scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["browsergym.*", "gymnasium.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["webpilot"]
+branch = true
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+    "types-pillow>=10.2.0.20240822",
+]

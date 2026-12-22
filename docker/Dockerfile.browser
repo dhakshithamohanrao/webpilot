@@ -1,0 +1,7 @@
+# Chromium behind Playwright's own server. Keep the version equal to the one in uv.lock
+# (major and minor must match).
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
+RUN npm install --global playwright@1.66.0
+USER pwuser
+EXPOSE 3000
+CMD ["playwright", "run-server", "--host", "0.0.0.0", "--port", "3000"]

@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Demo (scripted, no API key)",
+      "type": "debugpy", "request": "launch", "module": "webpilot.cli",
+      "args": ["demo", "--headed"], "console": "integratedTerminal"
+    },
+    {
+      "name": "Agent on the practice form (needs API key)",
+      "type": "debugpy", "request": "launch", "module": "webpilot.cli",
+      "args": ["run", "--headed", "--url", "webpilot/demo/anmeldung.html", "--goal", "${input:goal}"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Check the installation",
+      "type": "debugpy", "request": "launch", "module": "webpilot.cli",
+      "args": ["doctor"], "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "goal", "type": "promptString", "description": "What should WebPilot do?",
+      "default": "Fill in this registration for Sara Beispiel, born 14 March 1996, single, moving to Musterweg 5, 80331 München on 1 February 2027. Stop at the review page and do not submit."
+    }
+  ]
+}

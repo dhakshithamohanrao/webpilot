@@ -1,0 +1,35 @@
+# Costs money for every run (at most 5 USD, usually far less), so it does nothing until an
+# ANTHROPIC_API_KEY secret is added to the repository.
+name: Nightly smoke eval
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  miniwob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - id: key
+        run: echo "set=${{ env.ANTHROPIC_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.key.outputs.set == 'true'
+        uses: actions/checkout@v7.0.1
+      - if: steps.key.outputs.set == 'true'
+        uses: astral-sh/setup-uv@v10.4.2
+      - if: steps.key.outputs.set == 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/Farama-Foundation/miniwob-plusplus.git .cache/miniwob-plusplus
+          git -C .cache/miniwob-plusplus checkout 7fd85d71a4b60325c6585396ec4f48377d049838
+          uv run --isolated --no-dev --with browsergym-miniwob==0.14.3 playwright install --with-deps chromium
+          uv run --isolated --no-dev --with browsergym-miniwob==0.14.3 python -m evals.runners.miniwob --html .cache/miniwob-plusplus/miniwob/html
+      - if: steps.key.outputs.set == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: miniwob
+          path: results/

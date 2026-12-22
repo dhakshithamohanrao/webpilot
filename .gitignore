@@ -1,0 +1,20 @@
+# Python
+.venv/
+.uv-cache/
+__pycache__/
+*.egg-info/
+dist/
+.coverage
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Runs show what was typed into pages
+runs/
+
+# Third-party benchmark files
+.cache/
