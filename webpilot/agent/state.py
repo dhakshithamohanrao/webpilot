@@ -1,0 +1,77 @@
+"""What the agent knows while it works on a task."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from webpilot.actions.schema import Action
+from webpilot.agent.verifier import Check
+from webpilot.models.base import Usage
+
+Status = Literal[
+    "running",
+    "success",
+    "gave_up",
+    "step_cap",
+    "time_cap",
+    "cost_cap",
+    "stuck",
+    "model_error",
+    "stopped",
+]
+
+
+class Caps(BaseModel):
+    """Limits per task, checked before every step.
+
+    A model call that is already running can take the cost over its cap by that one call.
+    Running calls are cut off when the time is up.
+    """
+
+    max_steps: int = Field(default=40, ge=1)
+    max_seconds: float = Field(default=600, gt=0)
+    max_cost_usd: float = Field(default=0.50, gt=0)
+
+
+class StepRecord(BaseModel):
+    number: int
+    url: str
+    mode: Literal["elements", "pixels"]
+    plan: list[str]
+    action: Action
+    target: str = ""
+    answer: str | None = None
+    check: Check
+    usage: Usage
+    seconds: float
+
+    def as_history(self) -> str:
+        a = self.action
+        details = a.model_dump(
+            exclude={"kind", "reason", "element_id", "summary", "success"}, exclude_none=True
+        )
+        said = " ".join(f"{key}={value!r}" for key, value in details.items())
+        line = " ".join(part for part in (f"{self.number}. {a.kind}", self.target, said) if part)
+        line += f" -> {self.check.outcome}: {self.check.detail}"
+        return line + (f" | the user answered: {self.answer!r}" if self.answer is not None else "")
+
+
+class AgentState(BaseModel):
+    goal: str
+    status: Status = "running"
+    message: str = ""
+    steps: list[StepRecord] = Field(default_factory=list)
+    usage: Usage = Field(default_factory=Usage)
+
+    def history(self, last: int = 12) -> list[str]:
+        """Recent steps in full. Of older ones, the values entered and answers stay."""
+        recent = self.steps[-last:]
+        older = [
+            step
+            for step in self.steps[:-last]
+            if step.action.kind in {"type", "select", "ask_human"}
+            and step.check.outcome != "failed"
+        ]
+        return [step.as_history() for step in (*older, *recent)]

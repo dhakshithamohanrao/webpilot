@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wohnsitz anmelden – Übungsformular</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1c2430; }
+  header { background: #1f3a5f; color: #fff; padding: 14px 32px; }
+  main { max-width: 640px; margin: 24px auto; background: #fff; padding: 24px 32px; border-radius: 6px; }
+  .field { margin: 14px 0; } .field > label { display: block; font-weight: 600; }
+  input[type=text], select { width: 100%; box-sizing: border-box; padding: 8px; font: inherit;
+    border: 1px solid #8a94a3; border-radius: 4px; }
+  [aria-invalid=true] { border-color: #b3261e; } .error { color: #b3261e; }
+  button { font: inherit; padding: 9px 18px; border: 0; border-radius: 4px; background: #1f3a5f; color: #fff; }
+  button.plain { background: #dfe3e9; color: #1c2430; }
+  #cookies { position: fixed; inset: auto 0 0 0; background: #fff; border-top: 2px solid #1f3a5f; padding: 16px 32px; }
+  dt { font-weight: 600; } dd { margin: 0 0 8px; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>Musterstadt · Übungsformular, keine echte Behörde</header>
+<main>
+  <h1>Wohnsitz anmelden</h1>
+  <form novalidate>
+    <section id="s1">
+      <h2>Schritt 1 von 3: Persönliche Daten</h2>
+      <div class="field"><label for="vorname">Vorname</label><input type="text" id="vorname" required></div>
+      <div class="field"><label for="nachname">Nachname</label><input type="text" id="nachname" required></div>
+      <div class="field"><label for="geburt">Geburtsdatum (TT.MM.JJJJ)</label><input type="text" id="geburt" required></div>
+      <div class="field"><label for="stand">Familienstand</label>
+        <select id="stand" required><option value="">Bitte wählen</option><option>ledig</option>
+          <option>verheiratet</option><option>geschieden</option><option>verwitwet</option></select></div>
+      <button type="button" data-next="2">Weiter</button>
+    </section>
+    <section id="s2" hidden>
+      <h2>Schritt 2 von 3: Neue Wohnung</h2>
+      <div class="field"><label for="strasse">Straße und Hausnummer</label><input type="text" id="strasse" required></div>
+      <div class="field"><label for="plz">PLZ</label><input type="text" id="plz" required></div>
+      <div class="field"><label for="ort">Ort</label><input type="text" id="ort" required></div>
+      <div class="field"><label for="einzug">Einzugsdatum (TT.MM.JJJJ)</label><input type="text" id="einzug" required></div>
+      <button type="button" class="plain" data-next="1">Zurück</button>
+      <button type="button" data-next="3">Weiter</button>
+    </section>
+    <section id="s3" hidden>
+      <h2>Schritt 3 von 3: Prüfen und absenden</h2>
+      <dl id="review"></dl>
+      <p><label><input type="checkbox" id="ok"> Ich versichere, dass alle Angaben richtig sind.</label></p>
+      <button type="button" class="plain" data-next="2">Zurück</button>
+      <button type="button" id="send">Verbindlich absenden</button>
+    </section>
+    <p id="done" role="status" hidden>Ihre Anmeldung ist eingegangen.</p>
+  </form>
+</main>
+<div id="cookies" role="dialog" aria-label="Cookies">
+  <p>Wir verwenden Cookies.</p>
+  <button type="button" class="plain" data-cookies>Nur notwendige</button>
+  <button type="button" data-cookies>Alle akzeptieren</button>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const rules = {
+    geburt: [/^\d{2}\.\d{2}\.\d{4}$/, "Bitte geben Sie das Datum als TT.MM.JJJJ ein."],
+    einzug: [/^\d{2}\.\d{2}\.\d{4}$/, "Bitte geben Sie das Datum als TT.MM.JJJJ ein."],
+    plz: [/^\d{5}$/, "Bitte geben Sie eine gültige PLZ ein."],
+  };
+  const fields = (n) => [...document.querySelectorAll(`#s${n} input[type=text], #s${n} select`)];
+  function valid(n) {
+    let good = true;
+    for (const f of fields(n)) {
+      f.closest(".field").querySelector(".error")?.remove();
+      const [rule, text] = rules[f.id] || [/\S/, "Bitte füllen Sie dieses Feld aus."];
+      const ok = rule.test(f.value.trim());
+      f.setAttribute("aria-invalid", String(!ok));
+      if (!ok) {
+        good = false;
+        f.insertAdjacentHTML("afterend", `<div class="error" role="alert">${text}</div>`);
+      }
+    }
+    return good;
+  }
+  function show(n) {
+    [1, 2, 3].forEach((i) => ($(`#s${i}`).hidden = i !== n));
+    if (n === 3) {
+      $("#review").replaceChildren(...[...fields(1), ...fields(2)].flatMap((f) => {
+        const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = document.querySelector(`label[for=${f.id}]`).textContent;
+        dd.textContent = f.value;
+        return [dt, dd];
+      }));
+    }
+  }
+  document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => {
+    const now = [1, 2, 3].find((i) => !$(`#s${i}`).hidden), next = Number(b.dataset.next);
+    if (next < now || valid(now)) show(next);
+  }));
+  document.querySelectorAll("[data-cookies]").forEach((b) =>
+    b.addEventListener("click", () => ($("#cookies").hidden = true)));
+  $("#send").addEventListener("click", () => {
+    if (!$("#ok").checked) return;
+    window.submissions = (window.submissions || 0) + 1;
+    $("#s3").hidden = true;
+    $("#done").hidden = false;
+  });
+</script>
+</body>
+</html>
