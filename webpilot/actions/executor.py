@@ -1,0 +1,272 @@
+"""Carries out actions in a real browser."""
+
+from __future__ import annotations
+
+import os
+import secrets
+from pathlib import Path
+from types import TracebackType
+from typing import Self
+
+from playwright.sync_api import (
+    Browser,
+    BrowserContext,
+    Error,
+    Locator,
+    Page,
+    Playwright,
+    Route,
+    sync_playwright,
+)
+from pydantic import BaseModel
+
+from webpilot.actions.schema import (
+    Action,
+    AskHuman,
+    Click,
+    Finish,
+    Navigate,
+    Scroll,
+    Select,
+    Type,
+    Wait,
+)
+from webpilot.perception.ax_tree import scan
+from webpilot.perception.page_state import PageState
+from webpilot.policy.allowlist import Allowlist
+
+# Browsers format these themselves, so typing key by key does not work.
+_PICKER_TYPES = {"date", "time", "month", "week", "datetime-local", "color", "range"}
+_GONE = ("not attached", "detached", "context was destroyed", "stale")
+
+
+class ActionResult(BaseModel):
+    ok: bool
+    error: str | None = None
+    value_after: str | None = None
+    """What the field holds after typing or selecting; None when it cannot be read."""
+
+
+class BrowserSession:
+    """One browser tab that only opens addresses on its allowlist."""
+
+    def __init__(
+        self,
+        allowlist: Allowlist,
+        *,
+        headless: bool = True,
+        timeout_ms: int = 5_000,
+        key_delay_ms: int = 15,
+        page: Page | None = None,
+    ) -> None:
+        self._allowlist = allowlist
+        self._headless = headless
+        self._timeout = timeout_ms
+        self._key_delay = key_delay_ms
+        self._attr = f"data-wp-{secrets.token_hex(4)}"
+        self._playwright: Playwright | None = None
+        self._browser: Browser | None = None
+        self._borrowed = page is not None
+        self._page = page
+        self.blocked: list[str] = []
+
+    # --- lifecycle -----------------------------------------------------------------
+
+    def __enter__(self) -> Self:
+        if self._page is None:
+            self._playwright = sync_playwright().start()
+            try:
+                self._launch(self._playwright)
+            except BaseException:
+                self.close()
+                raise
+        self._watch(self.page.context)
+        return self
+
+    def _launch(self, playwright: Playwright) -> None:
+        remote = os.environ.get("WEBPILOT_BROWSER_WS")
+        chromium = playwright.chromium
+        self._browser = (
+            chromium.connect(remote) if remote else chromium.launch(headless=self._headless)
+        )
+        context = self._browser.new_context(
+            viewport={"width": 1280, "height": 800}, locale="de-DE", service_workers="block"
+        )
+        self._page = context.new_page()
+
+    def _watch(self, context: BrowserContext) -> None:
+        context.set_default_timeout(self._timeout)
+        context.route("**/*", self._filter)
+        context.on("page", self._on_new_page)
+
+    def __exit__(
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
+        trace: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def close(self) -> None:
+        if not self._borrowed:
+            if self._browser:
+                self._browser.close()
+            if self._playwright:
+                self._playwright.stop()
+        self._browser = self._playwright = self._page = None
+
+    @property
+    def page(self) -> Page:
+        if self._page is None:
+            raise RuntimeError("the browser session is not open")
+        return self._page
+
+    def _on_new_page(self, page: Page) -> None:
+        self._page = page  # follow links that open a new tab
+
+    def _filter(self, route: Route) -> None:
+        url = route.request.url
+        if self._allowlist.allows(url):
+            route.continue_()
+        else:
+            self.blocked.append(url)
+            route.abort("blockedbyclient")
+
+    def start_trace(self) -> None:
+        self.page.context.tracing.start(screenshots=True, snapshots=True)
+
+    def stop_trace(self, path: Path) -> None:
+        self.page.context.tracing.stop(path=path)
+
+    # --- looking -------------------------------------------------------------------
+
+    def goto(self, url: str) -> None:
+        if not self._allowlist.allows(url):
+            self.blocked.append(url)
+            raise PermissionError(f"blocked: {url} is not on this run's allowlist")
+        self.page.goto(url, wait_until="load")
+
+    def observe(self) -> tuple[PageState, bytes]:
+        """Return the page's state and a plain screenshot of the visible part."""
+        for attempt in range(3):
+            try:
+                self._settle()
+                page = self.page
+                cdp = page.context.new_cdp_session(page)
+                try:
+                    elements, raw = scan(page, cdp, self._attr)
+                finally:
+                    cdp.detach()
+                state = PageState(
+                    url=page.url,
+                    title=page.title(),
+                    elements=tuple(elements),
+                    errors=tuple(raw["errors"]),
+                    text=raw["text"],
+                    scroll_y=raw["scroll_y"],
+                    scroll_max=raw["scroll_max"],
+                )
+                return state, page.screenshot(scale="css")
+            except Error:
+                if attempt == 2:  # the page kept navigating under us
+                    raise
+                self.page.wait_for_timeout(300)
+        raise AssertionError("unreachable")
+
+    def _settle(self) -> None:
+        self.page.wait_for_load_state("domcontentloaded")
+        self.page.wait_for_timeout(100)
+
+    # --- acting --------------------------------------------------------------------
+
+    def execute(self, action: Action) -> ActionResult:
+        """Run one action. Problems come back as a result, so the agent can react."""
+        for attempt in range(3):
+            try:
+                result = self._perform(action)
+                break
+            except PermissionError as error:
+                return ActionResult(ok=False, error=str(error))
+            except Error as error:
+                message = error.message.splitlines()[0]
+                if attempt < 2 and any(sign in message.lower() for sign in _GONE):
+                    self.page.wait_for_timeout(200)
+                    continue
+                return ActionResult(ok=False, error=message)
+        # Redirects skip the request filter, so the landing address is checked as well.
+        if not self._allowlist.allows(self.page.url) and not self.page.url.startswith("chrome-"):
+            blocked = self.page.url
+            self.blocked.append(blocked)
+            self.page.goto("about:blank")
+            return ActionResult(ok=False, error=f"blocked: landed on {blocked}")
+        return result
+
+    def _perform(self, action: Action) -> ActionResult:
+        match action:
+            case Click(element_id=None, x=int(x), y=int(y)):
+                self.page.mouse.click(x, y)
+            case Click(element_id=int(element_id)):
+                return self._click(element_id)
+            case Type():
+                return self._type(action)
+            case Select():
+                return self._select(action)
+            case Scroll(direction=direction):
+                step = 600 if direction == "down" else -600
+                self.page.evaluate("(y) => window.scrollBy(0, y)", step)
+            case Navigate(url=url):
+                self.goto(url)
+            case Wait(ms=ms):
+                self.page.wait_for_timeout(ms)
+            case AskHuman() | Finish():
+                pass  # handled by the agent loop, not by the browser
+        return ActionResult(ok=True)
+
+    def _find(self, element_id: int) -> Locator | None:
+        found = self.page.locator(f'[{self._attr}="{element_id}"]')
+        return found if found.count() == 1 else None
+
+    def _click(self, element_id: int) -> ActionResult:
+        target = self._find(element_id)
+        if target is None:
+            return _missing(element_id)
+        if not target.is_visible() and target.evaluate("e => !!e.labels?.length"):
+            target = target.locator("xpath=ancestor::label").or_(
+                self.page.locator(f'label[for="{target.get_attribute("id")}"]')
+            )
+            target = target.first
+        target.click()
+        return ActionResult(ok=True)
+
+    def _type(self, action: Type) -> ActionResult:
+        target = self._find(action.element_id)
+        if target is None:
+            return _missing(action.element_id)
+        if (target.get_attribute("type") or "") in _PICKER_TYPES:
+            target.fill(action.text)
+        else:
+            target.click()
+            target.fill("")
+            target.press_sequentially(action.text, delay=self._key_delay)
+        secret = target.get_attribute("type") == "password"
+        value = None if secret else target.evaluate("e => e.value ?? e.innerText")
+        return ActionResult(ok=True, value_after=value)
+
+    def _select(self, action: Select) -> ActionResult:
+        target = self._find(action.element_id)
+        if target is None:
+            return _missing(action.element_id)
+        if target.evaluate("e => e.tagName") != "SELECT":
+            return ActionResult(ok=False, error="not a dropdown; click it instead")
+        labels: list[str] = target.evaluate("e => [...e.options].map(o => o.textContent.trim())")
+        if action.option not in labels:
+            return ActionResult(
+                ok=False, error=f"no option {action.option!r}; available: {' | '.join(labels)}"
+            )
+        target.select_option(index=labels.index(action.option))
+        value = target.evaluate("e => e.selectedOptions[0]?.textContent.trim() ?? ''")
+        return ActionResult(ok=True, value_after=value)
+
+
+def _missing(element_id: int) -> ActionResult:
+    return ActionResult(ok=False, error=f"element {element_id} is not on the page")
