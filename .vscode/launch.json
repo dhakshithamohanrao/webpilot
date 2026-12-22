@@ -13,6 +13,16 @@
       "console": "integratedTerminal"
     },
     {
+      "name": "Practice portal: address registration (http://localhost:5000)",
+      "type": "debugpy", "request": "launch", "module": "evals.de_forms.server",
+      "args": ["anmeldung"], "console": "integratedTerminal"
+    },
+    {
+      "name": "German form tasks (scripted, no API key)",
+      "type": "debugpy", "request": "launch", "module": "evals.runners.de_forms",
+      "args": ["--scripted", "--out", "runs/results"], "console": "integratedTerminal"
+    },
+    {
       "name": "Check the installation",
       "type": "debugpy", "request": "launch", "module": "webpilot.cli",
       "args": ["doctor"], "console": "integratedTerminal"

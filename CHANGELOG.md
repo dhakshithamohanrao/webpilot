@@ -4,6 +4,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Three German practice portals with 15 tasks, and a runner that scores the stored records. No AI score yet.
+- Approval before every irreversible action, in the terminal: approve, edit or reject.
+- Fixed rules that label actions, and a block on sending data during harmless steps.
+- An encrypted profile. The model works with placeholders instead of private values.
+- Masking of personal data in logs and saved screenshots.
+- An audit log of runs, steps and approvals in SQLite or Postgres, and `webpilot purge`.
+- SAFETY.md, with the rules, their tests and the open risks.
+
+### Changed
+
+- Playwright traces are only saved with `--trace`, because they cannot be masked.
+- The page summary says whether a section is open or closed.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

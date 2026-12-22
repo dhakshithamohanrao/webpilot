@@ -4,6 +4,7 @@ services:
     build: { context: ., dockerfile: docker/Dockerfile.agent }
     environment:
       WEBPILOT_BROWSER_WS: ws://browser:3000/
+      WEBPILOT_DATABASE_URL: postgresql://webpilot:local-development-only@postgres/webpilot
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     depends_on:
@@ -20,7 +21,7 @@ services:
       timeout: 5s
       retries: 30
 
-  # Not used yet: holds the audit log from Phase 2 onwards. Only reachable inside this network.
+  # Holds the audit log. Only reachable inside this network.
   postgres:
     image: postgres:18
     environment:

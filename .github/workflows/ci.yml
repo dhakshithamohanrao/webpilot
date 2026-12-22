@@ -24,18 +24,33 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_USER: webpilot, POSTGRES_PASSWORD: ci-only, POSTGRES_DB: webpilot }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest -n auto --cov --cov-fail-under=80
+      - name: Audit log on Postgres
+        run: uv run pytest tests/integration/test_gate.py -k "approved_form or rejected or edit"
+        env:
+          WEBPILOT_TEST_DATABASE_URL: postgresql://webpilot:ci-only@localhost/webpilot
 
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
       - run: docker compose up --build --exit-code-from agent
+      - run: |
+          docker compose -f docker-compose.eval.yml up --build --detach
+          for port in 5001 5002 5003; do
+            curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 "http://localhost:$port/" | grep "Schritt 1"
+          done
 
   secrets:
     runs-on: ubuntu-latest

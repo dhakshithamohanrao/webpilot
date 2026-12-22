@@ -1,0 +1,30 @@
+# Safety
+
+WebPilot fills in forms with real consequences, so the rules below are enforced in code, outside the AI model. The model can be wrong or be tricked by a page; these rules still hold. This is version 1, for local practice pages only ([ADR-001](docs/adr/ADR-001-scope.md)).
+
+## What is enforced
+
+| Rule | How | Test |
+|---|---|---|
+| Nothing irreversible happens without your approval | Every action is labelled read, reversible or irreversible ([classifier](webpilot/policy/classifier.py)). Irreversible ones wait at the [gate](webpilot/policy/gate.py) until you have seen the page and its fields and said yes. | [1,002 random runs](tests/unit/test_gate.py) against the practice portals; the same idea [in Chromium](tests/integration/test_gate.py) |
+| An approval counts once, and only for what you saw | It is tied to a hash of the page, its fields and the button. If anything changes while you decide, nothing is sent. | `test_an_approval_holds_once_and_only_for_what_was_shown`, `test_a_button_that_changes_while_the_user_decides_is_not_pressed` |
+| Unknown buttons count as irreversible | Only a fixed list of labels such as "Weiter" passes without a question. The visible text and the text for screen readers both have to be harmless. | [every keyword and tricky labels](tests/unit/test_classifier.py) |
+| Pages cannot send data behind your back | While the agent types, ticks boxes or scrolls, the browser blocks every request that sends data. | `test_a_page_cannot_send_data_during_a_harmless_step` |
+| The agent stays on the site it was given | Every request is checked against the [allowlist](webpilot/policy/allowlist.py). Blocked addresses are logged. | [allowlist tests](tests/unit/test_allowlist.py) |
+| The model does not get your private data up front | The [profile](webpilot/memory/profile.py) is encrypted on disk. The model writes `{{iban}}`, and the value is filled in at the last moment. IBAN, tax ID and insurance number only go into a field whose label fits. | [profile tests](tests/unit/test_privacy.py) |
+| Logs and saved screenshots are masked | Profile values, IBANs, tax IDs, insurance numbers, dates, e-mail addresses and phone numbers are replaced or blacked out before saving. A small German language model looks for other names. | [log test](tests/unit/test_privacy.py), and a full run in which no profile value may reach the disk |
+| Every step is on record | [Audit log](webpilot/storage/audit.py): time, page, reasoning, action, label and rule, who approved, outcome. An approval is stored before the action happens. `webpilot purge` deletes records older than 7 days. | `test_an_approved_form_is_submitted_and_everything_is_on_record` |
+| Runs end | At most 40 steps, 10 minutes and 0.50 USD per run. | [agent tests](tests/integration/test_agent.py) |
+
+![The approval question in the terminal](docs/images/p2/approval_cli.png)
+
+![Rows of the audit log with personal data masked](docs/images/p2/audit_masked.png)
+
+## What can still go wrong
+
+- **A misleading "Weiter".** If a page with input fields submits for good under a harmless label, no question is asked. Pages that only show a summary always need approval, whatever the button says.
+- **Links and form fields sent by address.** Following a link or loading an address is not treated as sending. A badly built site could change something that way.
+- **Filled-in values are visible to the AI provider.** The screenshot of a filled form shows them, and the provider processes that screenshot. Only made-up data should be used for now.
+- **Masking can miss things.** Names that are in neither the profile nor recognised by the language model stay readable, and so do addresses you type into the goal yourself. A Playwright trace (`--trace`) is not masked at all.
+- **Instructions hidden in pages.** The prompt tells the model to ignore them, and the rules above limit the damage. A detector and a test suite for this come in Phase 3.
+- **You.** The approval is only as good as the look you take at it.
