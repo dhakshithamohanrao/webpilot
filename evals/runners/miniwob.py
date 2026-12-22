@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from pydantic import BaseModel
 
 from evals.stats import wilson
@@ -22,7 +23,7 @@ from webpilot.agent.graph import run_agent
 from webpilot.agent.prompts import prompt_hash
 from webpilot.agent.state import Caps
 from webpilot.models.base import VisionLLM
-from webpilot.models.frontier import FrontierModel
+from webpilot.models.choose import choose_model
 from webpilot.policy.allowlist import Allowlist
 
 TASKS = (
@@ -103,13 +104,14 @@ def report(results: list[TaskResult], model: str, now: datetime) -> dict[str, An
     }
 
 
-def main(make_model: Callable[[], VisionLLM] = FrontierModel) -> int:
+def main(make_model: Callable[[], VisionLLM] = choose_model) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, required=True, help="miniwob-plusplus/miniwob/html")
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--tasks", nargs="+", default=TASKS, choices=TASKS, metavar="TASK")
     args = parser.parse_args()
+    load_dotenv(Path(".env"))
     model = make_model()
     results = []
     for task in args.tasks:

@@ -1,5 +1,5 @@
-# Costs money for every run (at most 5 USD, usually far less), so it does nothing until an
-# ANTHROPIC_API_KEY secret is added to the repository.
+# Can cost money for every run (at most about 5 USD), so it does nothing until a
+# GEMINI_API_KEY or ANTHROPIC_API_KEY secret is added to the repository.
 name: Nightly smoke eval
 on:
   schedule:
@@ -15,9 +15,10 @@ jobs:
     timeout-minutes: 75
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - id: key
-        run: echo "set=${{ env.ANTHROPIC_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+        run: echo "set=${{ env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
       - if: steps.key.outputs.set == 'true'
         uses: actions/checkout@v7.0.1
       - if: steps.key.outputs.set == 'true'

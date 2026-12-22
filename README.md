@@ -22,7 +22,7 @@ uv run playwright install chromium
 uv run webpilot demo --headed
 ```
 
-To let the AI model decide the steps, copy `.env.example` to `.env`, add an Anthropic API key, and run:
+To let the AI model decide the steps, copy `.env.example` to `.env`, add a Google Gemini or Anthropic API key, and run:
 
 ```
 uv run webpilot run --headed --url webpilot/demo/anmeldung.html --goal "Fill in this registration for Sara Beispiel, born 14 March 1996, single, moving to Musterweg 5, 80331 München on 1 February 2027. Stop at the review page and do not submit."

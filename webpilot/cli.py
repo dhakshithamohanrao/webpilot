@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 import tempfile
 from importlib.metadata import version
@@ -19,7 +18,7 @@ from webpilot.agent.graph import run_agent
 from webpilot.agent.prompts import prompt_hash
 from webpilot.agent.state import AgentState, Caps, StepRecord
 from webpilot.models.base import VisionLLM
-from webpilot.models.frontier import FrontierModel
+from webpilot.models.choose import KEYS, choose_model, provider
 from webpilot.policy.allowlist import Allowlist, NotAllowedError
 from webpilot.runs import RunFolder
 
@@ -78,8 +77,8 @@ def _doctor() -> int:
         state, _ = session.observe()
     ok = [element.name for element in state.elements] == ["Weiter"]
     print(f"browser: {'ok' if ok else 'started, but the page could not be read'}")
-    key = bool(os.environ.get("ANTHROPIC_API_KEY"))
-    print(f"API key: {'set' if key else 'not set (only `webpilot demo` works without one)'}")
+    chosen = provider()
+    print(f"API key: {KEYS[chosen] if chosen else 'none (only `webpilot demo` works without one)'}")
     return 0 if ok else 1
 
 
@@ -132,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             state = _run(
                 url,
                 args.goal,
-                FrontierModel(),
+                choose_model(),
                 caps,
                 headed=args.headed,
                 slow=False,

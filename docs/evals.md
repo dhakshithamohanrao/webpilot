@@ -11,8 +11,8 @@ uv run --isolated --no-dev --with browsergym-miniwob==0.14.3 playwright install 
 uv run --isolated --no-dev --with browsergym-miniwob==0.14.3 python -m evals.runners.miniwob --html .cache/miniwob-plusplus/miniwob/html
 ```
 
-The last command needs an API key and costs money. Each task stops at 0.25 USD, so 20 tasks cost at most about 5 USD. Use `--tasks click-test enter-text` for a cheaper first try.
+The last command needs an API key and costs money unless the key is on Gemini's free tier. Each task stops at 0.25 USD, so 20 tasks cost at most about 5 USD. Use `--tasks click-test enter-text` for a cheaper first try.
 
 Success is decided by MiniWoB's own reward, never by what the agent says. The result file in `results/` records the commit, model, prompt version, every task and a Wilson 95% confidence interval.
 
-The nightly workflow runs the same thing once the repository has an `ANTHROPIC_API_KEY` secret.
+The nightly workflow runs the same thing once the repository has a `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` secret.

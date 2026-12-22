@@ -5,6 +5,7 @@ services:
     environment:
       WEBPILOT_BROWSER_WS: ws://browser:3000/
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     depends_on:
       browser: { condition: service_healthy }
       postgres: { condition: service_healthy }

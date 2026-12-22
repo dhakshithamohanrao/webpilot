@@ -12,7 +12,8 @@ import pytest
 
 from webpilot.agent.prompts import wrap_untrusted
 from webpilot.models.base import ModelError, Proposal, Verdict
-from webpilot.models.frontier import FrontierModel, output_schema
+from webpilot.models.frontier import FrontierModel
+from webpilot.models.structured import output_schema
 from webpilot.perception.page_state import PageState
 
 PAGE = PageState(url="http://localhost/", title="Formular", elements=(), text="Seitentext")
