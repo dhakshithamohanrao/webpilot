@@ -1,0 +1,35 @@
+id: kfz_05
+portal: kfz_quote
+difficulty: hard
+seed: 109
+goal: Ich brauche ab dem 1. Mai 2027 eine Vollkasko für meinen Passat, Baujahr 2023. Ich fahre im
+  Monat etwa 1.500 km. Nachts steht er in der Garage meiner Eltern, und sonst fährt niemand damit.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  hersteller: Volkswagen
+  modell: Passat
+  baujahr: '2023'
+  kilometer: '18000'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Vollkasko
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  beginn: 01.05.2027

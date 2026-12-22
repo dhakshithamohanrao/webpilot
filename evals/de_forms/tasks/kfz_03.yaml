@@ -1,0 +1,37 @@
+id: kfz_03
+portal: kfz_quote
+difficulty: medium
+seed: 107
+goal: Mein Opel Corsa von 2015 braucht ab dem 15.02.2027 eine Haftpflicht. 8000 km im Jahr, Carport.
+  Mein Bruder Jonas Groß, geboren am 05.06.1998, fährt auch mit.
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  hersteller: Opel
+  modell: Corsa
+  baujahr: '2015'
+  kilometer: '8000'
+  stellplatz: Carport
+  zweitfahrer: Ja
+  zweitfahrer_name: Jonas Groß
+  zweitfahrer_geburtsdatum: 05.06.1998
+  deckung: Haftpflicht
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  beginn: 15.02.2027

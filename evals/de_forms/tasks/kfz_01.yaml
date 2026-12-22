@@ -1,0 +1,35 @@
+id: kfz_01
+portal: kfz_quote
+difficulty: easy
+seed: 105
+goal: Versichere meinen VW Golf, Baujahr 2019, ab dem 01.03.2027. Ich fahre 12.000 km im Jahr, das
+  Auto steht nachts in der Garage, nur ich fahre. Ich möchte Teilkasko.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  hersteller: Volkswagen
+  modell: Golf
+  baujahr: '2019'
+  kilometer: '12000'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Teilkasko
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  beginn: 01.03.2027

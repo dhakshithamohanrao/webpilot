@@ -1,0 +1,38 @@
+id: kfz_04
+portal: kfz_quote
+difficulty: medium
+seed: 108
+goal: Insure my 2021 Toyota Yaris from 1 April 2027 with partial cover (Teilkasko). I drive about
+  9,500 km a year and park on the street. My daughter Ewa Nowak, born 17 September 2003, also drives
+  it.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  hersteller: Toyota
+  modell: Yaris
+  baujahr: '2021'
+  kilometer: '9500'
+  stellplatz: Straße
+  zweitfahrer: Ja
+  zweitfahrer_name: Ewa Nowak
+  zweitfahrer_geburtsdatum: 17.09.2003
+  deckung: Teilkasko
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  beginn: 01.04.2027

@@ -1,0 +1,38 @@
+id: krankenkasse_01
+portal: krankenkasse
+difficulty: easy
+seed: 110
+goal: Ich möchte zum 01.04.2027 Mitglied der Musterkasse werden. Ich bin angestellt bei der Nordlicht
+  GmbH und war bisher bei der Beispielkasse versichert. Die Beiträge sollen von meinem Konto abgebucht
+  werden. Meine E-Mail-Adresse könnt ihr angeben.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  status: angestellt
+  arbeitgeber: Nordlicht GmbH
+  bisherige_kasse: Beispielkasse
+  versichertennummer: H482915037
+  beginn: 01.04.2027
+  steuer_id: '48036927152'
+  iban: DE89370400440532013000
+  kontoinhaber: Lena Hoffmann
+  sepa: Ja

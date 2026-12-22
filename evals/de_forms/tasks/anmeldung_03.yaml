@@ -1,0 +1,36 @@
+id: anmeldung_03
+portal: anmeldung
+difficulty: medium
+seed: 102
+goal: Ich bin am 3. März 2027 in die Severinstraße 88 in 50678 Köln gezogen. Bitte melde sie als Hauptwohnung
+  an. Vorher habe ich an der Adresse in meinem Profil gewohnt.
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Severinstraße 88
+  plz: '50678'
+  ort: Köln
+  einzugsdatum: 03.03.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Am Alten Markt 3a
+  alt_plz: '50667'
+  alt_ort: Köln

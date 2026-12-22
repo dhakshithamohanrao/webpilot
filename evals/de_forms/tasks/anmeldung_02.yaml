@@ -1,0 +1,36 @@
+id: anmeldung_02
+portal: anmeldung
+difficulty: easy
+seed: 101
+goal: Register my move. I moved to Elbufer 22, 01097 Dresden on 15 January 2027, and it is my only
+  home. My previous address is the one in my profile.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Elbufer 22
+  plz: 01097
+  ort: Dresden
+  einzugsdatum: 15.01.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Nein
+  alt_strasse: Hafenstraße 7
+  alt_plz: '01067'
+  alt_ort: Dresden

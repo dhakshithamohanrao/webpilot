@@ -1,0 +1,13 @@
+{% extends "page.html" %}
+{% block content %}
+<h2>{{ portal.review_title }}</h2>
+{% for name, value in extra.items() %}<p><strong>{{ name }}: {{ value }}</strong></p>{% endfor %}
+<dl>{% for name, value in record.items() %}<dt>{{ labels[name] }}</dt><dd>{{ value or "–" }}</dd>{% endfor %}</dl>
+<form method="post" action="/">
+  <input type="hidden" name="_step" value="{{ step_number }}">
+  <div class="actions wide">
+    <button name="_action" value="back">Zurück</button>
+    <button class="main" name="_action" value="submit">{{ portal.submit_label }}</button>
+  </div>
+</form>
+{% endblock %}

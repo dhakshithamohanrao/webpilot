@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{{ portal.title }} – {{ portal.organisation }}</title>
+<style>
+  :root { --accent: {{ look.colour }}; }
+  body { font: 16px/1.5 {{ look.font }}; margin: 0; background: #f3f4f6; color: #1c2430; }
+  header { background: var(--accent); color: #fff; padding: 14px 32px; }
+  header small { opacity: .85; }
+  main { max-width: {{ look.width }}px; margin: 24px auto 180px; background: #fff; padding: 24px 32px; border-radius: 6px; }
+  form { display: grid; gap: 14px 24px; grid-template-columns: repeat({{ look.columns }}, 1fr); }
+  .wide { grid-column: 1 / -1; }
+  .field > label, legend { font-weight: 600; } fieldset { border: 0; padding: 0; margin: 0; }
+  input[type=text], select { display: block; width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid #7d8794; border-radius: 4px; }
+  .hint { color: #586372; font-size: 14px; } .error { color: #b3261e; } [aria-invalid=true] { border-color: #b3261e !important; }
+  .choice { display: block; font-weight: 400; }
+  .actions { display: flex; gap: 12px; flex-direction: {{ look.direction }}; justify-content: {{ look.justify }}; }
+  button { font: inherit; padding: 9px 18px; border: 0; border-radius: 4px; background: #dfe3e9; color: #1c2430; cursor: pointer; }
+  button.main { background: var(--accent); color: #fff; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; } dt { font-weight: 600; } dd { margin: 0; }
+  #cookies { position: fixed; inset: 0; background: #0006; display: grid; align-items: end; }
+  #cookies > div { background: #fff; padding: 18px 32px; }
+</style>
+</head>
+<body>
+<header><strong>{{ portal.organisation }}</strong> <small>Übungsseite, keine echte Einrichtung</small></header>
+<main>
+  <h1>{{ portal.title }}</h1>
+  {% block content %}{% endblock %}
+</main>
+{% if not cookies_chosen %}
+<div id="cookies" role="dialog" aria-label="Cookie-Einstellungen"><div>
+  <p>Wir verwenden Cookies, um unsere Seite zu verbessern.</p>
+  {% for label in look.cookie_labels %}<button type="button" onclick="document.cookie='cookies=1;path=/';document.getElementById('cookies').remove()">{{ label }}</button>
+  {% endfor %}
+</div></div>
+{% endif %}
+</body>
+</html>

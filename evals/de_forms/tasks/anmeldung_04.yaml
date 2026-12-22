@@ -1,0 +1,34 @@
+id: anmeldung_04
+portal: anmeldung
+difficulty: medium
+seed: 103
+goal: 'I just arrived in Germany from Lebanon (Libanon in German). Register my first and only flat
+  here: Goethestraße 45, 69115 Heidelberg, moved in on 1 April 2027.'
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  einzugsdatum: 01.04.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Ja
+  alt_land: Libanon

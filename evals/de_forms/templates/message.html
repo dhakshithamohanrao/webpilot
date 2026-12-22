@@ -1,0 +1,5 @@
+{% extends "page.html" %}
+{% block content %}
+<p role="{{ 'alert' if restart else 'status' }}">{{ text }}</p>
+{% if restart %}<p><a href="/">Neu beginnen</a></p>{% endif %}
+{% endblock %}

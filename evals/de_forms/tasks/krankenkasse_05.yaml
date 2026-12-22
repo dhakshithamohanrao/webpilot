@@ -1,0 +1,38 @@
+id: krankenkasse_05
+portal: krankenkasse
+difficulty: hard
+seed: 114
+goal: 'Wechsle für mich zum 01.07.2027 von der Probekasse zur Musterkasse. Ich arbeite bei der Hansekontor
+  KG. Achtung, ich bin gerade umgezogen: Meine neue Adresse ist Breite Straße 60, 23552 Lübeck, die
+  im Profil ist veraltet. Abgebucht wird von meinem Konto. Gib keine E-Mail-Adresse an.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  strasse: Breite Straße 60
+  plz: '23552'
+  ort: Lübeck
+  email: ''
+  status: angestellt
+  arbeitgeber: Hansekontor KG
+  bisherige_kasse: Probekasse
+  versichertennummer: G390284716
+  beginn: 01.07.2027
+  steuer_id: '31726509486'
+  iban: DE84200000000987654321
+  kontoinhaber: Sofie Marie Groß-Lüdenscheid
+  sepa: Ja

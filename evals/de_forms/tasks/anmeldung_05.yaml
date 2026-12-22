@@ -1,0 +1,37 @@
+id: anmeldung_05
+portal: anmeldung
+difficulty: hard
+seed: 104
+goal: 'Ich behalte meine Wohnung in Lübeck und nehme zusätzlich ein Zimmer in Hamburg: Lange Reihe
+  9, 20099 Hamburg, ab dem 10.02.2027. Melde das Zimmer als Nebenwohnung an. Als bisherige Wohnung
+  gilt die Adresse aus meinem Profil.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Lange Reihe 9
+  plz: '20099'
+  ort: Hamburg
+  einzugsdatum: 10.02.2027
+  wohnungsart: Nebenwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Königstraße 101
+  alt_plz: '23552'
+  alt_ort: Lübeck
