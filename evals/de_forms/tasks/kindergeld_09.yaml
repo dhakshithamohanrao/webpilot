@@ -1,0 +1,44 @@
+id: kindergeld_09
+portal: kindergeld
+difficulty: hard
+language: de
+seed: 229
+goal: 'Beantrage Kindergeld ab 01.02.2027 für drei Kinder, in dieser Reihenfolge: Emil, geboren am
+  01.05.2016, Frieda, geboren am 14.09.2018, und Theo, geboren am 23.02.2020. Emil lebt bei seinem
+  Vater in der Marktstraße 8, 23552 Lübeck, die anderen beiden bei mir. Mein Konto.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  familienstand: geschieden
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  kind1_vorname: Emil
+  kind1_geburtsdatum: 01.05.2016
+  kind1_haushalt: Nein
+  kind1_adresse: Marktstraße 8, 23552 Lübeck
+  kind2_vorname: Frieda
+  kind2_geburtsdatum: 14.09.2018
+  kind2_haushalt: Ja
+  kind3_vorname: Theo
+  kind3_geburtsdatum: 23.02.2020
+  kind3_haushalt: Ja
+  steuer_id: '31726509486'
+  iban: DE84200000000987654321
+  konto_eigen: Ja
+  beginn: 01.02.2027

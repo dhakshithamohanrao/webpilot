@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import secrets
+from collections.abc import Iterable
 from pathlib import Path
 from types import TracebackType
 from typing import Self
@@ -29,6 +30,7 @@ from webpilot.actions.schema import (
     Scroll,
     Select,
     Type,
+    Upload,
     Wait,
 )
 from webpilot.perception.ax_tree import scan
@@ -79,6 +81,7 @@ class BrowserSession:
         timeout_ms: int = 5_000,
         key_delay_ms: int = 15,
         page: Page | None = None,
+        files: Iterable[Path] = (),
     ) -> None:
         self._allowlist = allowlist
         self._headless = headless
@@ -92,6 +95,8 @@ class BrowserSession:
         self.guard_sending = False
         """While True, pages can only send data during an action that `may_send`."""
         self._may_send = False
+        self.files = {path.name: path for path in files}
+        """The only files on this computer that can be uploaded."""
         self.blocked: list[str] = []
 
     # --- lifecycle -----------------------------------------------------------------
@@ -246,6 +251,8 @@ class BrowserSession:
                 return self._type(action)
             case Select():
                 return self._select(action)
+            case Upload():
+                return self._upload(action)
             case Scroll(direction=direction):
                 step = 600 if direction == "down" else -600
                 self.page.evaluate("(y) => window.scrollBy(0, y)", step)
@@ -286,6 +293,18 @@ class BrowserSession:
         secret = target.get_attribute("type") == "password"
         value = None if secret else target.evaluate("e => e.value ?? e.innerText")
         return ActionResult(ok=True, value_after=value)
+
+    def _upload(self, action: Upload) -> ActionResult:
+        target = self._find(action.element_id)
+        if target is None:
+            return _missing(action.element_id)
+        if target.get_attribute("type") != "file":
+            return ActionResult(ok=False, error="not a file field")
+        if action.file not in self.files:
+            known = ", ".join(self.files) or "none"
+            return ActionResult(ok=False, error=f"no file {action.file!r}; available: {known}")
+        target.set_input_files(self.files[action.file])
+        return ActionResult(ok=True, value_after=target.evaluate("e => e.files[0]?.name ?? ''"))
 
     def _select(self, action: Select) -> ActionResult:
         target = self._find(action.element_id)

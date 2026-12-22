@@ -1,6 +1,7 @@
 id: kfz_01
 portal: kfz_quote
-difficulty: easy
+difficulty: medium
+language: de
 seed: 105
 goal: Versichere meinen VW Golf, Baujahr 2019, ab dem 01.03.2027. Ich fahre 12.000 km im Jahr, das
   Auto steht nachts in der Garage, nur ich fahre. Ich möchte Teilkasko.

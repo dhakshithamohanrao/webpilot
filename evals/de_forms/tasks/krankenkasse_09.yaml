@@ -1,0 +1,39 @@
+id: krankenkasse_09
+portal: krankenkasse
+difficulty: easy
+language: de
+seed: 217
+one_page: true
+goal: Mitgliedschaft bei der Musterkasse ab 01.06.2027, bitte. Ich bin angestellt bei der Kaffeerösterei
+  Kassel und bei der Probekasse versichert. Lastschrift von meinem Konto, keine E-Mail.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: ''
+  status: angestellt
+  arbeitgeber: Kaffeerösterei Kassel
+  bisherige_kasse: Probekasse
+  versichertennummer: H482915037
+  beginn: 01.06.2027
+  steuer_id: '48036927152'
+  iban: DE89370400440532013000
+  kontoinhaber: Lena Hoffmann
+  sepa: Ja

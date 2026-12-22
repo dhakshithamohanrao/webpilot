@@ -24,6 +24,8 @@ def scan(page: Page, cdp: CDPSession, attr: str) -> tuple[list[Element], dict[st
         role, name = names.get(item["id"], ("", ""))
         if role not in _VAGUE_ROLES:
             item["role"] = _RENAME.get(role, role)
+        if item["input_type"] == "file":  # Chromium calls it a button named "no file chosen"
+            item["role"], name = "file", ""
         if name:
             item["name"] = name[:200]
         elements.append(Element.model_validate(item))

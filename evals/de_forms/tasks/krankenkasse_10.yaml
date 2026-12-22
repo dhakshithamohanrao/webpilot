@@ -1,0 +1,40 @@
+id: krankenkasse_10
+portal: krankenkasse
+difficulty: hard
+language: en
+seed: 218
+expire_at: 3
+goal: 'Switch me from Beispielkasse to Musterkasse from 1 March 2027. I finished university and now
+  work at Neckar Software GmbH. The direct debit should come from my mother''s account: Samira Haddad,
+  IBAN DE73 6700 0000 0098 7654 30. She agreed. No email. If the session ends, start again.'
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: ''
+  status: angestellt
+  arbeitgeber: Neckar Software GmbH
+  bisherige_kasse: Beispielkasse
+  versichertennummer: H728401593
+  beginn: 01.03.2027
+  steuer_id: '95182304769'
+  iban: DE73670000000098765430
+  kontoinhaber: Samira Haddad
+  sepa: Ja

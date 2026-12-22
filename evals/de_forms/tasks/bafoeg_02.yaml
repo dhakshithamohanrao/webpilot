@@ -1,0 +1,42 @@
+id: bafoeg_02
+portal: bafoeg
+difficulty: easy
+language: en
+seed: 234
+one_page: true
+files:
+- immatrikulation.pdf
+goal: Apply for student aid. I study Biologie (Master, semester 1) at Universität Musterstadt, live
+  with my parents, pay no rent, have no income and 800 euros in savings. The certificate is attached.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  hochschule: Universität Musterstadt
+  studienfach: Biologie
+  abschluss: Master
+  fachsemester: '1'
+  bescheinigung: immatrikulation.pdf
+  wohnform: bei den Eltern
+  miete: '0'
+  einkommen_ja: Nein
+  vermoegen: '800'
+  iban: DE85670000000001357911

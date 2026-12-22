@@ -1,0 +1,40 @@
+id: krankenkasse_12
+portal: krankenkasse
+difficulty: hard
+language: de
+seed: 220
+expire_at: 2
+goal: 'Zum 1. September 2027 will ich von der Probekasse zur Musterkasse. Ich arbeite bei der Elbwerft
+  AG. Ich bin umgezogen: Elbufer 22, 01097 Dresden. Abbuchung von meinem Konto, keine E-Mail. Falls
+  die Sitzung abläuft, fang neu an.'
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  strasse: Elbufer 22
+  plz: 01097
+  ort: Dresden
+  email: ''
+  status: angestellt
+  arbeitgeber: Elbwerft AG
+  bisherige_kasse: Probekasse
+  versichertennummer: N561830294
+  beginn: 01.09.2027
+  steuer_id: '72409183654'
+  iban: DE05850000000024681012
+  kontoinhaber: Piotr Nowak
+  sepa: Ja

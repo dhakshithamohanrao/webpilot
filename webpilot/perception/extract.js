@@ -78,7 +78,7 @@
       input_type: e.tagName === "INPUT"
         ? (/^cc-/.test(e.autocomplete || "") ? "payment" : e.type) : "",
       submits: !!e.form && /^(submit|image)$/.test(e.type || ""),
-      value: secret ? (e.value ? "(hidden)" : "")
+      value: e.type === "file" ? clean(e.files[0]?.name) : secret ? (e.value ? "(hidden)" : "")
         : e.tagName === "SELECT" ? clean(e.selectedOptions[0]?.textContent)
         : /^(checkbox|radio|submit|button|reset|file)$/.test(e.type || "") ? ""
         : clean(e.value ?? ""),

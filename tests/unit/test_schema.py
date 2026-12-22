@@ -15,6 +15,7 @@ adapter: TypeAdapter[Action] = TypeAdapter(Action)
         {"kind": "click", "x": 10, "y": 20},
         {"kind": "type", "element_id": 1, "text": "München"},
         {"kind": "select", "element_id": 1, "option": "ledig"},
+        {"kind": "upload", "element_id": 1, "file": "nachweis.pdf"},
         {"kind": "scroll", "direction": "down"},
         {"kind": "navigate", "url": "http://localhost/"},
         {"kind": "wait", "ms": 100},

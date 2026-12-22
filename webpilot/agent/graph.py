@@ -15,7 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
 from webpilot.actions.executor import ActionResult, BrowserSession
-from webpilot.actions.schema import Action, AskHuman, Click, Finish, Select, Type
+from webpilot.actions.schema import Action, AskHuman, Click, Finish, Select, Type, Upload
 from webpilot.agent.state import AgentState, Caps, Status, StepRecord
 from webpilot.agent.verifier import Check, check_by_rules
 from webpilot.memory.profile import Profile, ProfileError
@@ -80,6 +80,8 @@ def run_agent(
     waited = 0.0  # time spent waiting for a person does not count
     session.guard_sending = gate is not None
     goal_text = f"{goal}\n\nThe user's profile:\n{profile.describe()}" if profile else goal
+    if session.files:
+        goal_text += "\n\nFiles you may upload: " + ", ".join(session.files)
 
     def time_left() -> float:
         return limits.max_seconds - (clock() - begun - waited)
@@ -327,7 +329,7 @@ def run_agent(
 
 def _describe(action: Action, page: PageState) -> str:
     """Name the target in words, because its number is different at the next step."""
-    if isinstance(action, Click | Type | Select) and action.element_id is not None:
+    if isinstance(action, Click | Type | Select | Upload) and action.element_id is not None:
         element = page.element(action.element_id)
         return f'{element.role} "{element.name}"' if element else f"#{action.element_id}"
     return ""

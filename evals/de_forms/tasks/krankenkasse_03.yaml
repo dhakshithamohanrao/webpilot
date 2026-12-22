@@ -1,6 +1,7 @@
 id: krankenkasse_03
 portal: krankenkasse
 difficulty: medium
+language: de
 seed: 112
 goal: Ich studiere an der Universität Musterstadt und will ab dem 1. April 2027 zur Musterkasse wechseln.
   Bisher bin ich bei der Beispielkasse. Lastschrift von meinem Konto ist in Ordnung. Bitte keine E-Mail-Adresse

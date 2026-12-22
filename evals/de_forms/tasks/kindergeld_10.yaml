@@ -1,0 +1,42 @@
+id: kindergeld_10
+portal: kindergeld
+difficulty: hard
+language: en
+seed: 230
+expire_at: 3
+goal: Apply for child benefit from the first of June 2027 for Mila (born 12 January 2027) and Anton
+  (born 5 August 2022), Mila first. Anton lives with his grandparents at Lindenhof 3, 27568 Bremerhaven,
+  Mila lives with me. Pay to my account. If the session ends, start again.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  familienstand: verheiratet
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  kind1_vorname: Mila
+  kind1_geburtsdatum: 12.01.2027
+  kind1_haushalt: Ja
+  kind2_vorname: Anton
+  kind2_geburtsdatum: 05.08.2022
+  kind2_haushalt: Nein
+  kind2_adresse: Lindenhof 3, 27568 Bremerhaven
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  konto_eigen: Ja
+  beginn: 01.06.2027

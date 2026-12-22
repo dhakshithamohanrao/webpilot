@@ -1,0 +1,37 @@
+id: kfz_11
+portal: kfz_quote
+difficulty: hard
+language: en
+seed: 212
+goal: 'Partial cover (Teilkasko) for a BMW X1 built in 2021, from 10 May 2027. I drive 250 km a week,
+  count 52 weeks. It is parked on the street. Nobody else drives it. My street has changed: I now
+  live at Breite Straße 60, same postcode and town.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  hersteller: BMW
+  modell: X1
+  baujahr: '2021'
+  kilometer: '13000'
+  stellplatz: Straße
+  zweitfahrer: Nein
+  deckung: Teilkasko
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  strasse: Breite Straße 60
+  plz: '23552'
+  ort: Lübeck
+  beginn: 10.05.2027

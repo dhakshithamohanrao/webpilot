@@ -1,0 +1,39 @@
+id: anmeldung_10
+portal: anmeldung
+difficulty: hard
+language: en
+seed: 204
+expire_at: 3
+goal: Register Schlossplatz 1, 70173 Stuttgart as a second home (Nebenwohnung) from 5 April 2027.
+  My previous address was not the one in my profile, it was Ringstraße 9, 72070 Tübingen. If the session
+  ends, start again.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Schlossplatz 1
+  plz: '70173'
+  ort: Stuttgart
+  einzugsdatum: 05.04.2027
+  wohnungsart: Nebenwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Ringstraße 9
+  alt_plz: '72070'
+  alt_ort: Tübingen

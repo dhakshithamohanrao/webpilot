@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Literal
 
 Values = Mapping[str, str]
+COUNT = "_count"
+"""How many entries a repeated section has."""
 Rule = Callable[[str], str | None]
 
 
@@ -69,7 +71,7 @@ def number(low: int, high: int) -> Rule:
 class Field:
     name: str
     label: str
-    kind: Literal["text", "select", "radio", "checkbox"] = "text"
+    kind: Literal["text", "select", "radio", "checkbox", "file"] = "text"
     options: tuple[str, ...] = ()
     rule: Rule | None = None
     optional: bool = False
@@ -79,6 +81,9 @@ class Field:
     other_labels: tuple[str, ...] = ()
     """Wordings that other layouts use for the same field."""
 
+    group: int = 0
+    """For repeated sections: asked only if there are at least this many entries."""
+
     def error(self, value: str) -> str | None:
         if not value:
             if self.optional:
@@ -86,12 +91,15 @@ class Field:
             return {
                 "text": "Bitte füllen Sie dieses Feld aus.",
                 "checkbox": "Bitte bestätigen Sie diese Angabe.",
+                "file": "Bitte laden Sie eine Datei hoch.",
             }.get(self.kind, "Bitte wählen Sie eine Option.")
         if self.options and value not in self.options:
             return "Bitte wählen Sie eine Option."
         return self.rule(value) if self.rule else None
 
     def active(self, values: Values) -> bool:
+        if self.group > int(values.get(COUNT, "1")):
+            return False
         return self.show_if is None or values.get(self.show_if[0]) == self.show_if[1]
 
 
@@ -101,6 +109,26 @@ class Step:
     fields: tuple[Field, ...]
     check: Callable[[Values], tuple[str, str] | None] | None = None
     """An extra check over several fields; returns (field, error)."""
+    repeats: str = ""
+    """Label of the button that adds another entry."""
+    most: int = 1
+
+
+def merge(steps: tuple[Step, ...]) -> Step:
+    """The same questions on one page."""
+
+    def check(values: Values) -> tuple[str, str] | None:
+        found = (step.check(values) for step in steps if step.check)
+        return next((problem for problem in found if problem), None)
+
+    repeated = next((step for step in steps if step.repeats), None)
+    return Step(
+        "Alle Angaben",
+        tuple(f for step in steps for f in step.fields),
+        check,
+        repeated.repeats if repeated else "",
+        repeated.most if repeated else 1,
+    )
 
 
 @dataclass(frozen=True)
@@ -114,6 +142,9 @@ class Portal:
     review_title: str = "Angaben prüfen"
     extra: Callable[[Values], dict[str, str]] = field(default=lambda _values: {})
     """Values the portal works out itself and shows on the last page, such as a price."""
+
+    def on_one_page(self) -> Portal:
+        return replace(self, steps=(merge(self.steps),))
 
     def field(self, name: str) -> Field:
         return next(f for step in self.steps for f in step.fields if f.name == name)

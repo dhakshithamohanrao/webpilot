@@ -1,6 +1,7 @@
 id: krankenkasse_01
 portal: krankenkasse
-difficulty: easy
+difficulty: medium
+language: de
 seed: 110
 goal: Ich möchte zum 01.04.2027 Mitglied der Musterkasse werden. Ich bin angestellt bei der Nordlicht
   GmbH und war bisher bei der Beispielkasse versichert. Die Beiträge sollen von meinem Konto abgebucht

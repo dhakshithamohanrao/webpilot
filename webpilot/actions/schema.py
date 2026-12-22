@@ -45,6 +45,14 @@ class Select(_Action):
     option: str
 
 
+class Upload(_Action):
+    """Put one of the user's files into a file field, by its name."""
+
+    kind: Literal["upload"] = "upload"
+    element_id: int
+    file: str = Field(description="Name of one of the files the user made available.")
+
+
 class Scroll(_Action):
     kind: Literal["scroll"] = "scroll"
     direction: Literal["up", "down"]
@@ -72,6 +80,6 @@ class Finish(_Action):
 
 
 Action = Annotated[
-    Click | Type | Select | Scroll | Navigate | Wait | AskHuman | Finish,
+    Click | Type | Select | Upload | Scroll | Navigate | Wait | AskHuman | Finish,
     Field(discriminator="kind"),
 ]

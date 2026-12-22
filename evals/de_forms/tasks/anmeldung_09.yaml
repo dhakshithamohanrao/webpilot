@@ -1,0 +1,38 @@
+id: anmeldung_09
+portal: anmeldung
+difficulty: easy
+language: de
+seed: 203
+one_page: true
+goal: 'Bitte Hauptwohnung anmelden: Neusser Straße 210, 50733 Köln, eingezogen am 20.01.2027. Die
+  bisherige Adresse ist die im Profil.'
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Neusser Straße 210
+  plz: '50733'
+  ort: Köln
+  einzugsdatum: 20.01.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Am Alten Markt 3a
+  alt_plz: '50667'
+  alt_ort: Köln

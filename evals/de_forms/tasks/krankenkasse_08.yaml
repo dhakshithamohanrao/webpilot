@@ -1,0 +1,39 @@
+id: krankenkasse_08
+portal: krankenkasse
+difficulty: easy
+language: en
+seed: 216
+one_page: true
+goal: I study at Universität Musterstadt and want to join Musterkasse from 1 October 2027. My insurer
+  is Probekasse. Debit my own account. Leave email empty.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: ''
+  status: Student/in
+  hochschule: Universität Musterstadt
+  bisherige_kasse: Probekasse
+  versichertennummer: C840265173
+  beginn: 01.10.2027
+  steuer_id: '27061953846'
+  iban: DE91600000000090817263
+  kontoinhaber: Mei Chen
+  sepa: Ja

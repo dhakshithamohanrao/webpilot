@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from webpilot.actions.executor import ActionResult
-from webpilot.actions.schema import Action, Click, Finish, Select, Type
+from webpilot.actions.schema import Action, Click, Finish, Select, Type, Upload
 from webpilot.perception.page_state import PageState
 
 
@@ -15,6 +15,16 @@ class Check(BaseModel):
     outcome: Literal["ok", "failed", "unsure"]
     detail: str
     by: Literal["rule", "model"] = "rule"
+
+
+def _entered(action: Type | Select | Upload) -> str:
+    match action:
+        case Type():
+            return action.text
+        case Select():
+            return action.option
+        case Upload():
+            return action.file
 
 
 def check_by_rules(
@@ -34,8 +44,8 @@ def check_by_rules(
     if new_errors:
         return Check(outcome="failed", detail=f"the page shows: {'; '.join(new_errors[:5])}")
 
-    if isinstance(action, Type | Select) and result.value_after is not None:
-        wanted = action.text if isinstance(action, Type) else action.option
+    if isinstance(action, Type | Select | Upload) and result.value_after is not None:
+        wanted = _entered(action)
         if " ".join(result.value_after.split()) == " ".join(wanted.split()):
             return Check(outcome="ok", detail=f"the field holds {result.value_after!r}")
         return Check(

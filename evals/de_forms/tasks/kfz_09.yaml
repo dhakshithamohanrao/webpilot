@@ -1,0 +1,37 @@
+id: kfz_09
+portal: kfz_quote
+difficulty: easy
+language: de
+seed: 210
+one_page: true
+goal: Haftpflicht für einen BMW 1er von 2016 ab dem 01.04.2027. 14000 km jährlich, Garage, kein zweiter
+  Fahrer.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  hersteller: BMW
+  modell: 1er
+  baujahr: '2016'
+  kilometer: '14000'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Haftpflicht
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  beginn: 01.04.2027

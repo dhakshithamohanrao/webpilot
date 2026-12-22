@@ -1,0 +1,43 @@
+id: bafoeg_10
+portal: bafoeg
+difficulty: hard
+language: en
+seed: 242
+expire_at: 3
+files:
+- immatrikulation.pdf
+goal: 'Student aid for my Master in Biologie, semester 2, Universität Musterstadt. I moved out of
+  my parents'' home into a shared flat: Bergweg 11, 69117 Heidelberg, rent 440 euros. No income, 650
+  euros in savings. The certificate is attached. If the session ends, start again.'
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  staatsangehoerigkeit: libanesisch
+  strasse: Bergweg 11
+  plz: '69117'
+  ort: Heidelberg
+  hochschule: Universität Musterstadt
+  studienfach: Biologie
+  abschluss: Master
+  fachsemester: '2'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '440'
+  einkommen_ja: Nein
+  vermoegen: '650'
+  iban: DE85670000000001357911

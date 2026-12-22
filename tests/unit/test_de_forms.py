@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -16,25 +17,44 @@ TASKS = load_tasks()
 
 def submit(client: FlaskClient, task: Task) -> str:
     client.get("/")
-    portal = PORTALS[task.portal]
+    portal = task.make_portal()
+    page = ""
     for number, step in enumerate(portal.steps, start=1):
-        data = {f.name: task.expected.get(f.name, "") for f in step.fields}
-        page = client.post("/", data=data | {"_step": str(number), "_action": "next"}).text
+        most = max((f.group for f in step.fields if f.name in task.expected), default=1)
+        for _ in range(most - 1):
+            client.post("/", data={"_step": str(number), "_action": "add"})
+        data: dict[str, object] = {"_step": str(number), "_action": "next"}
+        for f in step.fields:
+            value = task.expected.get(f.name, "")
+            data[f.name] = (BytesIO(b"x"), value) if f.kind == "file" and value else value
+        page = client.post("/", data=data).text
         assert 'class="error"' not in page
     assert portal.submit_label in page
     last = {"_step": str(len(portal.steps) + 1), "_action": "submit"}
     return client.post("/", data=last).text
 
 
-def test_there_are_five_tasks_per_portal() -> None:
-    assert Counter(task.portal for task in TASKS) == dict.fromkeys(PORTALS, 5)
-    assert len({task.id for task in TASKS}) == len(TASKS)
+def test_the_sixty_tasks_are_balanced() -> None:
+    assert Counter(task.portal for task in TASKS) == dict.fromkeys(PORTALS, 12)
+    assert Counter((t.portal, t.difficulty) for t in TASKS) == {
+        (portal, level): 4 for portal in PORTALS for level in ("easy", "medium", "hard")
+    }
+    assert Counter(task.language for task in TASKS) == {"de": 30, "en": 30}
+    assert len({task.id for task in TASKS}) == len({task.goal for task in TASKS}) == 60
+    assert all(task.one_page == (task.difficulty == "easy") for task in TASKS)
+
+
+def test_other_values_in_the_goal_are_really_written_there() -> None:
+    for task in TASKS:
+        iban_ = task.expected.get("iban")
+        if iban_ and iban_ != task.profile["iban"].replace(" ", ""):
+            assert iban_ in task.goal.replace(" ", ""), task.id
 
 
 @pytest.mark.parametrize("task", TASKS, ids=lambda task: task.id)
 def test_every_task_can_be_solved(task: Task, tmp_path: Path) -> None:
     records = Records(tmp_path / "db.sqlite")
-    app = create_app(PORTALS[task.portal], task.seed, records)
+    app = create_app(task.make_portal(), task.seed, records)
     assert PORTALS[task.portal].done_text in submit(app.test_client(), task)
     assert check(task.expected, records.all()).passed
 
@@ -46,6 +66,30 @@ def test_a_session_ends_after_ten_minutes(tmp_path: Path) -> None:
     client.get("/")
     now = SESSION_SECONDS + 1
     assert "abgelaufen" in client.post("/", data={"_step": "1", "_action": "next"}).text
+
+
+def test_a_session_can_be_made_to_end_once(tmp_path: Path) -> None:
+    task = next(task for task in TASKS if task.expire_at == 3)
+    records = Records(tmp_path / "db.sqlite")
+    app = create_app(task.make_portal(), task.seed, records, expire_at=3)
+    with pytest.raises(AssertionError):
+        submit(app.test_client(), task)
+    assert records.all() == []
+    submit(app.test_client(), task)
+    assert check(task.expected, records.all()).passed
+
+
+def test_entries_can_be_added_and_removed(tmp_path: Path) -> None:
+    client = create_app(
+        PORTALS["kindergeld"].on_one_page(), 0, Records(tmp_path / "db.sqlite")
+    ).test_client()
+    client.get("/")
+    shown = []
+    for action in ("add", "add", "add", "add", "remove"):
+        page = client.post("/", data={"_step": "1", "_action": action, "vorname": "Lena"}).text
+        shown.append(sum(f'name="kind{n}_vorname"' in page for n in range(1, 6)))
+        assert 'value="Lena"' in page
+    assert shown == [2, 3, 4, 4, 3]
 
 
 def test_wrong_values_are_refused_in_german(tmp_path: Path) -> None:

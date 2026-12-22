@@ -1,0 +1,39 @@
+id: kindergeld_05
+portal: kindergeld
+difficulty: medium
+language: de
+seed: 225
+goal: 'Beantrage Kindergeld ab 01.03.2027 für unsere zwei Kinder: Mila, geboren am 12.01.2027, und
+  Anton, geboren am 05.08.2022. Beide leben bei mir. Auf mein Konto bitte.'
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  familienstand: verheiratet
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  kind1_vorname: Mila
+  kind1_geburtsdatum: 12.01.2027
+  kind1_haushalt: Ja
+  kind2_vorname: Anton
+  kind2_geburtsdatum: 05.08.2022
+  kind2_haushalt: Ja
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  konto_eigen: Ja
+  beginn: 01.03.2027

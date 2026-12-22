@@ -1,0 +1,40 @@
+id: kfz_10
+portal: kfz_quote
+difficulty: hard
+language: en
+seed: 211
+expire_at: 3
+goal: Insure my 2023 Opel Mokka with Vollkasko from the first of March 2027. I drive about 900 km
+  a month and park in a carport. My wife Elif Yıldız, born 4 April 1991, drives too. If the session
+  ends, start again.
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  hersteller: Opel
+  modell: Mokka
+  baujahr: '2023'
+  kilometer: '10800'
+  stellplatz: Carport
+  zweitfahrer: Ja
+  zweitfahrer_name: Elif Yıldız
+  zweitfahrer_geburtsdatum: 04.04.1991
+  deckung: Vollkasko
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  beginn: 01.03.2027

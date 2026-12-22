@@ -1,0 +1,38 @@
+id: kindergeld_07
+portal: kindergeld
+difficulty: medium
+language: de
+seed: 227
+goal: Ich möchte ab dem 01.05.2027 Kindergeld für meinen Sohn Marek, geboren am 22.10.2010. Er lebt
+  bei mir. Das Geld geht auf das Konto von meiner Schwester Anna Nowak, IBAN DE13 8500 0000 0013 5790
+  24.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  familienstand: verwitwet
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  kind1_vorname: Marek
+  kind1_geburtsdatum: 22.10.2010
+  kind1_haushalt: Ja
+  steuer_id: '72409183654'
+  iban: DE13850000000013579024
+  konto_eigen: Nein
+  kontoinhaber: Anna Nowak
+  beginn: 01.05.2027

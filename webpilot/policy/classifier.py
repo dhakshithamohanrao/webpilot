@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from webpilot.actions.schema import Action, Click, Select, Type
+from webpilot.actions.schema import Action, Click, Select, Type, Upload
 from webpilot.perception.elements import Element
 from webpilot.perception.page_state import PageState
 
@@ -46,6 +46,7 @@ _SAFE_LABELS = frozenset(
     weiter|zurueck|naechster schritt|naechste seite|vorheriger schritt|vorherige seite
     weiter zum naechsten schritt|speichern und weiter|zwischenspeichern und weiter
     schliessen|abbrechen|suchen|suche|filtern|anzeigen|mehr anzeigen|bearbeiten|aendern
+    kind hinzufuegen|weiteres kind hinzufuegen|eintrag hinzufuegen|add another|
     angaben aendern|angaben bearbeiten|berechnen|beitrag berechnen|beitrag anzeigen
     next|next step|next page|back|previous|previous step|continue|save and continue|close|search
     filter|show|show more|edit|change|calculate|menu|menue
@@ -120,7 +121,7 @@ def classify(
         if element is None:
             return Decision(label="irreversible", rule="the element is not on the page")
         return _click(element, page, second_opinion)
-    if isinstance(action, Type | Select):
+    if isinstance(action, Type | Select | Upload):
         element = page.element(action.element_id)
         if element and (
             element.input_type in {"password", "payment"} or _SECRET.search(normalise(element.name))

@@ -1,0 +1,38 @@
+id: krankenkasse_11
+portal: krankenkasse
+difficulty: hard
+language: en
+seed: 219
+goal: 'Join Musterkasse from the first of August 2027. I stopped being an employee and am self-employed
+  now. Current insurer: Beispielkasse. My insurance number changed to Y555000111, the profile is out
+  of date. Debit my own account and use my email address.'
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  status: selbstständig
+  bisherige_kasse: Beispielkasse
+  versichertennummer: Y555000111
+  beginn: 01.08.2027
+  steuer_id: '65928347102'
+  iban: DE91100000000123456789
+  kontoinhaber: Omar Yıldız
+  sepa: Ja

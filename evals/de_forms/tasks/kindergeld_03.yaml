@@ -1,0 +1,37 @@
+id: kindergeld_03
+portal: kindergeld
+difficulty: easy
+language: de
+seed: 223
+one_page: true
+goal: Kindergeld ab 01.01.2027 für meinen Sohn Deniz, geboren am 09.12.2026, wohnt bei uns. Auszahlung
+  auf mein Konto.
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  familienstand: verheiratet
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  kind1_vorname: Deniz
+  kind1_geburtsdatum: 09.12.2026
+  kind1_haushalt: Ja
+  steuer_id: '65928347102'
+  iban: DE91100000000123456789
+  konto_eigen: Ja
+  beginn: 01.01.2027

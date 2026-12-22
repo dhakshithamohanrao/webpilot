@@ -1,0 +1,45 @@
+id: bafoeg_12
+portal: bafoeg
+difficulty: hard
+language: en
+seed: 244
+expire_at: 2
+files:
+- immatrikulation.pdf
+goal: 'I went back to university: Elektrotechnik, Master, semester 1, Hochschule Musterstadt. My flat
+  costs 780 euros a month. I earn 7,500 euros a year and have 5,000 euros saved. The money should
+  go to my new account, IBAN DE72 2900 0000 0099 8877 66, not the one in my profile. Certificate attached.
+  If the session ends, start again.'
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  hochschule: Hochschule Musterstadt
+  studienfach: Elektrotechnik
+  abschluss: Master
+  fachsemester: '1'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '780'
+  einkommen_ja: Ja
+  einkommen: '7500'
+  vermoegen: '5000'
+  iban: DE72290000000099887766

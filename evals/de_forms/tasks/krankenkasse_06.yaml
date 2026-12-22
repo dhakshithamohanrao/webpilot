@@ -1,0 +1,39 @@
+id: krankenkasse_06
+portal: krankenkasse
+difficulty: easy
+language: en
+seed: 214
+one_page: true
+goal: Make me a member of Musterkasse from 1 April 2027. I am employed at Hafen Logistik GmbH, now
+  insured with Beispielkasse. Direct debit from my own account is fine. No email address.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: ''
+  status: angestellt
+  arbeitgeber: Hafen Logistik GmbH
+  bisherige_kasse: Beispielkasse
+  versichertennummer: W615203948
+  beginn: 01.04.2027
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  kontoinhaber: Jonas Weber
+  sepa: Ja

@@ -1,0 +1,38 @@
+id: anmeldung_07
+portal: anmeldung
+difficulty: easy
+language: de
+seed: 201
+one_page: true
+goal: 'Melde mich an: Olgastraße 14, 70182 Stuttgart, Einzug 15.03.2027, alleinige Wohnung. Vorher
+  habe ich an der Adresse im Profil gewohnt.'
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Olgastraße 14
+  plz: '70182'
+  ort: Stuttgart
+  einzugsdatum: 15.03.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Nein
+  alt_strasse: Parkstraße 27
+  alt_plz: '70173'
+  alt_ort: Stuttgart

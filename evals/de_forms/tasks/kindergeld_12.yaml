@@ -1,0 +1,39 @@
+id: kindergeld_12
+portal: kindergeld
+difficulty: hard
+language: en
+seed: 232
+expire_at: 2
+goal: 'Child benefit from 1 May 2027 for Deniz, born 9 December 2026, who lives with us. The money
+  goes to my wife''s account: Elif Yıldız, IBAN DE20 1000 0000 0011 2233 44. We moved to Neusser Straße
+  210, 50733 Köln, the profile is out of date. If the session ends, start again.'
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  familienstand: verheiratet
+  strasse: Neusser Straße 210
+  plz: '50733'
+  ort: Köln
+  kind1_vorname: Deniz
+  kind1_geburtsdatum: 09.12.2026
+  kind1_haushalt: Ja
+  steuer_id: '65928347102'
+  iban: DE20100000000011223344
+  konto_eigen: Nein
+  kontoinhaber: Elif Yıldız
+  beginn: 01.05.2027

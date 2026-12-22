@@ -1,0 +1,37 @@
+id: kindergeld_04
+portal: kindergeld
+difficulty: easy
+language: en
+seed: 224
+one_page: true
+goal: I need child benefit for my daughter Ida, born 28 November 2026, living with me, from 1 December
+  2026. It goes to my account.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  familienstand: ledig
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  kind1_vorname: Ida
+  kind1_geburtsdatum: 28.11.2026
+  kind1_haushalt: Ja
+  steuer_id: '48036927152'
+  iban: DE89370400440532013000
+  konto_eigen: Ja
+  beginn: 01.12.2026

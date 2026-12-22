@@ -1,0 +1,43 @@
+id: bafoeg_08
+portal: bafoeg
+difficulty: medium
+language: de
+seed: 240
+files:
+- immatrikulation.pdf
+goal: 'Beantrage Förderung: Universität Musterstadt, Studienfach Chemie, Master, 3. Fachsemester.
+  Ich wohne in einer WG und zahle 395 Euro Miete. Ich verdiene 3.900 Euro im Jahr und habe 1.100 Euro
+  gespart. Die Bescheinigung liegt bei.'
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  hochschule: Universität Musterstadt
+  studienfach: Chemie
+  abschluss: Master
+  fachsemester: '3'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '395'
+  einkommen_ja: Ja
+  einkommen: '3900'
+  vermoegen: '1100'
+  iban: DE89370400440532013000

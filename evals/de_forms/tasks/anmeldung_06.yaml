@@ -1,0 +1,38 @@
+id: anmeldung_06
+portal: anmeldung
+difficulty: easy
+language: en
+seed: 200
+one_page: true
+goal: 'Register my new and only home: Deichweg 2, 28199 Bremen, moving in on 1 March 2027. I lived
+  at my profile address before.'
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Deichweg 2
+  plz: '28199'
+  ort: Bremen
+  einzugsdatum: 01.03.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Nein
+  alt_strasse: Birkenallee 18
+  alt_plz: '28195'
+  alt_ort: Bremen

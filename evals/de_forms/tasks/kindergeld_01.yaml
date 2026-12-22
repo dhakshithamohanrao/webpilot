@@ -1,0 +1,37 @@
+id: kindergeld_01
+portal: kindergeld
+difficulty: easy
+language: de
+seed: 221
+one_page: true
+goal: Beantrage Kindergeld ab 01.02.2027 für meine Tochter Mila, geboren am 12.01.2027. Sie lebt bei
+  mir. Das Geld soll auf mein Konto.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  familienstand: verheiratet
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  kind1_vorname: Mila
+  kind1_geburtsdatum: 12.01.2027
+  kind1_haushalt: Ja
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  konto_eigen: Ja
+  beginn: 01.02.2027

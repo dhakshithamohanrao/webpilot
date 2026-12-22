@@ -1,0 +1,37 @@
+id: kfz_06
+portal: kfz_quote
+difficulty: easy
+language: en
+seed: 207
+one_page: true
+goal: Insure my 2020 Opel Astra with Haftpflicht from 1 March 2027. 10,000 km a year, parked in a
+  garage, I am the only driver.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  hersteller: Opel
+  modell: Astra
+  baujahr: '2020'
+  kilometer: '10000'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Haftpflicht
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  beginn: 01.03.2027

@@ -1,6 +1,7 @@
 id: anmeldung_02
 portal: anmeldung
-difficulty: easy
+difficulty: medium
+language: en
 seed: 101
 goal: Register my move. I moved to Elbufer 22, 01097 Dresden on 15 January 2027, and it is my only
   home. My previous address is the one in my profile.

@@ -1,0 +1,40 @@
+id: kfz_12
+portal: kfz_quote
+difficulty: hard
+language: de
+seed: 213
+expire_at: 2
+goal: Ich will meinen Corolla, Baujahr 2017, ab dem 1. Juli 2027 haftpflichtversichern. Nachts steht
+  er in der Garage. Ich fahre 6.000 km im Jahr, und meine Tochter Ewa Nowak, geboren am 17. September
+  2003, fährt damit noch einmal 2.000 km im Jahr. Falls die Sitzung abläuft, fang neu an.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  hersteller: Toyota
+  modell: Corolla
+  baujahr: '2017'
+  kilometer: '8000'
+  stellplatz: Garage
+  zweitfahrer: Ja
+  zweitfahrer_name: Ewa Nowak
+  zweitfahrer_geburtsdatum: 17.09.2003
+  deckung: Haftpflicht
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  beginn: 01.07.2027

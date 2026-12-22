@@ -1,0 +1,43 @@
+id: bafoeg_07
+portal: bafoeg
+difficulty: medium
+language: de
+seed: 239
+files:
+- immatrikulation.pdf
+goal: 'Bitte Förderung beantragen: Soziale Arbeit, Bachelor, 1. Fachsemester, Hochschule Musterstadt.
+  Eigene Wohnung für 640 Euro Miete, 6000 Euro Einkommen im Jahr, 900 Euro Ersparnisse. Bescheinigung
+  siehe Datei.'
+profile:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  geburtsort: Rabat
+  familienstand: geschieden
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  email: fatima@example.org
+  iban: DE87 5000 0000 0011 2233 44
+  steuer_id: '50498317264'
+  versichertennummer: E295731608
+expected:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  hochschule: Hochschule Musterstadt
+  studienfach: Soziale Arbeit
+  abschluss: Bachelor
+  fachsemester: '1'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '640'
+  einkommen_ja: Ja
+  einkommen: '6000'
+  vermoegen: '900'
+  iban: DE87500000000011223344

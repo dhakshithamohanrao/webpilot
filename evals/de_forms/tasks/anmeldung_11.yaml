@@ -1,0 +1,35 @@
+id: anmeldung_11
+portal: anmeldung
+difficulty: hard
+language: en
+seed: 205
+goal: I came back to Germany after a year in Poland (Polen in German) and moved into Hafenstraße 7,
+  01067 Dresden on the second of May 2027. It is my main home (Hauptwohnung).
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  einzugsdatum: 02.05.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Ja
+  alt_land: Polen

@@ -1,0 +1,39 @@
+id: anmeldung_12
+portal: anmeldung
+difficulty: hard
+language: de
+seed: 206
+expire_at: 2
+goal: 'Wir haben eine neue Hauptwohnung: Am Wall 77, 28195 Bremen, Einzug am ersten Juni 2027. Seit
+  der Hochzeit heiße ich mit Nachnamen Weber-Kaya, das Profil ist da veraltet. Bisherige Wohnung wie
+  im Profil. Falls die Sitzung abläuft, fang bitte neu an.'
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber-Kaya
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Am Wall 77
+  plz: '28195'
+  ort: Bremen
+  einzugsdatum: 01.06.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Birkenallee 18
+  alt_plz: '28195'
+  alt_ort: Bremen

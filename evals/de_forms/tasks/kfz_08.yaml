@@ -1,0 +1,37 @@
+id: kfz_08
+portal: kfz_quote
+difficulty: easy
+language: en
+seed: 209
+one_page: true
+goal: Fully comprehensive cover (Vollkasko) for my 2024 VW Polo starting 15 February 2027. 11,000
+  km per year, carport, no other drivers.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  hersteller: Volkswagen
+  modell: Polo
+  baujahr: '2024'
+  kilometer: '11000'
+  stellplatz: Carport
+  zweitfahrer: Nein
+  deckung: Vollkasko
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  beginn: 15.02.2027

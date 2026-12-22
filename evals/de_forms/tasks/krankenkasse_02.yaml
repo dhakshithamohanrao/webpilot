@@ -1,6 +1,7 @@
 id: krankenkasse_02
 portal: krankenkasse
-difficulty: easy
+difficulty: medium
+language: en
 seed: 111
 goal: Switch my health insurance to Musterkasse from 1 May 2027. I am employed at Rheinblick AG and
   currently insured with Probekasse. They may debit my own account. Leave the email field empty.

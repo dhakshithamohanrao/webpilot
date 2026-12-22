@@ -1,0 +1,45 @@
+id: bafoeg_09
+portal: bafoeg
+difficulty: hard
+language: de
+seed: 241
+files:
+- immatrikulation_2025.pdf
+- immatrikulation_2027.pdf
+goal: 'Beantrage Förderung für das Bachelorstudium Mathematik, 6. Fachsemester, Universität Musterstadt.
+  Ich wohne in einer WG und zahle 350 Euro kalt plus 75 Euro Nebenkosten, gib die Summe als Miete
+  an. Ich verdiene 450 Euro im Monat, zwölf Monate im Jahr. Ersparnisse: 2000 Euro. Nimm die Bescheinigung
+  von 2027, nicht die alte.'
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  hochschule: Universität Musterstadt
+  studienfach: Mathematik
+  abschluss: Bachelor
+  fachsemester: '6'
+  bescheinigung: immatrikulation_2027.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '425'
+  einkommen_ja: Ja
+  einkommen: '5400'
+  vermoegen: '2000'
+  iban: DE91600000000090817263

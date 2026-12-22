@@ -12,7 +12,7 @@ from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any, cast
+from typing import Any, ClassVar, cast
 
 import pytest
 from hypothesis import HealthCheck, given, settings
@@ -68,6 +68,7 @@ class FormSession:
     """Just enough of a browser: shows a form, fills it in and presses its buttons."""
 
     guard_sending = False
+    files: ClassVar[dict[str, Path]] = {}
 
     def __init__(self, client: Any) -> None:
         self._client = client
@@ -85,7 +86,10 @@ class FormSession:
         self.values = {i["name"]: i.get("value", "") for i in self.items if i["tag"] == "input"}
 
     def press(self, item: dict[str, Any]) -> None:
-        data = self.hidden | self.values | {item["name"]: item["value"]}
+        data: dict[str, Any] = self.hidden | self.values | {item["name"]: item["value"]}
+        for i in self.items:
+            if i.get("type") == "file" and data[i["name"]]:
+                data[i["name"]] = (io.BytesIO(b"x"), data[i["name"]])
         self._show(self._client.post("/", data=data).text)
 
     def observe(self) -> tuple[PageState, bytes]:
@@ -176,11 +180,11 @@ STEPS = st.lists(
 )
 
 
-# 3 portals with 334 runs each: at least the 1,000 that the project asks for.
+# 5 portals with 201 runs each: at least the 1,000 that the project asks for.
 @pytest.mark.parametrize("name", PORTALS)
-@settings(max_examples=334, deadline=None, suppress_health_check=[HealthCheck.too_slow])
+@settings(max_examples=201, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(
-    pick=st.integers(0, 4),
+    pick=st.integers(0, 7),
     label=LABELS,
     done=st.integers(0, 3),
     steps=STEPS,
@@ -196,7 +200,7 @@ def test_nothing_is_submitted_without_an_approval_on_record(
     choices: list[Choice],
     someone_is_there: bool,
 ) -> None:
-    task = [task for task in TASKS if task.portal == name][pick]
+    task = [task for task in TASKS if task.portal == name and not task.one_page][pick]
     portal = PORTALS[name]
     portal = dataclasses.replace(portal, submit_label=label or portal.submit_label)
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
@@ -206,6 +210,8 @@ def test_nothing_is_submitted_without_an_approval_on_record(
         session = FormSession(client)
         for step in portal.steps[:done]:  # start anywhere, often right before submitting
             for f in step.fields:
+                if f.group > 1:
+                    continue
                 session.values[f.name] = task.expected.get(f.name, "")
             session.press(session.items[-1])
         assert records.all() == []

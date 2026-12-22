@@ -1,6 +1,7 @@
 id: krankenkasse_04
 portal: krankenkasse
 difficulty: medium
+language: en
 seed: 113
 goal: I am self-employed. Make me a member of Musterkasse from 1 June 2027. My current insurer is
   Probekasse. Direct debit from my own account is fine, and use my email address.

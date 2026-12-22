@@ -9,7 +9,11 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict
 
+from evals.de_forms.fields import Portal
+from evals.de_forms.portals import PORTALS
+
 TASK_FOLDER = Path(__file__).parent / "tasks"
+UPLOAD_FOLDER = Path(__file__).parent / "uploads"
 
 
 class Task(BaseModel):
@@ -17,10 +21,23 @@ class Task(BaseModel):
     id: str
     portal: str
     difficulty: Literal["easy", "medium", "hard"]
+    language: Literal["de", "en"]
+    """Of the goal. The websites are always German."""
     seed: int
+    one_page: bool = False
+    expire_at: int | None = None
+    """The step at which the session ends once, so the agent has to start again."""
+    files: tuple[str, ...] = ()
     goal: str
     profile: dict[str, str]
     expected: dict[str, str]
+
+    def make_portal(self) -> Portal:
+        portal = PORTALS[self.portal]
+        return portal.on_one_page() if self.one_page else portal
+
+    def paths(self) -> list[Path]:
+        return [UPLOAD_FOLDER / name for name in self.files]
 
 
 class CheckResult(BaseModel):

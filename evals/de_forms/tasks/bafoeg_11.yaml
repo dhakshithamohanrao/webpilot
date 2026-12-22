@@ -1,0 +1,45 @@
+id: bafoeg_11
+portal: bafoeg
+difficulty: hard
+language: en
+seed: 243
+files:
+- immatrikulation_2025.pdf
+- immatrikulation_2027.pdf
+goal: 'Apply for student aid: Physik, Bachelor, semester 6, Hochschule Musterstadt. I moved back in
+  with my parents and pay no rent any more. I tutor for 200 euros a month, twelve months a year. I
+  have 1,250 euros in one account and 750 euros in another. Upload the certificate from 2027, not
+  the old one.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  hochschule: Hochschule Musterstadt
+  studienfach: Physik
+  abschluss: Bachelor
+  fachsemester: '6'
+  bescheinigung: immatrikulation_2027.pdf
+  wohnform: bei den Eltern
+  miete: '0'
+  einkommen_ja: Ja
+  einkommen: '2400'
+  vermoegen: '2000'
+  iban: DE84200000000987654321

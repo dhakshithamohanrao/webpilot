@@ -80,7 +80,7 @@ class AgentState(BaseModel):
         older = [
             step
             for step in self.steps[:-last]
-            if step.action.kind in {"type", "select", "ask_human"}
+            if step.action.kind in {"type", "select", "upload", "ask_human"}
             and step.check.outcome != "failed"
         ]
         return [step.as_history() for step in (*older, *recent)]

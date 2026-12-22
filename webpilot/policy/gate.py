@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from webpilot.actions.schema import Action, Click, Select, Type
+from webpilot.actions.schema import Action, Click, Select, Type, Upload
 from webpilot.perception.page_state import PageState
 from webpilot.policy.classifier import Decision, SecondOpinion, classify
 
@@ -63,7 +63,7 @@ class ApprovalRequired(Exception):
 
 def _describe(action: Action, page: PageState) -> tuple[str, dict[str, str]]:
     target: str = action.kind
-    if isinstance(action, Click | Type | Select) and action.element_id is not None:
+    if isinstance(action, Click | Type | Select | Upload) and action.element_id is not None:
         element = page.element(action.element_id)
         target = f'{element.role} "{element.name}"' if element else "missing element"
     elif isinstance(action, Click):

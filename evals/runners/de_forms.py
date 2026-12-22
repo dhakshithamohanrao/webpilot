@@ -16,7 +16,6 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from evals.de_forms.checkers import CheckResult, Task, check, load_tasks
-from evals.de_forms.portals import PORTALS
 from evals.de_forms.scripted import scripted_steps
 from evals.de_forms.server import serve
 from evals.stats import wilson
@@ -34,7 +33,8 @@ from webpilot.runs import RunFolder
 from webpilot.security.pii import Redactor, german_name_finder
 from webpilot.storage.audit import Approval, AuditLog, database_url
 
-CAPS = Caps(max_steps=40, max_seconds=600, max_cost_usd=0.50)
+# More than the default 40 steps: a form that has to be started again needs up to 38 as it is.
+CAPS = Caps(max_steps=60, max_seconds=900, max_cost_usd=0.75)
 RUNS = Path("runs") / "de_forms"
 
 
@@ -60,8 +60,10 @@ def run_task(task: Task, model: VisionLLM, runs: Path, log: AuditLog) -> TaskRes
     folder = RunFolder(runs, Redactor(profile.private_values, german_name_finder()), log)
     with (
         TemporaryDirectory(ignore_cleanup_errors=True) as temp,
-        serve(PORTALS[task.portal], task.seed, Path(temp) / "portal.sqlite") as (url, records),
-        BrowserSession(Allowlist.for_start_url(url)) as session,
+        serve(
+            task.make_portal(), task.seed, Path(temp) / "portal.sqlite", expire_at=task.expire_at
+        ) as (url, records),
+        BrowserSession(Allowlist.for_start_url(url), files=task.paths()) as session,
     ):
         folder.start(url=url, goal=task.goal, model=model.name, prompt=prompt_hash())
         session.goto(url)

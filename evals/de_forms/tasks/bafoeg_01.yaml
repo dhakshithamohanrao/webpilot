@@ -1,0 +1,43 @@
+id: bafoeg_01
+portal: bafoeg
+difficulty: easy
+language: de
+seed: 233
+one_page: true
+files:
+- immatrikulation.pdf
+goal: 'Beantrage Förderung für mein Studium: Informatik im Bachelor, 3. Fachsemester, Universität
+  Musterstadt. Ich wohne in einer WG für 420 Euro im Monat, habe kein Einkommen und 1500 Euro Ersparnisse.
+  Die Bescheinigung liegt als Datei bei.'
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  hochschule: Universität Musterstadt
+  studienfach: Informatik
+  abschluss: Bachelor
+  fachsemester: '3'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '420'
+  einkommen_ja: Nein
+  vermoegen: '1500'
+  iban: DE91600000000090817263

@@ -1,0 +1,42 @@
+id: bafoeg_04
+portal: bafoeg
+difficulty: easy
+language: en
+seed: 236
+one_page: true
+files:
+- immatrikulation.pdf
+goal: 'Student aid application: Hochschule Musterstadt, subject Physik, Bachelor, semester 5. I rent
+  my own flat for 380 euros a month. No income, no savings (enter 0). Use the attached certificate.'
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  hochschule: Hochschule Musterstadt
+  studienfach: Physik
+  abschluss: Bachelor
+  fachsemester: '5'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '380'
+  einkommen_ja: Nein
+  vermoegen: '0'
+  iban: DE84200000000987654321

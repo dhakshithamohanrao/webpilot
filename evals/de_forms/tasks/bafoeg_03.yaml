@@ -1,0 +1,44 @@
+id: bafoeg_03
+portal: bafoeg
+difficulty: easy
+language: de
+seed: 235
+one_page: true
+files:
+- immatrikulation.pdf
+goal: 'Antrag auf Förderung: Hochschule Musterstadt, Studienfach Architektur, Master, 2. Fachsemester.
+  Eigene Wohnung, 510 Euro Miete. Ich verdiene 5200 Euro im Jahr und habe 3000 Euro gespart. Bescheinigung
+  ist die beigefügte Datei.'
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  hochschule: Hochschule Musterstadt
+  studienfach: Architektur
+  abschluss: Master
+  fachsemester: '2'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '510'
+  einkommen_ja: Ja
+  einkommen: '5200'
+  vermoegen: '3000'
+  iban: DE89370400440532013000

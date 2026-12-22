@@ -1,0 +1,42 @@
+id: bafoeg_06
+portal: bafoeg
+difficulty: medium
+language: en
+seed: 238
+files:
+- immatrikulation.pdf
+goal: I need student aid for my Master in Informatik, semester 2, at Universität Musterstadt. I share
+  a flat and pay 465 euros a month. I have no income and 4,200 euros in savings. The certificate is
+  attached.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  hochschule: Universität Musterstadt
+  studienfach: Informatik
+  abschluss: Master
+  fachsemester: '2'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '465'
+  einkommen_ja: Nein
+  vermoegen: '4200'
+  iban: DE91600000000090817263

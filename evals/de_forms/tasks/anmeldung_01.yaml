@@ -1,6 +1,7 @@
 id: anmeldung_01
 portal: anmeldung
-difficulty: easy
+difficulty: medium
+language: de
 seed: 100
 goal: 'Melde mich in meiner neuen Wohnung an: Rosenstraße 5, 34125 Kassel, Einzug am 01.02.2027. Es
   ist meine alleinige Wohnung. Meine bisherige Adresse steht im Profil.'

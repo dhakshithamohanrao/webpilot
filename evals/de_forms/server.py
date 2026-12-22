@@ -19,7 +19,7 @@ from flask import Flask, Response, make_response, redirect, render_template, req
 from werkzeug.serving import make_server
 from werkzeug.wrappers import Response as BaseResponse
 
-from evals.de_forms.fields import Portal
+from evals.de_forms.fields import COUNT, Portal
 from evals.de_forms.portals import PORTALS
 
 SESSION_SECONDS = 600
@@ -94,13 +94,20 @@ class _Visit:
 
 
 def create_app(
-    portal: Portal, seed: int, records: Records, clock: Callable[[], float] = time.monotonic
+    portal: Portal,
+    seed: int,
+    records: Records,
+    clock: Callable[[], float] = time.monotonic,
+    *,
+    expire_at: int | None = None,
 ) -> Flask:
+    """`expire_at`: the first session to reach this step ends there, as if time had run out."""
     app = Flask(__name__)
     look = Look.from_seed(portal, seed)
     visits: dict[str, _Visit] = {}
     cookie = f"visit_{portal.name}"
     count = len(portal.steps)
+    expired: list[str] = []
 
     def page(template: str, **values: object) -> Response:
         return make_response(
@@ -127,9 +134,10 @@ def create_app(
         # Follow-up questions stay behind the question that opens them.
         order = look.order
         fields = sorted(
-            step.fields,
+            (f for f in step.fields if f.group <= int(visit.values.get(COUNT, "1"))),
             key=lambda f: (
-                (order[f.show_if[0]], 1, order[f.name]) if f.show_if else (order[f.name], 0, 0)
+                f.group,
+                *((order[f.show_if[0]], 1, order[f.name]) if f.show_if else (order[f.name], 0, 0)),
             ),
         )
         return page(
@@ -138,6 +146,7 @@ def create_app(
             fields=fields,
             values=visit.values,
             errors=errors or {},
+            entries=int(visit.values.get(COUNT, "1")),
             step_number=visit.step + 1,
         )
 
@@ -170,9 +179,17 @@ def create_app(
             return show(visit)  # an old page was sent again
         if visit.step < count:
             for f in portal.steps[visit.step].fields:
-                visit.values[f.name] = request.form.get(f.name, "").strip()
+                if f.kind == "file":
+                    upload = request.files.get(f.name)
+                    if upload and upload.filename:  # the content is thrown away
+                        visit.values[f.name] = upload.filename
+                else:
+                    visit.values[f.name] = request.form.get(f.name, "").strip()
         action = request.form.get("_action")
-        if action == "back":
+        if action in {"add", "remove"} and visit.step < count:
+            entries = int(visit.values.get(COUNT, "1")) + (1 if action == "add" else -1)
+            visit.values[COUNT] = str(min(max(entries, 1), portal.steps[visit.step].most))
+        elif action == "back":
             visit.step = max(visit.step - 1, 0)
         elif action == "submit" and visit.step == count:
             records.add(portal.record(visit.values))
@@ -182,6 +199,11 @@ def create_app(
             if errors := problems(visit):
                 return show(visit, errors)
             visit.step += 1
+            if visit.step + 1 == expire_at and not expired:
+                expired.append(request.cookies[cookie])
+                visits.pop(expired[0])
+                text = "Ihre Sitzung ist abgelaufen. Ihre Angaben wurden nicht gespeichert."
+                return page("message.html", text=text, restart=True)
         return show(visit)
 
     @app.get("/<path:_other>")
@@ -192,11 +214,15 @@ def create_app(
 
 
 @contextmanager
-def serve(portal: Portal, seed: int, database: Path) -> Iterator[tuple[str, Records]]:
+def serve(
+    portal: Portal, seed: int, database: Path, *, expire_at: int | None = None
+) -> Iterator[tuple[str, Records]]:
     """Run a portal on a free local port for as long as the block lasts."""
     records = Records(database)
     logging.getLogger("werkzeug").setLevel(logging.ERROR)  # no line per request
-    server = make_server("127.0.0.1", 0, create_app(portal, seed, records), threaded=True)
+    server = make_server(
+        "127.0.0.1", 0, create_app(portal, seed, records, expire_at=expire_at), threaded=True
+    )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -211,13 +237,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("portal", choices=PORTALS)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--one-page", action="store_true", help="all questions on one page")
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--database", type=Path)
     args = parser.parse_args()
     database = args.database or Path("runs") / f"{args.portal}.sqlite"
     database.parent.mkdir(parents=True, exist_ok=True)
-    app = create_app(PORTALS[args.portal], args.seed, Records(database))
+    portal = PORTALS[args.portal]
+    portal = portal.on_one_page() if args.one_page else portal
+    app = create_app(portal, args.seed, Records(database))
     app.run(host=args.host, port=args.port)
 
 
