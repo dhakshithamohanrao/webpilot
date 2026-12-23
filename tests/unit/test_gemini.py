@@ -82,7 +82,7 @@ def test_failures_become_model_errors(status: int, message: str) -> None:
 
 
 def test_the_key_decides_the_provider(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "WEBPILOT_PROVIDER"):
+    for name in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "WEBPILOT_OPEN_URL", "WEBPILOT_PROVIDER"):
         monkeypatch.delenv(name, raising=False)
     assert provider() is None
     with pytest.raises(ValueError, match="no API key"):
@@ -90,7 +90,7 @@ def test_the_key_decides_the_provider(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     assert isinstance(choose_model(), GeminiModel)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "a")
-    with pytest.raises(ValueError, match="two API keys"):
+    with pytest.raises(ValueError, match="more than one model"):
         provider()
     monkeypatch.setenv("WEBPILOT_PROVIDER", "claude")
     assert provider() == "claude"

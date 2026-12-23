@@ -71,11 +71,14 @@ def run_agent(
     ask: Callable[[str], str] | None = None,
     recorder: Recorder | None = None,
     stop_when: Callable[[], bool] | None = None,
+    check_steps: bool = True,
     clock: Callable[[], float] = time.monotonic,
 ) -> AgentState:
     """Work on `goal` from the page the session is showing, until done or out of budget.
 
     Without a `gate` nothing asks for approval. That is only meant for practice pages.
+    Without `check_steps` the agent is told that every action worked unless the browser refused
+    it, and its word that it is finished counts. That is only meant for comparisons.
     """
     limits = caps or Caps()
     begun = clock()
@@ -277,6 +280,8 @@ def run_agent(
         assert page is not None  # noqa: S101
         action = pending.proposal.action
         check = check_by_rules(pending.done or action, pending.result, pending.before, page)
+        if not check_steps and pending.result.ok:
+            check = Check(outcome="ok", detail="done")
         usage = Usage()
         if check.outcome == "unsure" and time_left() > 0:
             expected = (

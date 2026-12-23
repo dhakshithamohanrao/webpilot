@@ -7,8 +7,9 @@ import os
 from webpilot.models.base import VisionLLM
 from webpilot.models.frontier import FrontierModel
 from webpilot.models.gemini import GeminiModel
+from webpilot.models.open_vlm import URL_VARIABLE, OpenVLM
 
-KEYS = {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"}
+KEYS = {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY", "open": URL_VARIABLE}
 
 
 def provider() -> str | None:
@@ -20,7 +21,7 @@ def provider() -> str | None:
         return chosen
     filled = [name for name, key in KEYS.items() if os.environ.get(key)]
     if len(filled) > 1:
-        raise ValueError("two API keys are set; choose one with WEBPILOT_PROVIDER in .env")
+        raise ValueError("more than one model is set up; choose one with WEBPILOT_PROVIDER in .env")
     return filled[0] if filled else None
 
 
@@ -30,4 +31,6 @@ def choose_model() -> VisionLLM:
             return GeminiModel()
         case "claude":
             return FrontierModel()
+        case "open":
+            return OpenVLM()
     raise ValueError("no API key found; copy .env.example to .env and fill in one key")

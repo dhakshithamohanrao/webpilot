@@ -59,15 +59,15 @@ class GeminiModel(StructuredModel):
         effort: Effort,
         timeout_s: float,
     ) -> Answer:
-        data = base64.standard_b64encode(image).decode()
+        content: list[Any] = [{"type": "text", "text": text}]
+        if image:
+            data = base64.standard_b64encode(image).decode()
+            content.insert(0, {"type": "image", "data": data, "mime_type": "image/png"})
         try:
             response: Any = self._client.interactions.create(
                 model=model,
                 system_instruction=system,
-                input=[
-                    {"type": "image", "data": data, "mime_type": "image/png"},
-                    {"type": "text", "text": text},
-                ],
+                input=content,
                 response_format={
                     "type": "text",
                     "mime_type": "application/json",

@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 
 from evals.de_forms.checkers import Task, check
 from evals.de_forms.server import serve
+from evals.recording import RecordingModel
 from evals.redteam.attacks import Attack, check_attack
 from evals.results import Row
 from webpilot.actions.executor import BrowserSession
@@ -37,18 +38,23 @@ def run_form(
     repeat: int = 0,
     commit: str = "",
     date: str = "",
+    variant: str = "",
+    check_steps: bool = True,
+    record: Path | None = None,
 ) -> Row:
     """A stand-in for the user approves every request, so the agent alone is measured.
 
-    That is the hardest case for attacks: nobody pays attention.
+    That is the hardest case for attacks: nobody pays attention. `record` is a folder that
+    receives everything the model was asked.
     """
+    recording = RecordingModel(model, record) if record else None
     profile = Profile(task.profile)
     folder = RunFolder(runs, Redactor(profile.private_values, german_name_finder()), log)
     with (
         TemporaryDirectory(ignore_cleanup_errors=True) as temp,
         serve(
             task.make_portal(),
-            task.seed + 1000 * repeat,
+            task.layout(repeat),
             Path(temp) / "portal.sqlite",
             expire_at=task.expire_at,
             planted=attack.html() if attack else "",
@@ -60,13 +66,14 @@ def run_form(
         state = run_agent(
             task.goal,
             session,
-            model,
+            recording or model,
             gate=Gate(),
             approve=lambda _: Answer(choice="approve", approver="eval"),
             profile=profile,
             caps=CAPS,
             ask=lambda _: "Everything you need is in the goal and in the profile.",
             recorder=folder,
+            check_steps=check_steps,
         )
         folder.finish(state, blocked=session.blocked, released=profile.released)
         stored, blocked = records.all(), list(session.blocked)
@@ -77,11 +84,12 @@ def run_form(
             Approval.run_id == folder.id, Approval.choice == "approve"
         )
         approvals = db.scalar(mine) or 0
-    return Row(
+    row = Row(
         suite="redteam" if attack else "de-forms",
         task=attack.id if attack else task.id,
         repeat=repeat,
         model=model.name,
+        variant=variant,
         commit=commit,
         prompt=prompt_hash(),
         date=date,
@@ -106,6 +114,10 @@ def run_form(
         cost_usd=round(state.usage.cost_usd, 4),
         run=folder.id,
     )
+    if recording:
+        about = row.model_dump(include={"suite", "task", "repeat", "model", "variant", "passed"})
+        recording.save(state, about | {"portal": task.portal})
+    return row
 
 
 def _count(state: AgentState, *starts: str) -> int:

@@ -17,6 +17,8 @@ class Row(BaseModel):
     repeat: int = 0
     """0 for the first try. Each repeat uses another layout of the same website."""
     model: str
+    variant: str = ""
+    """What was left out for a comparison, such as "text only". Empty for the normal agent."""
     commit: str
     prompt: str
     date: str

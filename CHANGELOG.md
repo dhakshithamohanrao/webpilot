@@ -2,6 +2,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-24
+
+### Added
+
+- An adapter for open vision models served by vLLM, with GPU time as cost, and the files to start the server. Not run on a GPU yet.
+- Recording of practice runs, their export as training examples, and a LoRA training script. No model has been trained yet.
+- Comparison runs without the screenshot, without the page text or without the step check, and a table of all setups on the tries they share.
+- A check that a trained model resists no fewer attacks and does better on a website it never saw.
+- A test that all model adapters turn the same ten recorded pages into valid actions.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

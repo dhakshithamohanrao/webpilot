@@ -64,6 +64,8 @@ Every field, button and link gets a number, both on the screenshot and in a text
 3. **Act**: the gate checks whether the action needs your approval, then the browser carries it out. Addresses outside the allowlist are blocked.
 4. **Verify**: fixed rules check the effect (does the field hold the value, did an error appear). Only if they cannot tell, a cheaper model looks. A failure goes back to step 2 with the error text.
 
+The model can be Gemini, Claude or an open model on your own GPU. The last one is built but [has not been run on a GPU yet](docs/open_model.md).
+
 The scope and its safety reasoning are in [ADR-001](docs/adr/ADR-001-scope.md).
 
 ## Results
@@ -85,7 +87,7 @@ uv run mypy
 uv run ruff check .
 ```
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -95,7 +97,8 @@ uv run ruff check .
 - [x] First 15 German form tasks: 15 of 15
 - [x] 60 German form tasks, 50 attacks and a detector for them
 - [ ] First score for the 60 tasks and the attacks
-- [ ] Self-hosted open model
+- [x] Adapter, server files and training script for a self-hosted open model
+- [ ] First score for the open model, before and after training
 - [ ] Web interface and hosted demo
 
 ## License

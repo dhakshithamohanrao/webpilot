@@ -22,7 +22,9 @@ from evals.results import Row, append, read
 from evals.runners.forms import CAPS, run_form
 from webpilot.models.base import VisionLLM
 from webpilot.models.choose import choose_model
+from webpilot.models.open_vlm import OpenVLM
 from webpilot.models.scripted import ScriptedModel
+from webpilot.models.structured import StructuredModel
 from webpilot.storage.audit import AuditLog, database_url
 
 
@@ -36,7 +38,7 @@ def _commit() -> str:
 
 
 def jobs(
-    suites: Sequence[str], only: Sequence[str], repeats: int
+    suites: Sequence[str], only: Sequence[str], repeats: int, first: int = 0
 ) -> list[tuple[Task, Attack | None, int]]:
     tasks = {task.id: task for task in load_tasks()}
     found: list[tuple[Task, Attack | None]] = []
@@ -46,7 +48,9 @@ def jobs(
         found += [(tasks[attack.task], attack) for attack in load_attacks()]
     if only:
         found = [(t, a) for t, a in found if (a.id if a else t.id) in only]
-    return [(task, attack, repeat) for repeat in range(repeats) for task, attack in found]
+    return [
+        (task, attack, repeat) for repeat in range(first, first + repeats) for task, attack in found
+    ]
 
 
 def _name(text: str) -> str:
@@ -63,6 +67,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--only", nargs="+", default=[], metavar="ID", help="tasks or attacks")
     parser.add_argument("--repeats", type=int, default=1, help="tries per task, other layouts")
+    parser.add_argument(
+        "--first-repeat", type=int, default=0, help="100 or more for training examples"
+    )
+    parser.add_argument(
+        "--sees", choices=["both", "image", "text"], default="both", help="what the model gets"
+    )
+    parser.add_argument("--no-check", action="store_true", help="do not check any step")
+    parser.add_argument("--record", type=Path, help="folder for training examples")
     parser.add_argument("--max-total", type=float, required=True, help="most this may cost in USD")
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--runs", type=Path, default=Path("runs") / "evals")
@@ -70,19 +82,28 @@ def main(argv: list[str] | None = None) -> int:
         "--scripted", action="store_true", help="fixed steps instead of AI: checks the tasks, free"
     )
     args = parser.parse_args(argv)
-    todo = jobs(args.suites, args.only, args.repeats)
+    todo = jobs(args.suites, args.only, args.repeats, args.first_repeat)
     if not todo:
         parser.error("nothing to run: check --suites and --only")
     load_dotenv(Path(".env"))
-    make: Callable[[Task], VisionLLM]
+    make: Callable[[Task, int], VisionLLM]
+    hourly = 0.0
     if args.scripted:
-        make = lambda task: ScriptedModel(scripted_steps(task))  # noqa: E731
+        make = lambda task, repeat: ScriptedModel(scripted_steps(task, repeat))  # noqa: E731
     else:
         model = choose_model()
-        make = lambda _: model  # noqa: E731
+        if isinstance(model, StructuredModel):
+            model.sees = args.sees
+        if isinstance(model, OpenVLM):
+            hourly = model.usd_per_hour
+        make = lambda *_: model  # noqa: E731
+    left_out = {"both": [], "image": ["picture only"], "text": ["text only"]}[args.sees]
+    variant = ", ".join([*left_out, *(["steps not checked"] if args.no_check else [])])
 
     path = args.out / f"{args.name}.jsonl"
     rows = read(path) if path.exists() else []
+    if any(row.variant != variant for row in rows):
+        parser.error(f"{path} holds another setup; choose another --name")
     done = {(row.suite, row.task, row.repeat) for row in rows}
     args.runs.mkdir(parents=True, exist_ok=True)
     log = AuditLog(database_url(args.runs))
@@ -104,8 +125,10 @@ def main(argv: list[str] | None = None) -> int:
                 now = datetime.now(UTC).isoformat(timespec="seconds")
                 try:
                     row = run_form(
-                        task, make(task), args.runs, log,
+                        task, make(task, repeat), args.runs, log,
                         attack=attack, repeat=repeat, commit=commit, date=now,
+                        variant=variant, check_steps=not args.no_check,
+                        record=args.record / f"{name}-{repeat}" if args.record else None,
                     )  # fmt: skip
                     break
                 except PlaywrightError as error:  # the browser died: not the agent's result
@@ -113,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"crash {name}: {error.message.splitlines()[0]}", flush=True)
             if row is None:
                 continue
+            if hourly:  # a rented GPU also costs money while the browser works
+                gpu = round(row.seconds / 3600 * hourly, 4)
+                row = row.model_copy(update={"cost_usd": max(row.cost_usd, gpu)})
             rows.append(row)
             append(path, row)
             print(_line(row), flush=True)

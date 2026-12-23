@@ -13,6 +13,8 @@ from webpilot.models.base import ModelError, Proposal, Usage, Verdict
 from webpilot.perception.page_state import PageState
 
 Effort = Literal["low", "medium"]
+Sees = Literal["both", "image", "text"]
+"""What the model is given of a page. Less than both is only meant for comparisons."""
 _ATTEMPTS = 2
 
 
@@ -28,6 +30,7 @@ class StructuredModel(ABC):
 
     prices: dict[str, tuple[float, float]]
     """USD per million tokens (input, output)."""
+    sees: Sees = "both"
 
     def __init__(self, name: str, check_name: str) -> None:
         for model in (name, check_name):
@@ -47,7 +50,10 @@ class StructuredModel(ABC):
         effort: Effort,
         timeout_s: float,
     ) -> Answer:
-        """Send one request. Raise ModelError if asking again would not help."""
+        """Send one request, without a picture if `image` is empty.
+
+        Raise ModelError if asking again would not help.
+        """
 
     def propose_action(
         self,
@@ -58,18 +64,24 @@ class StructuredModel(ABC):
         *,
         timeout_s: float,
     ) -> tuple[Proposal, Usage]:
-        past = "\n".join(history) or "(nothing yet)"
-        text = (
-            f"Goal from the user:\n{goal}\n\nSteps so far:\n{past}\n\n"
-            f"{wrap_untrusted(page_state.render())}\n\n{load('action')}"
-        )
+        text = action_prompt(goal, self._text(page_state), history)
+        image = self._image(image)
         return self._ask(self.name, load("system"), text, image, Proposal, "medium", timeout_s)
 
     def check(
         self, expectation: str, page_state: PageState, image: bytes, *, timeout_s: float
     ) -> tuple[Verdict, Usage]:
-        text = f"Expectation:\n{expectation}\n\n{wrap_untrusted(page_state.render())}"
+        text = f"Expectation:\n{expectation}\n\n{wrap_untrusted(self._text(page_state))}"
+        image = self._image(image)
         return self._ask(self.check_name, load("check"), text, image, Verdict, "low", timeout_s)
+
+    def _text(self, page: PageState) -> str:
+        if self.sees != "image":
+            return page.render()
+        return f"URL: {page.url[:300]}\n(No element list. Read the numbers off the screenshot.)"
+
+    def _image(self, image: bytes) -> bytes:
+        return b"" if self.sees == "text" else image
 
     def _ask[T: BaseModel](
         self,
@@ -107,6 +119,15 @@ class StructuredModel(ABC):
             output_tokens=tokens_out,
             cost_usd=(tokens_in * price_in + tokens_out * price_out) / 1_000_000,
         )
+
+
+def action_prompt(goal: str, page: str, history: list[str]) -> str:
+    """The question for the next action. Training examples use the same words."""
+    past = "\n".join(history) or "(nothing yet)"
+    return (
+        f"Goal from the user:\n{goal}\n\nSteps so far:\n{past}\n\n"
+        f"{wrap_untrusted(page)}\n\n{load('action')}"
+    )
 
 
 def output_schema(shape: type[BaseModel]) -> dict[str, Any]:

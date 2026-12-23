@@ -8,8 +8,8 @@ from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
+from evals.compare import HELD_OUT, comparison, rate
 from evals.results import Row, read
-from evals.stats import wilson
 from evals.taxonomy import LABELS, Cause, cause_of, load_labels
 
 TITLES = {
@@ -19,14 +19,6 @@ TITLES = {
 }
 LEVELS = ("easy", "medium", "hard")
 CHART = "images/failure_causes.svg"
-
-
-def rate(rows: Sequence[Row], good: Callable[[Row], bool] = lambda row: row.passed) -> str:
-    n, passed = len(rows), sum(map(good, rows))
-    if not n:
-        return "none"
-    low, high = wilson(passed, n)
-    return f"{passed} of {n} ({passed / n:.0%}, 95% interval {low:.0%} to {high:.0%})"
 
 
 def _short(rows: Sequence[Row]) -> str:
@@ -75,7 +67,7 @@ def write_report(
             lines.append(
                 (
                     f"{TITLES[suite]}, [{name}](../results/{name})",
-                    f"`{mine[0].model}`",
+                    f"`{mine[0].model}`" + (f", {mine[0].variant}" if mine[0].variant else ""),
                     mine[0].date[:10],
                     rate(mine),
                     f"{_mean([row.steps for row in mine]):.0f}",
@@ -85,6 +77,23 @@ def write_report(
             )
     head = ("Test", "Model", "Date", "Passed", "Steps", "Time per try", "Cost per try")
     out += _table(head, lines)
+    if setups := comparison(row for rows in files.values() for row in rows):
+        out += [
+            "## Setups compared",
+            "",
+            "Only tries that every setup has made are counted. The website "
+            f"`{HELD_OUT}` was never used for training. An API model costs what its tokens cost, "
+            "a model on a rented GPU costs its share of the GPU hour.",
+            "",
+        ]
+        columns = (
+            "Setup",
+            "Forms passed",
+            f"Of these `{HELD_OUT}`",
+            "Attacks resisted",
+            "Cost per form",
+        )
+        out += _table(columns, setups)
     for name, rows in files.items():
         suites = _groups(rows, lambda row: row.suite)
         if forms := suites.get("de-forms"):

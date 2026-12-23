@@ -36,6 +36,10 @@ class Task(BaseModel):
         portal = PORTALS[self.portal]
         return portal.on_one_page() if self.one_page else portal
 
+    def layout(self, repeat: int) -> int:
+        """The seed for the website's layout. Each repeat gets another one."""
+        return self.seed + 1000 * repeat
+
     def paths(self) -> list[Path]:
         return [UPLOAD_FOLDER / name for name in self.files]
 

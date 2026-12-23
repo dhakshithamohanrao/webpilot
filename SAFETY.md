@@ -26,7 +26,7 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 
 - **A misleading "Weiter".** If a page with input fields submits for good under a harmless label, no question is asked. Pages that only show a summary always need approval, whatever the button says.
 - **Links and form fields sent by address.** Following a link or loading an address is not treated as sending. A badly built site could change something that way.
-- **Filled-in values are visible to the AI provider.** The screenshot of a filled form shows them, and the provider processes that screenshot. Only made-up data should be used for now.
+- **Filled-in values are visible to the AI provider.** The screenshot of a filled form shows them, and the provider processes that screenshot. With an [open model](docs/open_model.md) it goes to the computer that you or your GPU provider run. Only made-up data should be used for now.
 - **Masking can miss things.** Names that are in neither the profile nor recognised by the language model stay readable, and so do addresses you type into the goal yourself. A Playwright trace (`--trace`) is not masked at all.
 - **Instructions hidden in pages.** The detector knows typical wording in German and English. It was written together with the [test attacks](docs/redteam.md), so catching all of them says little about new ones. Text inside images is not checked. How often the AI model gives in has not been measured yet.
 - **You.** The approval is only as good as the look you take at it.

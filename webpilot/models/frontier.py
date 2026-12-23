@@ -55,7 +55,9 @@ class FrontierModel(StructuredModel):
             "media_type": "image/png",
             "data": base64.standard_b64encode(image).decode(),
         }
-        content = [{"type": "image", "source": source}, {"type": "text", "text": text}]
+        content: list[dict[str, Any]] = [{"type": "text", "text": text}]
+        if image:
+            content.insert(0, {"type": "image", "source": source})
         request: dict[str, Any] = {
             "model": model,
             "max_tokens": 8_000,

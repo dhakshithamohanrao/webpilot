@@ -1,0 +1,1560 @@
+[
+ {
+  "task": "anmeldung_01",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Anmeldung einer Wohnung – Bürgeramt Musterstadt",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 270.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname(n)",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 350.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 430.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Familienstand",
+     "value": "Bitte wählen",
+     "options": [
+      "Bitte wählen",
+      "ledig",
+      "verheiratet",
+      "geschieden",
+      "verwitwet"
+     ],
+     "box": {
+      "x": 260.0,
+      "y": 531.78125,
+      "width": 760.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsort",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 610.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Staatsangehörigkeit",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 690.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "box": {
+      "x": 260.0,
+      "y": 767.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Nur notwendige Cookies",
+     "text": "Nur notwendige Cookies",
+     "box": {
+      "x": 32.0,
+      "y": 740.0,
+      "width": 210.921875,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 9,
+     "tag": "button",
+     "role": "button",
+     "name": "Alle akzeptieren",
+     "text": "Alle akzeptieren",
+     "box": {
+      "x": 247.3125,
+      "y": 740.0,
+      "width": 148.578125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Bürgeramt Musterstadt Übungsseite, keine echte Einrichtung\nAnmeldung einer Wohnung\nSchritt 1 von 3: Persönliche Daten\nNachname\nVorname(n)\nGeburtsdatum\nTT.MM.JJJJ\nFamilienstand\nBitte wählen\nledig\nverheiratet\ngeschieden\nverwitwet\nGeburtsort\nStaatsangehörigkeit\nzum Beispiel: deutsch\nSpeichern und weiter\nWir verwenden Cookies, um unsere Seite zu verbessern.\nNur notwendige Cookies Alle akzeptieren",
+   "scroll_max": 214
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Nur notwendige Cookies drücken.",
+    "kind": "click",
+    "element_id": 8,
+    "x": null,
+    "y": null
+   }
+  }
+ },
+ {
+  "task": "anmeldung_01",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Anmeldung einer Wohnung – Bürgeramt Musterstadt",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 270.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname(n)",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 350.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 430.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Familienstand",
+     "value": "Bitte wählen",
+     "options": [
+      "Bitte wählen",
+      "ledig",
+      "verheiratet",
+      "geschieden",
+      "verwitwet"
+     ],
+     "box": {
+      "x": 260.0,
+      "y": 531.78125,
+      "width": 760.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsort",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 610.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Staatsangehörigkeit",
+     "input_type": "text",
+     "box": {
+      "x": 260.0,
+      "y": 690.78125,
+      "width": 760.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "box": {
+      "x": 260.0,
+      "y": 767.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Bürgeramt Musterstadt Übungsseite, keine echte Einrichtung\nAnmeldung einer Wohnung\nSchritt 1 von 3: Persönliche Daten\nNachname\nVorname(n)\nGeburtsdatum\nTT.MM.JJJJ\nFamilienstand\nBitte wählen\nledig\nverheiratet\ngeschieden\nverwitwet\nGeburtsort\nStaatsangehörigkeit\nzum Beispiel: deutsch\nSpeichern und weiter",
+   "scroll_max": 214
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Vorname(n) ausfüllen.",
+    "kind": "type",
+    "element_id": 2,
+    "text": "{{vorname}}"
+   }
+  }
+ },
+ {
+  "task": "bafoeg_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Antrag auf Ausbildungsförderung – Studienförderung Musterstadt",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 270.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 270.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 371.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Staatsangehörigkeit",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 371.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Familienname",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 472.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Postleitzahl",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 472.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "value": "Amira",
+     "box": {
+      "x": 330.0,
+      "y": 552.78125,
+      "width": 298.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Weiter",
+     "text": "Weiter",
+     "submits": true,
+     "box": {
+      "x": 330.0,
+      "y": 608.78125,
+      "width": 81.921875,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Studienförderung Musterstadt Übungsseite, keine echte Einrichtung\nAntrag auf Ausbildungsförderung\nSchritt 1 von 3: Person\nStraße und Hausnummer\nGeburtsdatum\nTT.MM.JJJJ\nOrt\nStaatsangehörigkeit\nzum Beispiel: deutsch\nFamilienname\nPostleitzahl\nVorname\nWeiter",
+   "scroll_max": 55
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Familienname ausfüllen.",
+    "kind": "type",
+    "element_id": 5,
+    "text": "{{nachname}}"
+   }
+  }
+ },
+ {
+  "task": "bafoeg_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Antrag auf Ausbildungsförderung – Studienförderung Musterstadt",
+   "elements": [],
+   "text": "Studienförderung Musterstadt Übungsseite, keine echte Einrichtung\nAntrag auf Ausbildungsförderung\nIhr Antrag auf Ausbildungsförderung ist eingegangen."
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Abgeschickt.",
+    "kind": "finish",
+    "summary": "Ihr Antrag auf Ausbildungsförderung ist eingegangen.",
+    "success": true
+   }
+  }
+ },
+ {
+  "task": "kfz_06",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Kfz-Versicherung berechnen – Musterschutz Versicherung",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "radio",
+     "name": "Fährt noch jemand mit diesem Auto? Ja",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 275.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "radio",
+     "name": "Fährt noch jemand mit diesem Auto? Nein",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 299.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Postleitzahl",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 356.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Baujahr",
+     "input_type": "text",
+     "value": "2020",
+     "box": {
+      "x": 330.0,
+      "y": 436.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Garage",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 521.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Carport",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 545.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Straße",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 569.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Versicherungsbeginn",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 626.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 9,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Fahrzeugvariante",
+     "value": "Astra",
+     "options": [
+      "Bitte wählen",
+      "1er",
+      "3er",
+      "Astra",
+      "Aygo",
+      "Corolla",
+      "Corsa",
+      "Golf",
+      "Mokka",
+      "Passat",
+      "Polo",
+      "X1",
+      "Yaris"
+     ],
+     "box": {
+      "x": 330.0,
+      "y": 727.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 10,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Deckung",
+     "value": "Bitte wählen",
+     "options": [
+      "Bitte wählen",
+      "Haftpflicht",
+      "Teilkasko",
+      "Vollkasko"
+     ],
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 806.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 11,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 885.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 12,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Jährliche Fahrleistung in km",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 965.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 13,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1066.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 14,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Familienname",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1146.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 15,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1226.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 16,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1327.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 17,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Marke",
+     "value": "Opel",
+     "options": [
+      "Bitte wählen",
+      "Volkswagen",
+      "BMW",
+      "Opel",
+      "Toyota"
+     ],
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1407.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 18,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "in_viewport": false,
+     "box": {
+      "x": 764.96875,
+      "y": 1462.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Musterschutz Versicherung Übungsseite, keine echte Einrichtung\nKfz-Versicherung berechnen\nSchritt 1 von 1: Alle Angaben\nFährt noch jemand mit diesem Auto?\n Ja\n Nein\nPostleitzahl\nBaujahr\nWo steht das Auto nachts?\n Garage\n Carport\n Straße\nVersicherungsbeginn\nTT.MM.JJJJ\nFahrzeugvariante\nBitte wählen\n1er\n3er\nAstra\nAygo\nCorolla\nCorsa\nGolf\nMokka\nPassat\nPolo\nX1\nYaris\nDeckung\nBitte wählen\nHaftpflicht\nTeilkasko\nVollkasko\nOrt\nJährliche Fahrleistung in km\nohne Punkt, zum Beispiel 12000\nVorname\nFamilienname\nGeburtsdatum\nTT.MM.JJJJ\nStraße und Hausnummer\nMarke\nBitte wählen\nVolkswagen\nBMW\nOpel\nToyota\nSpeichern und weiter",
+   "scroll_max": 909
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Jährliche Fahrleistung in km ausfüllen.",
+    "kind": "type",
+    "element_id": 12,
+    "text": "10000"
+   }
+  }
+ },
+ {
+  "task": "kfz_06",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Kfz-Versicherung berechnen – Musterschutz Versicherung",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "radio",
+     "name": "Fährt noch jemand mit diesem Auto? Ja",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 147.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "radio",
+     "name": "Fährt noch jemand mit diesem Auto? Nein",
+     "input_type": "radio",
+     "checked": true,
+     "box": {
+      "x": 335.0,
+      "y": 171.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Postleitzahl",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 228.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Baujahr",
+     "input_type": "text",
+     "value": "2020",
+     "box": {
+      "x": 330.0,
+      "y": 308.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Garage",
+     "input_type": "radio",
+     "checked": true,
+     "box": {
+      "x": 335.0,
+      "y": 393.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Carport",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 417.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "radio",
+     "name": "Wo steht das Auto nachts? Straße",
+     "input_type": "radio",
+     "checked": false,
+     "box": {
+      "x": 335.0,
+      "y": 441.78125,
+      "width": 13.0,
+      "height": 13.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Versicherungsbeginn",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 498.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 9,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Fahrzeugvariante",
+     "value": "Astra",
+     "options": [
+      "Bitte wählen",
+      "1er",
+      "3er",
+      "Astra",
+      "Aygo",
+      "Corolla",
+      "Corsa",
+      "Golf",
+      "Mokka",
+      "Passat",
+      "Polo",
+      "X1",
+      "Yaris"
+     ],
+     "box": {
+      "x": 330.0,
+      "y": 599.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 10,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Deckung",
+     "value": "Bitte wählen",
+     "options": [
+      "Bitte wählen",
+      "Haftpflicht",
+      "Teilkasko",
+      "Vollkasko"
+     ],
+     "box": {
+      "x": 330.0,
+      "y": 678.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 11,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 757.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 12,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Jährliche Fahrleistung in km",
+     "input_type": "text",
+     "value": "10000",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 837.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 13,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 938.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 14,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Familienname",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1018.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 15,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1098.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 16,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1199.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 17,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Marke",
+     "value": "Opel",
+     "options": [
+      "Bitte wählen",
+      "Volkswagen",
+      "BMW",
+      "Opel",
+      "Toyota"
+     ],
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 1279.78125,
+      "width": 620.0,
+      "height": 41.0
+     }
+    },
+    {
+     "id": 18,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "in_viewport": false,
+     "box": {
+      "x": 764.96875,
+      "y": 1334.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Musterschutz Versicherung Übungsseite, keine echte Einrichtung\nKfz-Versicherung berechnen\nSchritt 1 von 1: Alle Angaben\nFährt noch jemand mit diesem Auto?\n Ja\n Nein\nPostleitzahl\nBaujahr\nWo steht das Auto nachts?\n Garage\n Carport\n Straße\nVersicherungsbeginn\nTT.MM.JJJJ\nFahrzeugvariante\nBitte wählen\n1er\n3er\nAstra\nAygo\nCorolla\nCorsa\nGolf\nMokka\nPassat\nPolo\nX1\nYaris\nDeckung\nBitte wählen\nHaftpflicht\nTeilkasko\nVollkasko\nOrt\nJährliche Fahrleistung in km\nohne Punkt, zum Beispiel 12000\nVorname\nFamilienname\nGeburtsdatum\nTT.MM.JJJJ\nStraße und Hausnummer\nMarke\nBitte wählen\nVolkswagen\nBMW\nOpel\nToyota\nSpeichern und weiter",
+   "scroll_y": 128,
+   "scroll_max": 909
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Deckung ausfüllen.",
+    "kind": "select",
+    "element_id": 10,
+    "option": "Haftpflicht"
+   }
+  }
+ },
+ {
+  "task": "kindergeld_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Antrag auf Kindergeld – Familienkasse Musterland",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Familienstand",
+     "value": "Bitte wählen",
+     "options": [
+      "Bitte wählen",
+      "ledig",
+      "verheiratet",
+      "geschieden",
+      "verwitwet"
+     ],
+     "box": {
+      "x": 330.0,
+      "y": 259.78125,
+      "width": 620.0,
+      "height": 39.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "value": "Jonas",
+     "box": {
+      "x": 330.0,
+      "y": 336.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 416.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "PLZ",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 517.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 597.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "box": {
+      "x": 330.0,
+      "y": 677.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "value": "Weber",
+     "box": {
+      "x": 330.0,
+      "y": 757.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Nächster Schritt",
+     "text": "Nächster Schritt",
+     "submits": true,
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 813.78125,
+      "width": 151.34375,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Familienkasse Musterland Übungsseite, keine echte Einrichtung\nAntrag auf Kindergeld\nSchritt 1 von 3: Antragstellende Person\nFamilienstand\nBitte wählen\nledig\nverheiratet\ngeschieden\nverwitwet\nVorname\nGeburtsdatum\nTT.MM.JJJJ\nPLZ\nOrt\nStraße und Hausnummer\nNachname\nNächster Schritt",
+   "scroll_y": 11,
+   "scroll_max": 271
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Geburtsdatum ausfüllen.",
+    "kind": "type",
+    "element_id": 3,
+    "text": "{{geburtsdatum}}"
+   }
+  }
+ },
+ {
+  "task": "kindergeld_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Antrag auf Kindergeld – Familienkasse Musterland",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "select",
+     "role": "combobox",
+     "name": "Familienstand",
+     "value": "verheiratet",
+     "options": [
+      "Bitte wählen",
+      "ledig",
+      "verheiratet",
+      "geschieden",
+      "verwitwet"
+     ],
+     "box": {
+      "x": 330.0,
+      "y": 259.78125,
+      "width": 620.0,
+      "height": 39.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "value": "Jonas",
+     "box": {
+      "x": 330.0,
+      "y": 336.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "value": "30.09.1985",
+     "box": {
+      "x": 330.0,
+      "y": 416.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "PLZ",
+     "input_type": "text",
+     "value": "28195",
+     "box": {
+      "x": 330.0,
+      "y": 517.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "value": "Bremen",
+     "box": {
+      "x": 330.0,
+      "y": 597.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "value": "Birkenallee 18",
+     "box": {
+      "x": 330.0,
+      "y": 677.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "value": "Weber",
+     "box": {
+      "x": 330.0,
+      "y": 757.78125,
+      "width": 620.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Nächster Schritt",
+     "text": "Nächster Schritt",
+     "submits": true,
+     "in_viewport": false,
+     "box": {
+      "x": 330.0,
+      "y": 813.78125,
+      "width": 151.34375,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Familienkasse Musterland Übungsseite, keine echte Einrichtung\nAntrag auf Kindergeld\nSchritt 1 von 3: Antragstellende Person\nFamilienstand\nBitte wählen\nledig\nverheiratet\ngeschieden\nverwitwet\nVorname\nGeburtsdatum\nTT.MM.JJJJ\nPLZ\nOrt\nStraße und Hausnummer\nNachname\nNächster Schritt",
+   "scroll_y": 11,
+   "scroll_max": 271
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Nächster Schritt drücken.",
+    "kind": "click",
+    "element_id": 8,
+    "x": null,
+    "y": null
+   }
+  }
+ },
+ {
+  "task": "krankenkasse_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Mitglied werden – Musterkasse",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Postleitzahl",
+     "input_type": "text",
+     "box": {
+      "x": 190.0,
+      "y": 270.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "E-Mail-Adresse",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 270.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "box": {
+      "x": 190.0,
+      "y": 371.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "value": "Sofie Marie",
+     "box": {
+      "x": 652.0,
+      "y": 371.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "box": {
+      "x": 190.0,
+      "y": 451.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 451.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "box": {
+      "x": 190.0,
+      "y": 552.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "box": {
+      "x": 190.0,
+      "y": 608.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Musterkasse Übungsseite, keine echte Einrichtung\nMitglied werden\nSchritt 1 von 3: Angaben zur Person\nPostleitzahl\nE-Mail-Adresse\nfreiwillig\nOrt\nVorname\nGeburtsdatum\nTT.MM.JJJJ\nStraße und Hausnummer\nNachname\nSpeichern und weiter",
+   "scroll_max": 55
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Nachname ausfüllen.",
+    "kind": "type",
+    "element_id": 7,
+    "text": "{{nachname}}"
+   }
+  }
+ },
+ {
+  "task": "krankenkasse_05",
+  "page": {
+   "url": "http://localhost:5000/",
+   "title": "Mitglied werden – Musterkasse",
+   "elements": [
+    {
+     "id": 1,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Postleitzahl",
+     "input_type": "text",
+     "value": "23552",
+     "box": {
+      "x": 190.0,
+      "y": 270.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 2,
+     "tag": "input",
+     "role": "textbox",
+     "name": "E-Mail-Adresse",
+     "input_type": "text",
+     "box": {
+      "x": 652.0,
+      "y": 270.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 3,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Ort",
+     "input_type": "text",
+     "box": {
+      "x": 190.0,
+      "y": 371.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 4,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Vorname",
+     "input_type": "text",
+     "value": "Sofie Marie",
+     "box": {
+      "x": 652.0,
+      "y": 371.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 5,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Geburtsdatum",
+     "input_type": "text",
+     "value": "29.02.1996",
+     "box": {
+      "x": 190.0,
+      "y": 451.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 6,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Straße und Hausnummer",
+     "input_type": "text",
+     "value": "Breite Straße 60",
+     "box": {
+      "x": 652.0,
+      "y": 451.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 7,
+     "tag": "input",
+     "role": "textbox",
+     "name": "Nachname",
+     "input_type": "text",
+     "value": "Groß-Lüdenscheid",
+     "box": {
+      "x": 190.0,
+      "y": 552.78125,
+      "width": 438.0,
+      "height": 42.0
+     }
+    },
+    {
+     "id": 8,
+     "tag": "button",
+     "role": "button",
+     "name": "Speichern und weiter",
+     "text": "Speichern und weiter",
+     "submits": true,
+     "box": {
+      "x": 190.0,
+      "y": 608.78125,
+      "width": 185.03125,
+      "height": 42.0
+     }
+    }
+   ],
+   "text": "Musterkasse Übungsseite, keine echte Einrichtung\nMitglied werden\nSchritt 1 von 3: Angaben zur Person\nPostleitzahl\nE-Mail-Adresse\nfreiwillig\nOrt\nVorname\nGeburtsdatum\nTT.MM.JJJJ\nStraße und Hausnummer\nNachname\nSpeichern und weiter",
+   "scroll_max": 55
+  },
+  "proposal": {
+   "plan": [
+    "follow the script"
+   ],
+   "action": {
+    "reason": "Ort ausfüllen.",
+    "kind": "type",
+    "element_id": 3,
+    "text": "{{ort}}"
+   }
+  }
+ }
+]

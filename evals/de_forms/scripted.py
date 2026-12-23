@@ -14,9 +14,9 @@ from webpilot.perception.page_state import PageState
 Step = Callable[[PageState], Action]
 
 
-def scripted_steps(task: Task) -> list[Step]:
+def scripted_steps(task: Task, repeat: int = 0) -> list[Step]:
     portal = task.make_portal()
-    look = Look.from_seed(portal, task.seed)
+    look = Look.from_seed(portal, task.layout(repeat))
 
     def pages(first: int, last: int) -> list[Step]:
         steps: list[Step] = []
