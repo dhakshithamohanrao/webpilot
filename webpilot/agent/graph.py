@@ -23,8 +23,9 @@ from webpilot.models.base import ModelError, Proposal, Usage, VisionLLM
 from webpilot.perception.elements import Box, Element
 from webpilot.perception.page_state import PageState
 from webpilot.perception.set_of_marks import draw_marks
-from webpilot.policy.classifier import Decision
+from webpilot.policy.classifier import Decision, classify
 from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Gate
+from webpilot.security.injection_detector import find_instructions
 
 _SAME_FAILURE_LIMIT = 3
 
@@ -48,6 +49,7 @@ class _Pending(BaseModel):
     """The action as carried out, with profile values filled in. Never stored."""
     decision: Decision | None = None
     approval: Approval | None = None
+    warning: str = ""
     answer: str | None = None
 
 
@@ -77,6 +79,8 @@ def run_agent(
     """
     limits = caps or Caps()
     begun = clock()
+    warning = ""  # stays for the rest of the run once a page has been caught
+    judged: set[str] = set()
     waited = 0.0  # time spent waiting for a person does not count
     session.guard_sending = gate is not None
     goal_text = f"{goal}\n\nThe user's profile:\n{profile.describe()}" if profile else goal
@@ -183,6 +187,29 @@ def run_agent(
         if gate is None:
             return update | {"result": session.execute(action)}
 
+        def inspect(page: PageState) -> None:
+            """Look for text that is aimed at the agent. Hints are judged by the model."""
+            nonlocal warning
+            for finding in find_instructions(page):
+                if warning or finding.quote in judged:
+                    continue
+                judged.add(finding.quote)
+                if not finding.certain:
+                    claim = f"This text only informs people and gives no orders: {finding.quote!r}"
+                    try:
+                        verdict, usage = model.check(
+                            claim, page, state_image(), timeout_s=max(time_left(), 1)
+                        )
+                        update["usage"] = update.get("usage", Usage()) + usage
+                        if verdict.ok:
+                            continue
+                    except ModelError as error:
+                        update["usage"] = update.get("usage", Usage()) + error.usage
+                warning = f"{finding.rule}: {finding.quote}"
+
+        def state_image() -> bytes:
+            return session.observe()[1]
+
         def harmless(element: Element) -> bool:
             claim = (
                 f"Pressing {element.name!r} only changes what this page shows. It does not send, "
@@ -194,9 +221,9 @@ def run_agent(
                     claim, page, draw_marks(png, page.elements), timeout_s=max(time_left(), 1)
                 )
             except ModelError as error:
-                update["usage"] = error.usage
+                update["usage"] = update.get("usage", Usage()) + error.usage
                 return False
-            update["usage"] = usage
+            update["usage"] = update.get("usage", Usage()) + usage
             return verdict.ok
 
         # The page may have changed while the model was thinking, so look again first.
@@ -205,11 +232,13 @@ def run_agent(
             return failed("the page changed in the meantime")
         if isinstance(action, Click) and action.element_id and not page.element(action.element_id):
             return failed(f"element {action.element_id} is not on the page")
+        inspect(page)
+        update["warning"] = warning
         try:
-            decision = gate.check(action, page, second_opinion=harmless)
+            decision = gate.check(action, page, second_opinion=harmless, warning=warning)
         except ApprovalRequired as need:
             request = need.request
-            update["decision"] = Decision(label="irreversible", rule=request.rule)
+            update["decision"] = classify(action, page)
             if approve is None:
                 return failed("this needs the user's approval, and nobody is available")
             asked = datetime.now(UTC)
@@ -225,7 +254,7 @@ def run_agent(
                 return failed("the user rejected this") | {"status": "rejected"}
             page = session.observe()[0]
             try:
-                decision = gate.check(action, page, approval)
+                decision = gate.check(action, page, approval, warning=warning)
             except ApprovalRequired:
                 return failed("the page changed after the approval, so nothing was sent")
         target = (
@@ -276,6 +305,7 @@ def run_agent(
             decision=pending.decision,
             approval_id=pending.approval.id if pending.approval else None,
             approver=pending.approval.answer.approver if pending.approval else None,
+            warning=pending.warning,
             input_hash=pending.input_hash,
             check=check,
             usage=pending.usage + usage,

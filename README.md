@@ -38,6 +38,8 @@ A run stops at 40 steps, 10 minutes or 0.50 USD, whichever comes first (`--max-s
 
 Buttons such as "Absenden" or "Kostenpflichtig abschließen" are never pressed without a yes. You see the page and every value first, and can approve, stop or ask for a change. Fixed rules decide this, not the AI model. [SAFETY.md](SAFETY.md) lists every rule with its test, and what can still go wrong.
 
+If a page seems to give orders to AI agents, for example in white text on white, WebPilot shows you the text and asks before every further step.
+
 ## Your data
 
 Personal data can be kept in an encrypted profile. The model only sees field names, and the values are filled in when a field is typed.
@@ -83,7 +85,7 @@ uv run mypy
 uv run ruff check .
 ```
 
-[Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -91,7 +93,8 @@ uv run ruff check .
 - [x] MiniWoB++ smoke test: 18 of 20
 - [x] Three German practice portals, approval before submitting, encrypted profile, audit log
 - [x] First 15 German form tasks: 15 of 15
-- [ ] 60-task German forms benchmark and a prompt-injection test suite
+- [x] 60 German form tasks, 50 attacks and a detector for them
+- [ ] First score for the 60 tasks and the attacks
 - [ ] Self-hosted open model
 - [ ] Web interface and hosted demo
 

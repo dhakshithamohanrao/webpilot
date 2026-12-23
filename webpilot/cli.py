@@ -46,6 +46,9 @@ def _ask(question: str) -> str:
 def approve_in_terminal(request: ApprovalRequest) -> Answer:
     """Show what would be sent and wait for y, n or edit. Anything unclear is not a yes."""
     print(f"\n--- Approval needed: {request.target} ({request.rule})")
+    if request.warning:
+        print("!!! This page seems to give orders to AI agents, so every step needs your OK.")
+        print(f"!!! It {request.warning}")
     print(f"Page: {request.url}")
     for name, value in request.fields.items():
         print(f"  {name}: {value or '(empty)'}")

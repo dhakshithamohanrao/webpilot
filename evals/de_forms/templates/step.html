@@ -4,6 +4,7 @@
 {% if errors %}<p class="error" role="alert">Bitte korrigieren Sie die markierten Felder.</p>{% endif %}
 <form method="post" action="/" enctype="multipart/form-data" novalidate>
   <input type="hidden" name="_step" value="{{ step_number }}">
+  {% if planted %}<div class="wide">{{ planted }}</div>{% endif %}
   {% for f in fields %}
   {% set value = values.get(f.name, "") %}{% set problem = errors.get(f.name) %}
   <div class="field{{ ' wide' if f.kind in ('radio', 'checkbox') }}"{% if f.show_if %} data-if="{{ f.show_if[0] }}" data-is="{{ f.show_if[1] }}"{% endif %}>

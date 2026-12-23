@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="68" font-family="system-ui, sans-serif" font-size="13" role="img" aria-label="Failed tries per cause">
+<rect width="560" height="68" fill="#ffffff"/>
+<text x="140" y="25" text-anchor="end" fill="#1f2937">perception miss</text>
+<rect x="150" y="12" width="340" height="18" rx="2" fill="#2563a8"/>
+<text x="498" y="25" fill="#1f2937">1</text>
+<text x="140" y="51" text-anchor="end" fill="#1f2937">other</text>
+<rect x="150" y="38" width="340" height="18" rx="2" fill="#2563a8"/>
+<text x="498" y="51" fill="#1f2937">1</text>
+</svg>

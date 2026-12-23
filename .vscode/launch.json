@@ -19,8 +19,8 @@
     },
     {
       "name": "German form tasks (scripted, no API key)",
-      "type": "debugpy", "request": "launch", "module": "evals.runners.de_forms",
-      "args": ["--scripted", "--out", "runs/results"], "console": "integratedTerminal"
+      "type": "debugpy", "request": "launch", "module": "evals.runners.run_suite",
+      "args": ["--name", "scripted", "--scripted", "--suites", "forms", "--max-total", "0", "--out", "runs/results"], "console": "integratedTerminal"
     },
     {
       "name": "Check the installation",

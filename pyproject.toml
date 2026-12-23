@@ -1,6 +1,6 @@
 [project]
 name = "webpilot"
-version = "0.2.0"
+version = "0.3.0"
 description = "A safe web agent for German online forms: it reads the page, fills it in, checks its own work, and asks before anything final."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

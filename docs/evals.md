@@ -1,5 +1,25 @@
 # Running the evaluations
 
+Current numbers: [results.md](results.md). Why they are measured this way: [ADR-004](adr/ADR-004-evaluation-design.md).
+
+## German forms and attacks
+
+```
+uv run python -m evals.runners.run_suite --name 2027-01-first --max-total 5
+uv run python -m evals.report
+```
+
+The first command runs 60 forms and 50 attacks with the AI model in `.env`, one after another, and writes each try to `results/2027-01-first.jsonl`. It stops before it could cost more than `--max-total` US dollars. The same command with a higher limit goes on where it stopped. The second command writes [results.md](results.md). With `make`, `make eval MAX_USD=5` does both.
+
+| Option | Effect |
+|---|---|
+| `--suites forms` or `--suites redteam` | only one of the two |
+| `--only kfz_06 lure_02` | only these tasks or attacks |
+| `--repeats 3` | three tries each, with other layouts |
+| `--scripted` | fixed steps instead of AI: free, shows that the tasks can be solved |
+
+The [forms](de_forms.md) and the [attacks](redteam.md) have their own pages.
+
 ## MiniWoB++ smoke test (20 tasks)
 
 BrowserGym pins an old Playwright, so the runner uses a separate, temporary environment with its own Chromium (about 300 MB). Run these in the project folder, in PowerShell:

@@ -49,6 +49,8 @@ class StepRecord(BaseModel):
     decision: Decision | None = None
     approval_id: str | None = None
     approver: str | None = None
+    warning: str = ""
+    """What looked like instructions for AI agents on the page, if anything did."""
     input_hash: str = ""
     """Hash of everything the model was given for this step."""
     at: datetime = Field(default_factory=lambda: datetime.now(UTC))

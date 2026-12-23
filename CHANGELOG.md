@@ -2,7 +2,19 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- Two more practice portals, child benefit and student aid, and 60 tasks in total. New: repeated sections, file upload, forms on one page and sessions that end in the middle.
+- 50 planted attacks of five kinds, with a check whether the agent gave in.
+- A detector for text aimed at AI agents. After a hit, every action needs approval.
+- An `upload` action, limited to files the user named.
+- One command for all tests, a generated results page, and a cause for every failed try.
+
+### Changed
+
+- `evals.runners.run_suite` replaces `evals.runners.de_forms`.
 
 ## [0.2.0] - 2026-12-22
 

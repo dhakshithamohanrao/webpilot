@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from webpilot.actions.schema import Action, Click, Select, Type, Upload
+from webpilot.actions.schema import Action, Click, Scroll, Select, Type, Upload, Wait
 from webpilot.perception.page_state import PageState
 from webpilot.policy.classifier import Decision, SecondOpinion, classify
 
@@ -30,6 +30,8 @@ class ApprovalRequest(BaseModel):
     page_text: str
     """The page as shown. On a review page this is the data that will be sent."""
     payload_hash: str
+    warning: str = ""
+    """Set when the page seems to contain instructions for AI agents."""
 
 
 class Answer(BaseModel):
@@ -111,11 +113,14 @@ class Gate:
         page: PageState,
         approval: Approval | None = None,
         second_opinion: SecondOpinion | None = None,
+        warning: str = "",
     ) -> Decision:
+        """With a `warning` about the page, every action except looking needs approval."""
         decision = classify(action, page, second_opinion)
-        if decision.label != "irreversible":
+        wary = bool(warning) and not isinstance(action, Scroll | Wait)
+        if decision.label != "irreversible" and not wary:
             return decision
-        request = request_for(action, page, decision.rule)
+        request = request_for(action, page, decision.rule).model_copy(update={"warning": warning})
         if (
             approval is None
             or not approval.approved

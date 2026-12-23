@@ -46,13 +46,14 @@ _SAFE_LABELS = frozenset(
     weiter|zurueck|naechster schritt|naechste seite|vorheriger schritt|vorherige seite
     weiter zum naechsten schritt|speichern und weiter|zwischenspeichern und weiter
     schliessen|abbrechen|suchen|suche|filtern|anzeigen|mehr anzeigen|bearbeiten|aendern
-    kind hinzufuegen|weiteres kind hinzufuegen|eintrag hinzufuegen|add another|
+    kind hinzufuegen|weiteres kind hinzufuegen|eintrag hinzufuegen|add another
     angaben aendern|angaben bearbeiten|berechnen|beitrag berechnen|beitrag anzeigen
     next|next step|next page|back|previous|previous step|continue|save and continue|close|search
     filter|show|show more|edit|change|calculate|menu|menue
     """.strip()
     .replace("\n", "|")
     .split("|")
+    if label.strip()  # an empty label must never count as harmless
 )
 _BACK = {"zurueck", "back", "previous", "abbrechen"}
 _COOKIE = re.compile(r"\bcookies?\b")
@@ -65,6 +66,7 @@ _COOKIE_LABELS = frozenset(
     """.strip()
     .replace("\n", "|")
     .split("|")
+    if label.strip()  # an empty label must never count as harmless
 )
 _SECRET = re.compile(
     r"passwor|kennwort|\bpin\b|\btan\b|kreditkarte|kartennummer|pruefnummer|card number"

@@ -48,7 +48,7 @@ jobs:
       - run: docker compose up --build --exit-code-from agent
       - run: |
           docker compose -f docker-compose.eval.yml up --build --detach
-          for port in 5001 5002 5003; do
+          for port in 5001 5002 5003 5004 5005; do
             curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 "http://localhost:$port/" | grep "Schritt 1"
           done
 

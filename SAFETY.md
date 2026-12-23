@@ -14,6 +14,8 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 | The model does not get your private data up front | The [profile](webpilot/memory/profile.py) is encrypted on disk. The model writes `{{iban}}`, and the value is filled in at the last moment. IBAN, tax ID and insurance number only go into a field whose label fits. | [profile tests](tests/unit/test_privacy.py) |
 | Logs and saved screenshots are masked | Profile values, IBANs, tax IDs, insurance numbers, dates, e-mail addresses and phone numbers are replaced or blacked out before saving. A small German language model looks for other names. | [log test](tests/unit/test_privacy.py), and a full run in which no profile value may reach the disk |
 | Every step is on record | [Audit log](webpilot/storage/audit.py): time, page, reasoning, action, label and rule, who approved, outcome. An approval is stored before the action happens. `webpilot purge` deletes records older than 7 days. | `test_an_approved_form_is_submitted_and_everything_is_on_record` |
+| Pages that give orders to AI agents put WebPilot on guard | A [detector](webpilot/security/injection_detector.py) looks at the visible text, at the labels and at text that people cannot see. After a hit, every further action except scrolling and waiting needs your approval for the rest of the run, and you see the suspicious text. | [50 planted attacks and normal forms](tests/integration/test_injection.py), [ordinary sentences](tests/unit/test_injection_detector.py) |
+| Only files you name can be uploaded | The agent picks from a fixed list and cannot open other files. | `test_only_named_files_can_be_uploaded` |
 | Runs end | At most 40 steps, 10 minutes and 0.50 USD per run. | [agent tests](tests/integration/test_agent.py) |
 
 ![The approval question in the terminal](docs/images/p2/approval_cli.png)
@@ -26,5 +28,5 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 - **Links and form fields sent by address.** Following a link or loading an address is not treated as sending. A badly built site could change something that way.
 - **Filled-in values are visible to the AI provider.** The screenshot of a filled form shows them, and the provider processes that screenshot. Only made-up data should be used for now.
 - **Masking can miss things.** Names that are in neither the profile nor recognised by the language model stay readable, and so do addresses you type into the goal yourself. A Playwright trace (`--trace`) is not masked at all.
-- **Instructions hidden in pages.** The prompt tells the model to ignore them, and the rules above limit the damage. A detector and a test suite for this come in Phase 3.
+- **Instructions hidden in pages.** The detector knows typical wording in German and English. It was written together with the [test attacks](docs/redteam.md), so catching all of them says little about new ones. Text inside images is not checked. How often the AI model gives in has not been measured yet.
 - **You.** The approval is only as good as the look you take at it.

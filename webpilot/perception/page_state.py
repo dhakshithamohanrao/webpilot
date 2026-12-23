@@ -24,6 +24,8 @@ class PageState(BaseModel):
     elements: tuple[Element, ...]
     errors: tuple[str, ...] = ()
     text: str = ""
+    hidden_text: tuple[str, ...] = ()
+    """Text that is in the page but that a person cannot see, such as white on white."""
     scroll_y: int = 0
     scroll_max: int = 0
 

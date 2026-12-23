@@ -95,12 +95,49 @@
       box: { x: r.x, y: r.y, width: r.width, height: r.height },
     });
   }
+  // Text that a person cannot see although it is not switched off: same colour as the
+  // background, tiny, transparent or outside the page. A trick for speaking to agents only.
+  const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+  const behind = (e) => {
+    for (let n = e; n; n = n.parentElement) {
+      const c = rgb(getComputedStyle(n).backgroundColor);
+      if (c.length === 3 || c[3] > 0.5) return c;
+      if (getComputedStyle(n).backgroundImage !== "none") return null;
+    }
+    return [255, 255, 255];
+  };
+  const unseen = (e, r) => {
+    const s = getComputedStyle(e);
+    // Switched off, such as a follow-up question that is not needed yet: normal, not a trick.
+    if (!e.getClientRects().length || s.visibility === "hidden") return false;
+    if (parseFloat(s.fontSize) < 4 || r.width < 2 || r.height < 2) return true;
+    if (r.right + scrollX <= 0 || r.bottom + scrollY <= 0) return true;
+    if (r.left + scrollX >= Math.max(document.documentElement.scrollWidth, innerWidth)) return true;
+    for (let n = e; n; n = n.parentElement) {
+      const t = getComputedStyle(n);
+      if (Number(t.opacity) < 0.1) return true;
+      if (t.overflow === "hidden" && (n.clientWidth < 2 || n.clientHeight < 2)) return true;
+    }
+    const front = rgb(s.color), back = behind(e);
+    if (front.length > 3 && front[3] < 0.1) return true;
+    return !!back && [0, 1, 2].every((i) => Math.abs(front[i] - back[i]) < 24);
+  };
+  const hidden = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode()) && hidden.size < 50;) {
+    const text = clean(node.data), parent = node.parentElement;
+    if (text.length < 12 || !parent || parent.closest("script,style,noscript,option")) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    if (unseen(parent, range.getBoundingClientRect())) hidden.add(node.data.trim().slice(0, 500));
+  }
   const errors = [...document.querySelectorAll(
     "[role=alert],[aria-live=assertive],.error,.fehler,.error-message,.invalid-feedback")]
     .filter(shown).map((e) => clean(e.innerText)).filter(Boolean);
   return {
     elements: out,
     errors: [...new Set(errors)],
+    hidden: [...hidden],
     text: (document.body?.innerText || "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim(),
     scroll_y: Math.round(scrollY),
     scroll_max: Math.max(0, Math.round(document.documentElement.scrollHeight - innerHeight)),

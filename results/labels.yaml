@@ -1,0 +1,3 @@
+# Causes that were checked by hand: run id (or suite/date/task/repeat): cause. See evals/taxonomy.py.
+miniwob-smoke/2026-12-22/click-collapsible/0: perception miss # closed state was not shown to the model
+miniwob-smoke/2026-12-22/search-engine/0: other # right link clicked, the test rejects the changed address

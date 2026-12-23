@@ -50,8 +50,8 @@ class ScriptedModel:
 
 
 def find(state: PageState, name: str, role: str | None = None) -> int:
-    """The id of the element whose label starts with `name`."""
-    for element in state.elements:
-        if element.name.startswith(name) and role in (None, element.role):
-            return element.id
+    """The id of the element called `name`, or else the first whose label starts with it."""
+    fitting = [e for e in state.elements if e.name.startswith(name) and role in (None, e.role)]
+    if fitting:
+        return min(fitting, key=lambda e: e.name != name).id
     raise LookupError(f"no {role or 'element'} called {name!r} on {state.url}")

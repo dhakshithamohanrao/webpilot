@@ -197,6 +197,7 @@ class BrowserSession:
                     elements=tuple(elements),
                     errors=tuple(raw["errors"]),
                     text=raw["text"],
+                    hidden_text=tuple(raw["hidden"]),
                     scroll_y=raw["scroll_y"],
                     scroll_max=raw["scroll_max"],
                 )
