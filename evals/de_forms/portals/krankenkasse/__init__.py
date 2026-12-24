@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from evals.de_forms.fields import (
+from ...fields import (
     Field,
     Portal,
     Step,

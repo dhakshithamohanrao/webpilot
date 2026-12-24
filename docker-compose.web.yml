@@ -1,0 +1,26 @@
+# The web page and, with `--profile monitoring`, Grafana.
+#   docker compose -f docker-compose.web.yml up --build
+#   OTEL_EXPORTER_OTLP_ENDPOINT=http://grafana:4318 docker compose -f docker-compose.web.yml --profile monitoring up --build
+services:
+  web:
+    build: { context: ., dockerfile: docker/Dockerfile.api }
+    init: true
+    shm_size: 1gb
+    ports: ["127.0.0.1:8800:8800"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes: ["runs:/app/runs"]
+
+  # Collector, Prometheus, Tempo and Grafana in one image, made for trying things out.
+  grafana:
+    image: grafana/otel-lgtm:0.44.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:3001:3000", "127.0.0.1:4318:4318"]
+    volumes:
+      - ./infra/monitoring/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/webpilot.yaml:ro
+      - ./infra/monitoring/webpilot.json:/otel-lgtm/webpilot/webpilot.json:ro
+
+volumes:
+  runs:

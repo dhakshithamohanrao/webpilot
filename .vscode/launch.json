@@ -2,6 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Web page (http://localhost:8800)",
+      "type": "debugpy", "request": "launch", "module": "api",
+      "args": ["--open"], "console": "integratedTerminal"
+    },
+    {
       "name": "Demo (scripted, no API key)",
       "type": "debugpy", "request": "launch", "module": "webpilot.cli",
       "args": ["demo", "--headed"], "console": "integratedTerminal"

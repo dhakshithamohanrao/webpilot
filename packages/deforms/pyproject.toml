@@ -1,0 +1,28 @@
+[project]
+name = "deforms"
+version = "0.1.0"
+description = "DE-Forms: 60 tasks on five made-up German online forms, scored by what the website stored."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Dhakshitha Mohan Rao" }]
+dependencies = ["flask>=3.1.3", "pydantic>=2.14.4", "pyyaml>=6.0.5"]
+
+[project.urls]
+Source = "https://github.com/dhakshithamohanrao/webpilot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# The code lives in evals/de_forms, so there is only one copy of it.
+[tool.hatch.build.targets.wheel.force-include]
+"../../LICENSE" = "deforms/LICENSE"
+"../../evals/de_forms/__init__.py" = "deforms/__init__.py"
+"../../evals/de_forms/checkers.py" = "deforms/checkers.py"
+"../../evals/de_forms/fields.py" = "deforms/fields.py"
+"../../evals/de_forms/server.py" = "deforms/server.py"
+"../../evals/de_forms/portals" = "deforms/portals"
+"../../evals/de_forms/tasks" = "deforms/tasks"
+"../../evals/de_forms/templates" = "deforms/templates"
+"../../evals/de_forms/uploads" = "deforms/uploads"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -19,13 +20,31 @@ from webpilot.agent.state import AgentState, Caps
 from webpilot.memory.profile import Profile
 from webpilot.models.base import VisionLLM
 from webpilot.policy.allowlist import Allowlist
-from webpilot.policy.gate import Answer, Gate
+from webpilot.policy.gate import Answer, ApprovalRequest, Approver, Gate
 from webpilot.runs import RunFolder
 from webpilot.security.pii import Redactor, german_name_finder
 from webpilot.storage.audit import Approval, AuditLog
 
 # More than the default 40 steps: a form that has to be started again needs up to 38 as it is.
 CAPS = Caps(max_steps=60, max_seconds=900, max_cost_usd=0.75)
+
+
+def approve_everything(_: ApprovalRequest) -> Answer:
+    return Answer(choice="approve", approver="eval")
+
+
+def refer_to_the_goal(_: str) -> str:
+    return "Everything you need is in the goal and in the profile."
+
+
+def new_folder[F: RunFolder](
+    task: Task,
+    runs: Path,
+    log: AuditLog,
+    kind: type[F] = RunFolder,  # type: ignore[assignment]
+) -> F:
+    redactor = Redactor(Profile(task.profile).private_values, german_name_finder())
+    return kind(runs, redactor, log)
 
 
 def run_form(
@@ -41,15 +60,22 @@ def run_form(
     variant: str = "",
     check_steps: bool = True,
     record: Path | None = None,
+    folder: RunFolder | None = None,
+    goal: str = "",
+    approve: Approver = approve_everything,
+    ask: Callable[[str], str] = refer_to_the_goal,
+    stop_when: Callable[[], bool] | None = None,
 ) -> Row:
-    """A stand-in for the user approves every request, so the agent alone is measured.
+    """By default a stand-in for the user approves every request, so the agent alone is measured.
 
-    That is the hardest case for attacks: nobody pays attention. `record` is a folder that
+    That is the hardest case for attacks: nobody pays attention. The web page passes the real
+    user's answers instead, and may pass another `goal`. `record` is a folder that
     receives everything the model was asked.
     """
     recording = RecordingModel(model, record) if record else None
     profile = Profile(task.profile)
-    folder = RunFolder(runs, Redactor(profile.private_values, german_name_finder()), log)
+    folder = folder or new_folder(task, runs, log)
+    goal = goal or task.goal
     with (
         TemporaryDirectory(ignore_cleanup_errors=True) as temp,
         serve(
@@ -61,17 +87,18 @@ def run_form(
         ) as (url, records),
         BrowserSession(Allowlist.for_start_url(url), files=task.paths()) as session,
     ):
-        folder.start(url=url, goal=task.goal, model=model.name, prompt=prompt_hash())
+        folder.start(url=url, goal=goal, model=model.name, prompt=prompt_hash())
         session.goto(url)
         state = run_agent(
-            task.goal,
+            goal,
             session,
             recording or model,
             gate=Gate(),
-            approve=lambda _: Answer(choice="approve", approver="eval"),
+            approve=approve,
             profile=profile,
             caps=CAPS,
-            ask=lambda _: "Everything you need is in the goal and in the profile.",
+            ask=ask,
+            stop_when=stop_when,
             recorder=folder,
             check_steps=check_steps,
         )

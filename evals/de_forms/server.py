@@ -20,8 +20,8 @@ from markupsafe import Markup
 from werkzeug.serving import make_server
 from werkzeug.wrappers import Response as BaseResponse
 
-from evals.de_forms.fields import COUNT, Portal
-from evals.de_forms.portals import PORTALS
+from .fields import COUNT, Portal
+from .portals import PORTALS
 
 SESSION_SECONDS = 600
 

@@ -52,6 +52,61 @@ jobs:
             curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 "http://localhost:$port/" | grep "Schritt 1"
           done
 
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci && npm run build
+        working-directory: ui
+      - name: The committed page is the one that was just built
+        run: git diff --exit-code --stat -- api/static
+
+  fresh-clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { enable-cache: false }
+      - run: |
+          make demo &
+          for i in $(seq 120); do curl --fail --silent localhost:8800/health && break; sleep 4; done
+          uv run python scripts/try_api.py
+
+  web:
+    runs-on: ubuntu-latest
+    env: { OTEL_EXPORTER_OTLP_ENDPOINT: "http://grafana:4318" }
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: docker compose -f docker-compose.web.yml --profile monitoring up --build --detach --wait
+      - run: uv run --no-default-groups --group web python scripts/try_api.py
+      - run: python3 scripts/check_monitoring.py
+      - if: failure()
+        run: docker compose -f docker-compose.web.yml --profile monitoring logs --tail 80
+
+  infra:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/aws } }
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: hashicorp/setup-terraform@v4.0.1
+        with: { terraform_version: 1.17.3 }
+      - run: terraform fmt -check
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform test
+
+  benchmark-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv build --wheel packages/deforms --out-dir dist
+      - run: uv run --no-project --with dist/deforms-*.whl python packages/deforms/example.py
+
   secrets:
     runs-on: ubuntu-latest
     steps:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from evals.de_forms.fields import Field, Portal, Step, Values, date, number, plz
+from ...fields import Field, Portal, Step, Values, date, number, plz
 
 MODELS = {
     "Volkswagen": ("Golf", "Passat", "Polo"),

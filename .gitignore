@@ -21,3 +21,11 @@ runs/
 
 # Encrypted personal profile
 profile.enc
+
+# Web page
+node_modules/
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars

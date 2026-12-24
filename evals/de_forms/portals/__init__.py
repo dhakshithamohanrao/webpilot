@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from evals.de_forms.fields import Portal
-from evals.de_forms.portals import anmeldung, bafoeg, kfz_quote, kindergeld, krankenkasse
+from ..fields import Portal
+from . import anmeldung, bafoeg, kfz_quote, kindergeld, krankenkasse
 
 PORTALS: dict[str, Portal] = {
     module.PORTAL.name: module.PORTAL

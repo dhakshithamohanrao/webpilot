@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from evals.de_forms.fields import Field, Portal, Step, date, plz
+from ...fields import Field, Portal, Step, date, plz
 
 YES_NO = ("Ja", "Nein")
 

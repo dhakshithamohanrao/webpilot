@@ -2,7 +2,13 @@
 NAME ?= $(shell date +%Y-%m-%d)
 MAX_USD ?= 5
 
-.PHONY: check eval eval-free report
+.PHONY: demo check eval eval-free report
+
+# Installs everything and opens the web page. Free: fixed steps, no AI.
+demo:
+	uv sync
+	uv run playwright install chromium
+	uv run python -m api --open
 
 check:
 	uv run ruff check . && uv run mypy && uv run pytest -n auto

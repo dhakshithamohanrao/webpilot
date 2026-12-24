@@ -2,6 +2,17 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0] - 2026-12-24
+
+### Added
+
+- A web page: start a practice run, watch it live, approve or stop it, and replay earlier runs step by step. `make demo` installs everything and opens it.
+- Limits for a public demo: practice websites only, starts per visitor, and a daily budget for the AI model.
+- Traces and numbers through OpenTelemetry, with a Grafana dashboard.
+- Files for hosting the demo on one small AWS machine. Not used yet.
+- The practice forms as a package of their own, `deforms`. Not on PyPI yet.
+- A technical report and a demo video.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added

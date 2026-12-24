@@ -9,8 +9,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict
 
-from evals.de_forms.fields import Portal
-from evals.de_forms.portals import PORTALS
+from .fields import Portal
+from .portals import PORTALS
 
 TASK_FOLDER = Path(__file__).parent / "tasks"
 UPLOAD_FOLDER = Path(__file__).parent / "uploads"

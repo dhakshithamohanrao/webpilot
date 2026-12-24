@@ -4,37 +4,50 @@
 
 WebPilot is a web agent for German online forms. You say what you want in a sentence. It reads the page, fills in the form step by step and checks its own work.
 
-**Status: early development.** The agent loop works and filled in all 15 practice forms of our own German test correctly. It asks for your approval before anything is submitted. WebPilot opens only pages on your own computer for now.
+**Status: working prototype.** It filled in all 15 practice forms of our first German test correctly, and it asks for your approval before anything is submitted. It opens only practice pages on your own computer, never real websites.
 
-![The scripted demo filling in a practice registration form](docs/gifs/p1_first_run.gif)
+[![A run on the web page: the form is filled in, WebPilot asks before the binding order, then warns about a page with a planted instruction](docs/gifs/p5_web.gif)](docs/video/demo.mp4)
 
-*A scripted run on the included practice form. The steps are fixed, no AI model is involved. The postcode is wrong at first on purpose, to show how an error is noticed and corrected.*
+*Three times faster than real. [Video at normal speed](docs/video/demo.mp4) (78 seconds). The steps are fixed, no AI model is involved.*
+
+[Technical report](docs/report.md) ([PDF](docs/report.pdf)) · [Safety rules](SAFETY.md) · [Results](docs/results.md) · [Practice forms](packages/deforms/README.md)
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/) and about 500 MB for the browser.
+You need [uv](https://docs.astral.sh/uv/) and about 1.5 GB of disk space.
 
 ```
 git clone https://github.com/dhakshithamohanrao/webpilot.git
 cd webpilot
+make demo
+```
+
+Without `make`, for example on Windows:
+
+```
 uv sync
 uv run playwright install chromium
-uv run webpilot demo --headed
+uv run python -m api --open
 ```
+
+This opens http://localhost:8800. Choose a practice form and press *Start*. Fixed steps are free and need no key. In VS Code, start *Web page* under *Run and Debug*.
+
+To let an AI model decide the steps, copy `.env.example` to `.env` and add a Google Gemini or Anthropic API key. The page then offers the model as a second choice. A run costs about 0.20 USD and the page spends at most 1 USD per day (`WEBPILOT_USD_PER_DAY`).
 
 To keep the browser inside the project folder instead of your user folder, set `PLAYWRIGHT_BROWSERS_PATH` to the full path of `.cache/browsers` in the project before `playwright install`. WebPilot finds it there by itself.
 
-To let the AI model decide the steps, copy `.env.example` to `.env`, add a Google Gemini or Anthropic API key, and run:
+## In the terminal
 
 ```
+uv run webpilot demo --headed
 uv run webpilot run --headed --url webpilot/demo/anmeldung.html --goal "Fill in this registration for Sara Beispiel, born 14 March 1996, single, moving to Musterweg 5, 80331 München on 1 February 2027. Stop at the review page and do not submit."
 ```
 
-A run stops at 40 steps, 10 minutes or 0.50 USD, whichever comes first (`--max-steps`, `--max-seconds`, `--max-cost`). Everything it did is saved in `runs/`: numbered screenshots, each step as JSON, and an audit log, all with personal data masked. In VS Code, the same commands are under *Run and Debug*.
+The first command uses fixed steps, the second needs a key. A run stops at 40 steps, 10 minutes or 0.50 USD, whichever comes first (`--max-steps`, `--max-seconds`, `--max-cost`). Everything it did is saved in `runs/`: numbered screenshots, each step as JSON, and an audit log, all with personal data masked.
 
 ## Approval before submitting
 
-![The approval question in the terminal](docs/images/p2/approval_cli.png)
+![The approval card on the web page](docs/images/p5/approval.png)
 
 Buttons such as "Absenden" or "Kostenpflichtig abschließen" are never pressed without a yes. You see the page and every value first, and can approve, stop or ask for a change. Fixed rules decide this, not the AI model. [SAFETY.md](SAFETY.md) lists every rule with its test, and what can still go wrong.
 
@@ -58,6 +71,8 @@ Put the key from the first command into `.env`. The JSON file is a flat list suc
 Every field, button and link gets a number, both on the screenshot and in a text list. The model answers with a number instead of guessing a position. [ADR-002](docs/adr/ADR-002-page-reading.md) explains why it gets both.
 
 ## How it works
+
+![How the parts work together](docs/images/architecture.svg)
 
 1. **Observe**: read the page and take a screenshot.
 2. **Plan**: the model picks one typed action, such as `click`, `type` or `ask_human`.
@@ -87,7 +102,9 @@ uv run mypy
 uv run ruff check .
 ```
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Changelog](CHANGELOG.md)
+The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
+
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -99,7 +116,8 @@ uv run ruff check .
 - [ ] First score for the 60 tasks and the attacks
 - [x] Adapter, server files and training script for a self-hosted open model
 - [ ] First score for the open model, before and after training
-- [ ] Web interface and hosted demo
+- [x] Web page with live run, approval, history and replay
+- [ ] Hosted demo ([files are ready](infra/aws/README.md), nothing is online)
 
 ## License
 

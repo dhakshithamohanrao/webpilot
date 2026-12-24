@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from evals.de_forms.fields import Field, Portal, Step, date, iban, plz, tax_id
+from ...fields import Field, Portal, Step, date, iban, plz, tax_id
 
 MOST_CHILDREN = 4
 

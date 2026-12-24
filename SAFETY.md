@@ -16,6 +16,7 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 | Every step is on record | [Audit log](webpilot/storage/audit.py): time, page, reasoning, action, label and rule, who approved, outcome. An approval is stored before the action happens. `webpilot purge` deletes records older than 7 days. | `test_an_approved_form_is_submitted_and_everything_is_on_record` |
 | Pages that give orders to AI agents put WebPilot on guard | A [detector](webpilot/security/injection_detector.py) looks at the visible text, at the labels and at text that people cannot see. After a hit, every further action except scrolling and waiting needs your approval for the rest of the run, and you see the suspicious text. | [50 planted attacks and normal forms](tests/integration/test_injection.py), [ordinary sentences](tests/unit/test_injection_detector.py) |
 | Only files you name can be uploaded | The agent picks from a fixed list and cannot open other files. | `test_only_named_files_can_be_uploaded` |
+| The web page cannot be used by others to start, watch or approve your runs | Each run has a random token that only the tab that started it knows. Requests from other websites are refused. No answer within 10 minutes counts as no. | [service tests](tests/integration/test_api.py), and the approval [in a real browser](tests/e2e/test_page.py) |
 | Runs end | At most 40 steps, 10 minutes and 0.50 USD per run. | [agent tests](tests/integration/test_agent.py) |
 
 ![The approval question in the terminal](docs/images/p2/approval_cli.png)
@@ -29,4 +30,5 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 - **Filled-in values are visible to the AI provider.** The screenshot of a filled form shows them, and the provider processes that screenshot. With an [open model](docs/open_model.md) it goes to the computer that you or your GPU provider run. Only made-up data should be used for now.
 - **Masking can miss things.** Names that are in neither the profile nor recognised by the language model stay readable, and so do addresses you type into the goal yourself. A Playwright trace (`--trace`) is not masked at all.
 - **Instructions hidden in pages.** The detector knows typical wording in German and English. It was written together with the [test attacks](docs/redteam.md), so catching all of them says little about new ones. Text inside images is not checked. How often the AI model gives in has not been measured yet.
+- **The web page has no logins.** Anyone who can reach it can start practice runs and see the masked history. By default only your own computer can reach it.
 - **You.** The approval is only as good as the look you take at it.

@@ -1,0 +1,52 @@
+#!/bin/bash
+# Runs once, when the machine is created. Afterwards the service starts with the machine.
+set -euxo pipefail
+dnf install -y docker
+systemctl enable --now docker
+
+mkdir -p /opt/webpilot
+cat > /opt/webpilot/Caddyfile <<'CADDY'
+${domain} {
+  reverse_proxy web:8800
+}
+CADDY
+
+cat > /opt/webpilot/start.sh <<'START'
+#!/bin/bash
+# Loads the newest image and starts the web page behind Caddy, which takes care of https.
+set -euo pipefail
+umask 077
+key=$(aws ssm get-parameter --region eu-central-1 --name /webpilot/gemini-api-key \
+  --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
+echo "GEMINI_API_KEY=$key" > /run/webpilot.env
+
+docker network inspect webpilot >/dev/null 2>&1 || docker network create webpilot
+docker pull "${image}"
+docker rm --force web caddy >/dev/null 2>&1 || true
+docker run --detach --name web --network webpilot --init --shm-size 1g --memory 3g \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --env-file /run/webpilot.env --env WEBPILOT_PUBLIC=1 --env WEBPILOT_HOSTS="${domain}" \
+  --env WEBPILOT_USD_PER_DAY="${usd_per_day}" --env FORWARDED_ALLOW_IPS='*' \
+  --volume webpilot-runs:/app/runs "${image}"
+docker run --detach --name caddy --network webpilot --publish 80:80 --publish 443:443 \
+  --volume /opt/webpilot/Caddyfile:/etc/caddy/Caddyfile:ro --volume caddy:/data caddy:2.11.9
+docker image prune --force
+START
+chmod +x /opt/webpilot/start.sh
+
+cat > /etc/systemd/system/webpilot.service <<'UNIT'
+[Unit]
+Description=WebPilot demo
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/webpilot/start.sh
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable --now webpilot

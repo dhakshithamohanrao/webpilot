@@ -26,6 +26,7 @@ from webpilot.perception.set_of_marks import draw_marks
 from webpilot.policy.classifier import Decision, classify
 from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Gate
 from webpilot.security.injection_detector import find_instructions
+from webpilot.telemetry import RunTelemetry, TracedModel
 
 _SAME_FAILURE_LIMIT = 3
 
@@ -81,6 +82,8 @@ def run_agent(
     it, and its word that it is finished counts. That is only meant for comparisons.
     """
     limits = caps or Caps()
+    telemetry = RunTelemetry(model.name)
+    model = TracedModel(model)
     begun = clock()
     warning = ""  # stays for the rest of the run once a page has been caught
     judged: set[str] = set()
@@ -118,13 +121,16 @@ def run_agent(
             return {"status": over[0], "message": over[1]}
         assert state.page is not None  # noqa: S101  (set by observe)
         started = clock()
+        telemetry.begin_step(len(state.steps) + 1)
         history = state.history()
         given = "\n".join([goal_text, state.page.render(), *history]).encode() + state.image
         try:
-            proposal, usage = model.propose_action(
-                goal_text, state.page, state.image, history, timeout_s=time_left()
-            )
+            with telemetry.current_step():
+                proposal, usage = model.propose_action(
+                    goal_text, state.page, state.image, history, timeout_s=time_left()
+                )
         except ModelError as error:
+            telemetry.end_step()
             late = time_left() <= 0
             return {
                 "status": "time_cap" if late else "model_error",
@@ -316,6 +322,7 @@ def run_agent(
             usage=pending.usage + usage,
             seconds=round(clock() - pending.started, 3),
         )
+        telemetry.end_step(record)
         if recorder:
             recorder.step(record)
         update: dict[str, Any] = {
@@ -335,14 +342,22 @@ def run_agent(
             update |= {"status": "stuck", "message": f"kept failing: {check.detail}"}
         return update
 
+    def traced_act(state: _GraphState) -> dict[str, Any]:
+        with telemetry.current_step():
+            return act(state)
+
+    def traced_verify(state: _GraphState) -> dict[str, Any]:
+        with telemetry.current_step():
+            return verify(state)
+
     def running(state: _GraphState) -> bool:
         return state.status == "running"
 
     graph = StateGraph(_GraphState)
     graph.add_node("observe", observe)
     graph.add_node("plan", plan)
-    graph.add_node("act", act)
-    graph.add_node("verify", verify)
+    graph.add_node("act", traced_act)
+    graph.add_node("verify", traced_verify)
     graph.add_node("finish", lambda state: {"page": None, "image": b"", "pending": None})
     graph.add_edge(START, "observe")
     graph.add_conditional_edges(
@@ -356,10 +371,16 @@ def run_agent(
         "verify", lambda s: "plan" if running(s) else "finish", ["plan", "finish"]
     )
     graph.add_edge("finish", END)
-    final = graph.compile().invoke(
-        _GraphState(goal=goal), {"recursion_limit": limits.max_steps * 4 + 10}
-    )
-    return AgentState.model_validate({name: final[name] for name in AgentState.model_fields})
+    try:
+        final = graph.compile().invoke(
+            _GraphState(goal=goal), {"recursion_limit": limits.max_steps * 4 + 10}
+        )
+    except BaseException:
+        telemetry.end("crashed", 0.0)
+        raise
+    result = AgentState.model_validate({name: final[name] for name in AgentState.model_fields})
+    telemetry.end(result.status, result.usage.cost_usd)
+    return result
 
 
 def _describe(action: Action, page: PageState) -> str:
