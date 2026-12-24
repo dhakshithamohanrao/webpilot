@@ -28,7 +28,7 @@ from webpilot.models.structured import StructuredModel
 from webpilot.storage.audit import AuditLog, database_url
 
 
-def _commit() -> str:
+def commit_id() -> str:
     def git(*args: str) -> str:
         done = subprocess.run(["git", *args], capture_output=True, text=True, check=False)  # noqa: S603, S607
         return done.stdout.strip()
@@ -53,7 +53,7 @@ def jobs(
     ]
 
 
-def _name(text: str) -> str:
+def file_name(text: str) -> str:
     if not re.fullmatch(r"[\w.-]+", text):
         raise argparse.ArgumentTypeError("only letters, digits, dot, dash and underscore")
     return text
@@ -61,7 +61,7 @@ def _name(text: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--name", type=_name, required=True, help="name of the result file")
+    parser.add_argument("--name", type=file_name, required=True, help="name of the result file")
     parser.add_argument(
         "--suites", nargs="+", default=["forms", "redteam"], choices=["forms", "redteam"]
     )
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     done = {(row.suite, row.task, row.repeat) for row in rows}
     args.runs.mkdir(parents=True, exist_ok=True)
     log = AuditLog(database_url(args.runs))
-    commit = _commit()
+    commit = commit_id()
     crashed = 0
     try:
         for task, attack, repeat in todo:

@@ -51,6 +51,8 @@ class StepRecord(BaseModel):
     approver: str | None = None
     warning: str = ""
     """What looked like instructions for AI agents on the page, if anything did."""
+    skill: str = ""
+    """The skill this step was part of. Empty if the model chose the step itself."""
     input_hash: str = ""
     """Hash of everything the model was given for this step."""
     at: datetime = Field(default_factory=lambda: datetime.now(UTC))
@@ -75,6 +77,14 @@ class AgentState(BaseModel):
     message: str = ""
     steps: list[StepRecord] = Field(default_factory=list)
     usage: Usage = Field(default_factory=Usage)
+    site: str = ""
+    """Title of the first page."""
+    lessons_used: list[str] = Field(default_factory=list)
+
+    @property
+    def decisions(self) -> int:
+        """Steps that the model had to choose."""
+        return sum(not step.skill for step in self.steps)
 
     def history(self, last: int = 12) -> list[str]:
         """Recent steps in full. Of older ones, the values entered and answers stay."""

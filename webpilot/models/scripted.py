@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 
 from webpilot.actions.schema import Action
+from webpilot.memory.experience import Experience
 from webpilot.models.base import ModelError, Proposal, Usage, Verdict
 from webpilot.perception.page_state import PageState
 
@@ -35,6 +36,7 @@ class ScriptedModel:
         history: list[str],
         *,
         timeout_s: float,
+        experience: Experience | None = None,
     ) -> tuple[Proposal, Usage]:
         self.seen_history.append(list(history))
         step = next(self._steps, None)

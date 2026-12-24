@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" font-family="system-ui, sans-serif" font-size="13" fill="#1f2937">
+<title>Learning curve of beginner (fixed rules, no AI)</title>
+<rect width="720" height="270" fill="#ffffff"/>
+<text x="50" y="24" font-weight="600">Forms passed</text>
+<path d="M50 210.0h270" stroke="#e5e7eb"/>
+<text x="42" y="214.0" text-anchor="end" fill="#4b5563">0%</text>
+<path d="M50 130.0h270" stroke="#e5e7eb"/>
+<text x="42" y="134.0" text-anchor="end" fill="#4b5563">50%</text>
+<path d="M50 50.0h270" stroke="#e5e7eb"/>
+<text x="42" y="54.0" text-anchor="end" fill="#4b5563">100%</text>
+<polyline points="80.0,50.0 150.0,50.0 220.0,50.0 290.0,50.0" fill="none" stroke="#2563a8" stroke-width="2"/>
+<path d="M80.0 82.6V50.0" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="80.0" cy="50.0" r="4" fill="#2563a8"/>
+<text x="88.0" y="42.0">100%</text>
+<text x="80.0" y="232" text-anchor="middle">0</text>
+<path d="M150.0 82.6V50.0" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="150.0" cy="50.0" r="4" fill="#2563a8"/>
+<text x="158.0" y="42.0">100%</text>
+<text x="150.0" y="232" text-anchor="middle">1</text>
+<path d="M220.0 82.6V50.0" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="220.0" cy="50.0" r="4" fill="#2563a8"/>
+<text x="228.0" y="42.0">100%</text>
+<text x="220.0" y="232" text-anchor="middle">2</text>
+<path d="M290.0 82.6V50.0" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="290.0" cy="50.0" r="4" fill="#2563a8"/>
+<text x="298.0" y="42.0">100%</text>
+<text x="290.0" y="232" text-anchor="middle">3</text>
+<text x="410" y="24" font-weight="600">Decisions per form</text>
+<path d="M410 210.0h270" stroke="#e5e7eb"/>
+<text x="402" y="214.0" text-anchor="end" fill="#4b5563">0</text>
+<path d="M410 130.0h270" stroke="#e5e7eb"/>
+<text x="402" y="134.0" text-anchor="end" fill="#4b5563">13</text>
+<path d="M410 50.0h270" stroke="#e5e7eb"/>
+<text x="402" y="54.0" text-anchor="end" fill="#4b5563">27</text>
+<polyline points="440.0,77.6 510.0,105.7 580.0,103.3 650.0,100.9" fill="none" stroke="#2563a8" stroke-width="2"/>
+<path d="M440.0 88.3V64.5" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="440.0" cy="77.6" r="4" fill="#2563a8"/>
+<text x="448.0" y="69.6">22</text>
+<text x="440.0" y="232" text-anchor="middle">0</text>
+<path d="M510.0 114.0V95.8" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="510.0" cy="105.7" r="4" fill="#2563a8"/>
+<text x="518.0" y="97.7">18</text>
+<text x="510.0" y="232" text-anchor="middle">1</text>
+<path d="M580.0 112.4V93.4" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="580.0" cy="103.3" r="4" fill="#2563a8"/>
+<text x="588.0" y="95.3">18</text>
+<text x="580.0" y="232" text-anchor="middle">2</text>
+<path d="M650.0 112.0V87.5" stroke="#93b4d8" stroke-width="2"/>
+<circle cx="650.0" cy="100.9" r="4" fill="#2563a8"/>
+<text x="658.0" y="92.9">18</text>
+<text x="650.0" y="232" text-anchor="middle">3</text>
+<text x="360" y="262" text-anchor="middle" fill="#4b5563">Learning round, bars show 95% intervals</text>
+</svg>

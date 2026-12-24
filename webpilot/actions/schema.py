@@ -79,7 +79,21 @@ class Finish(_Action):
     success: bool = Field(description="True only if the goal was fully reached.")
 
 
+class SkillValue(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    field: str
+    value: str
+
+
+class UseSkill(_Action):
+    """Fill in several fields at once with a skill from the list."""
+
+    kind: Literal["use_skill"] = "use_skill"
+    skill: str = Field(description="Name of one of the skills listed.")
+    values: tuple[SkillValue, ...]
+
+
 Action = Annotated[
-    Click | Type | Select | Upload | Scroll | Navigate | Wait | AskHuman | Finish,
+    Click | Type | Select | Upload | Scroll | Navigate | Wait | AskHuman | Finish | UseSkill,
     Field(discriminator="kind"),
 ]

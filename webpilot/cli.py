@@ -19,7 +19,9 @@ from webpilot import demo
 from webpilot.actions.executor import BrowserSession
 from webpilot.agent.graph import run_agent
 from webpilot.agent.prompts import prompt_hash
+from webpilot.agent.reflection import by_rules
 from webpilot.agent.state import AgentState, Caps, StepRecord
+from webpilot.memory.experience import Memory
 from webpilot.memory.profile import KEY_VARIABLE, Profile
 from webpilot.models.base import VisionLLM
 from webpilot.models.choose import KEYS, choose_model, provider
@@ -110,8 +112,10 @@ def _run(
     runs: Path,
     trace: bool = False,
     profile: Profile | None = None,
+    memory_file: Path | None = None,
 ) -> AgentState:
     profile = profile or Profile()
+    memory = Memory.load(memory_file) if memory_file else None
     names = german_name_finder()
     runs.mkdir(parents=True, exist_ok=True)
     log = AuditLog(database_url(runs))
@@ -135,6 +139,7 @@ def _run(
                 caps=caps,
                 ask=_ask,
                 recorder=folder,
+                memory=memory,
             )
         finally:
             if trace:
@@ -146,6 +151,16 @@ def _run(
             released=profile.released,
         )
     log.close()
+    if memory is not None and memory_file:
+        memory.learn(
+            folder.id,
+            folder.id,
+            state,
+            passed=state.status == "success",
+            drafts=by_rules(state),
+            private=profile.private_values,
+        )
+        memory.save(memory_file)
     print(f"\n{state.status}: {state.message}")
     print(f"{len(state.steps)} steps, {state.usage.cost_usd:.4f} USD, saved in {folder.path}")
     return state
@@ -180,6 +195,9 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--max-seconds", type=float, default=Caps().max_seconds)
     run.add_argument("--max-cost", type=float, default=Caps().max_cost_usd, help="in USD")
 
+    run.add_argument(
+        "--memory", type=Path, metavar="FILE", help="learn from this run and use earlier ones"
+    )
     run.add_argument("--profile", type=Path, default=Path("profile.enc"), help="encrypted profile")
 
     profile = commands.add_parser("profile", help="your personal data, stored encrypted")
@@ -249,6 +267,7 @@ def main(argv: list[str] | None = None) -> int:
                 runs=args.runs,
                 trace=args.trace,
                 profile=_load_profile(args.profile),
+                memory_file=args.memory,
             )
     except (NotAllowedError, ValueError, BrowserError, OSError, anthropic.AnthropicError) as error:
         print(f"webpilot: {error}", file=sys.stderr)

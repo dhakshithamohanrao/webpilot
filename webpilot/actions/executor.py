@@ -31,6 +31,7 @@ from webpilot.actions.schema import (
     Select,
     Type,
     Upload,
+    UseSkill,
     Wait,
 )
 from webpilot.perception.ax_tree import scan
@@ -261,7 +262,7 @@ class BrowserSession:
                 self.goto(url)
             case Wait(ms=ms):
                 self.page.wait_for_timeout(ms)
-            case AskHuman() | Finish():
+            case AskHuman() | Finish() | UseSkill():
                 pass  # handled by the agent loop, not by the browser
         return ActionResult(ok=True)
 

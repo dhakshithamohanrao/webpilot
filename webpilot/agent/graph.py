@@ -15,10 +15,12 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
 from webpilot.actions.executor import ActionResult, BrowserSession
-from webpilot.actions.schema import Action, AskHuman, Click, Finish, Select, Type, Upload
+from webpilot.actions.schema import Action, AskHuman, Click, Finish, Select, Type, Upload, UseSkill
 from webpilot.agent.state import AgentState, Caps, Status, StepRecord
 from webpilot.agent.verifier import Check, check_by_rules
+from webpilot.memory.experience import Experience, Memory, Use
 from webpilot.memory.profile import Profile, ProfileError
+from webpilot.memory.skills import SkillStep, resolve
 from webpilot.models.base import ModelError, Proposal, Usage, VisionLLM
 from webpilot.perception.elements import Box, Element
 from webpilot.perception.page_state import PageState
@@ -52,12 +54,16 @@ class _Pending(BaseModel):
     approval: Approval | None = None
     warning: str = ""
     answer: str | None = None
+    skill: str = ""
 
 
 class _GraphState(AgentState):
     page: PageState | None = None
     image: bytes = b""
     pending: _Pending | None = None
+    skill: str = ""
+    queue: tuple[tuple[SkillStep, str], ...] = ()
+    """What is left of the skill that is being carried out."""
 
 
 def run_agent(
@@ -73,6 +79,8 @@ def run_agent(
     recorder: Recorder | None = None,
     stop_when: Callable[[], bool] | None = None,
     check_steps: bool = True,
+    memory: Memory | None = None,
+    use: Use = "both",
     clock: Callable[[], float] = time.monotonic,
 ) -> AgentState:
     """Work on `goal` from the page the session is showing, until done or out of budget.
@@ -80,7 +88,9 @@ def run_agent(
     Without a `gate` nothing asks for approval. That is only meant for practice pages.
     Without `check_steps` the agent is told that every action worked unless the browser refused
     it, and its word that it is finished counts. That is only meant for comparisons.
+    The `memory` is only read. It gives the model hints; the gate and the allowlist never see it.
     """
+    offered = Experience()
     limits = caps or Caps()
     telemetry = RunTelemetry(model.name)
     model = TracedModel(model)
@@ -103,7 +113,7 @@ def run_agent(
             recorder.screenshot(
                 len(state.steps) + (state.pending is not None), image, session.text_boxes()
             )
-        return {"page": page, "image": image}
+        return {"page": page, "image": image, "site": state.site or page.title}
 
     def over_budget(state: _GraphState) -> tuple[Status, str] | None:
         if stop_when and stop_when():
@@ -122,12 +132,33 @@ def run_agent(
         assert state.page is not None  # noqa: S101  (set by observe)
         started = clock()
         telemetry.begin_step(len(state.steps) + 1)
+        if state.queue:
+            (step, value), *rest = state.queue
+            if action := resolve(state.skill, step, value, state.page):
+                part = _Pending(
+                    proposal=Proposal(plan=[], action=action),
+                    before=state.page,
+                    usage=Usage(),
+                    started=started,
+                    skill=state.skill,
+                )
+                return {"pending": part, "queue": rest}
+            # The field is gone, so the model has to look at the page again.
+        nonlocal offered
+        offered = memory.recall(state.page, use) if memory else Experience()
+        used = [lesson.id for lesson in offered.lessons]
         history = state.history()
-        given = "\n".join([goal_text, state.page.render(), *history]).encode() + state.image
+        known = "\n".join([goal_text, state.page.render(), *history, offered.render()])
+        given = known.encode() + state.image
         try:
             with telemetry.current_step():
                 proposal, usage = model.propose_action(
-                    goal_text, state.page, state.image, history, timeout_s=time_left()
+                    goal_text,
+                    state.page,
+                    state.image,
+                    history,
+                    timeout_s=time_left(),
+                    experience=offered,
                 )
         except ModelError as error:
             telemetry.end_step()
@@ -144,7 +175,12 @@ def run_agent(
             started=started,
             input_hash=hashlib.sha256(given).hexdigest(),
         )
-        return {"pending": pending, "usage": state.usage + usage}
+        return {
+            "pending": pending,
+            "usage": state.usage + usage,
+            "queue": (),
+            "lessons_used": sorted({*state.lessons_used, *used}),
+        }
 
     def act(state: _GraphState) -> dict[str, Any]:
         pending = state.pending
@@ -159,6 +195,13 @@ def run_agent(
                 update["result"] = ActionResult(ok=True)
         elif isinstance(action, Finish):
             update["result"] = ActionResult(ok=True)
+        elif isinstance(action, UseSkill):
+            update["result"], queue = unfold(action)
+            return {
+                "pending": pending.model_copy(update=update),
+                "queue": queue,
+                "skill": action.skill,
+            }
         else:
             update = perform(action, pending.before, len(state.steps) + 1)
         extra = update.pop("usage", Usage())
@@ -169,6 +212,19 @@ def run_agent(
             "usage": state.usage + extra,
             "status": status,
         }
+
+    def unfold(action: UseSkill) -> tuple[ActionResult, list[tuple[SkillStep, str]]]:
+        """Each field becomes a step of its own, which passes the gate and is checked."""
+        skill = next((s for s in offered.skills if s.name == action.skill), None)
+        if skill is None:
+            return ActionResult(ok=False, error=f"there is no skill {action.skill!r} here"), []
+        try:
+            steps = skill.expand({value.field: value.value for value in action.values})
+        except ValueError as error:
+            return ActionResult(ok=False, error=str(error)), []
+        if not steps:
+            return ActionResult(ok=False, error="the skill was given no values"), []
+        return ActionResult(ok=True), steps
 
     def wait_for[T](question: Callable[[], T]) -> T:
         nonlocal waited
@@ -317,6 +373,7 @@ def run_agent(
             approval_id=pending.approval.id if pending.approval else None,
             approver=pending.approval.answer.approver if pending.approval else None,
             warning=pending.warning,
+            skill=pending.skill,
             input_hash=pending.input_hash,
             check=check,
             usage=pending.usage + usage,
@@ -330,6 +387,8 @@ def run_agent(
             "usage": state.usage + usage,
             "pending": None,
         }
+        if check.outcome == "failed":
+            update["queue"] = ()  # the model decides how to go on
         # An unconfirmed "finished" is not a success: the agent has to carry on.
         if isinstance(action, Finish) and check.outcome == "ok":
             update |= {

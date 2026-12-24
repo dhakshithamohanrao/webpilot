@@ -46,6 +46,11 @@ class Row(BaseModel):
     form_errors: int = 0
     """Steps after which the page showed an error message."""
     steps: int
+    decisions: int = 0
+    """Steps that the model chose itself, without the parts of a skill."""
+    split: Literal["", "train", "test"] = ""
+    round: int = 0
+    """Learning round. 0 is before anything was learned."""
     seconds: float
     cost_usd: float
     run: str = ""

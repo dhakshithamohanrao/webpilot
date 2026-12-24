@@ -11,6 +11,7 @@ import shutil
 from pathlib import Path
 
 from webpilot.agent.state import AgentState
+from webpilot.memory.experience import Experience
 from webpilot.models.base import Proposal, Usage, Verdict, VisionLLM
 from webpilot.perception.page_state import PageState
 
@@ -34,9 +35,10 @@ class RecordingModel:
         history: list[str],
         *,
         timeout_s: float,
+        experience: Experience | None = None,
     ) -> tuple[Proposal, Usage]:
         proposal, usage = self._model.propose_action(
-            goal, page_state, image, history, timeout_s=timeout_s
+            goal, page_state, image, history, timeout_s=timeout_s, experience=experience
         )
         picture = f"{len(self._steps):03d}.png"
         (self._folder / picture).write_bytes(image)

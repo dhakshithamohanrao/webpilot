@@ -7,6 +7,7 @@ from typing import Protocol
 from pydantic import BaseModel, Field
 
 from webpilot.actions.schema import Action
+from webpilot.memory.experience import Experience
 from webpilot.perception.page_state import PageState
 
 
@@ -54,6 +55,7 @@ class VisionLLM(Protocol):
         history: list[str],
         *,
         timeout_s: float,
+        experience: Experience | None = None,
     ) -> tuple[Proposal, Usage]:
         """Choose the next action. `image` is the screenshot with numbered boxes."""
         ...

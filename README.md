@@ -70,6 +70,10 @@ Put the key from the first command into `.env`. The JSON file is a flat list suc
 
 Every field, button and link gets a number, both on the screenshot and in a text list. The model answers with a number instead of guessing a position. [ADR-002](docs/adr/ADR-002-page-reading.md) explains why it gets both.
 
+## Learning from earlier runs
+
+With `--memory runs/memory.json`, WebPilot remembers what a form rejected and which fields belong together, and uses it next time. The memory holds no entered values, and it can never change what needs your approval. Whether it helps an AI model [has not been measured yet](docs/learning.md).
+
 ## How it works
 
 ![How the parts work together](docs/images/architecture.svg)
@@ -104,7 +108,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -117,6 +121,8 @@ The web page is in `ui/` (React). After a change, run `npm ci` and `npm run buil
 - [x] Adapter, server files and training script for a self-hosted open model
 - [ ] First score for the open model, before and after training
 - [x] Web page with live run, approval, history and replay
+- [x] Memory of lessons and skills from earlier runs
+- [ ] First learning curve with an AI model
 - [ ] Hosted demo ([files are ready](infra/aws/README.md), nothing is online)
 
 ## License

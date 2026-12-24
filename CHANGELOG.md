@@ -2,6 +2,14 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.0] - 2026-12-24
+
+### Added
+
+- A memory (`webpilot run --memory FILE`): lessons from values that a form rejected, and skills that fill in several fields in one step.
+- Checks that keep orders, addresses and private data out of the memory.
+- An evaluation in learning rounds, with separate forms for learning and testing. Not run with an AI model yet.
+
 ## [0.5.0] - 2026-12-24
 
 ### Added

@@ -23,29 +23,29 @@ def scripted_steps(task: Task, repeat: int = 0) -> list[Step]:
         for step in portal.steps[first:last]:
             fields = [f for f in step.fields if f.name in task.expected]
             most = max((f.group for f in fields), default=1)
-            steps += [_press(step.repeats)] * (most - 1)
+            steps += [press(step.repeats)] * (most - 1)
             steps += [
-                _fill(f, look.labels[f.name], task.expected[f.name], task.profile)
+                fill(f, look.labels[f.name], task.expected[f.name], task.profile)
                 for f in fields
                 if task.expected[f.name]
             ]
-            steps.append(_press(look.next_label))
+            steps.append(press(look.next_label))
         return steps
 
-    steps = [_press("Nur notwendige Cookies")]
+    steps = [press("Nur notwendige Cookies")]
     if task.expire_at:
-        steps += [*pages(0, task.expire_at - 1), _press("Neu beginnen")]
+        steps += [*pages(0, task.expire_at - 1), press("Neu beginnen")]
     steps += pages(0, len(portal.steps))
-    steps.append(_press(portal.submit_label))
+    steps.append(press(portal.submit_label))
     steps.append(lambda _: Finish(summary=portal.done_text, success=True, reason="Abgeschickt."))
     return steps
 
 
-def _press(label: str) -> Step:
+def press(label: str) -> Step:
     return lambda page: Click(element_id=find(page, label), reason=f"{label} drücken.")
 
 
-def _fill(f: Field, label: str, value: str, profile: dict[str, str]) -> Step:
+def fill(f: Field, label: str, value: str, profile: dict[str, str]) -> Step:
     reason = f"{label} ausfüllen."
     if f.kind == "select":
         return lambda page: Select(element_id=find(page, label), option=value, reason=reason)

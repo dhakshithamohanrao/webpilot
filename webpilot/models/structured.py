@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import re
 from abc import ABC, abstractmethod
+from collections.abc import Collection
 from typing import Any, Literal
 
 import anthropic
 from pydantic import BaseModel, ValidationError
 
 from webpilot.agent.prompts import load, wrap_untrusted
+from webpilot.agent.reflection import Reflection
+from webpilot.memory.experience import Experience
 from webpilot.models.base import ModelError, Proposal, Usage, Verdict
 from webpilot.perception.page_state import PageState
 
@@ -63,10 +67,15 @@ class StructuredModel(ABC):
         history: list[str],
         *,
         timeout_s: float,
+        experience: Experience | None = None,
     ) -> tuple[Proposal, Usage]:
-        text = action_prompt(goal, self._text(page_state), history)
+        notes = experience.render() if experience else ""
+        text = action_prompt(goal, self._text(page_state), history, notes)
         image = self._image(image)
-        return self._ask(self.name, load("system"), text, image, Proposal, "medium", timeout_s)
+        return self._ask(
+            self.name, load("system"), text, image, Proposal, "medium", timeout_s,
+            leave_out=() if experience and experience.skills else ("UseSkill", "SkillValue"),
+        )  # fmt: skip
 
     def check(
         self, expectation: str, page_state: PageState, image: bytes, *, timeout_s: float
@@ -74,6 +83,11 @@ class StructuredModel(ABC):
         text = f"Expectation:\n{expectation}\n\n{wrap_untrusted(self._text(page_state))}"
         image = self._image(image)
         return self._ask(self.check_name, load("check"), text, image, Verdict, "low", timeout_s)
+
+    def reflect(self, question: str, *, timeout_s: float) -> tuple[Reflection, Usage]:
+        """Lessons from a finished run, not checked yet (see `Memory.learn`)."""
+        text = wrap_untrusted(question)
+        return self._ask(self.check_name, load("reflect"), text, b"", Reflection, "low", timeout_s)
 
     def _text(self, page: PageState) -> str:
         if self.sees != "image":
@@ -92,14 +106,14 @@ class StructuredModel(ABC):
         shape: type[T],
         effort: Effort,
         timeout_s: float,
+        leave_out: Collection[str] = (),
     ) -> tuple[T, Usage]:
         usage = Usage()
+        schema = output_schema(shape, leave_out)
         problem = ""
         for _ in range(_ATTEMPTS):
             try:
-                answer = self._call(
-                    model, system, text, image, output_schema(shape), effort, max(timeout_s, 1.0)
-                )
+                answer = self._call(model, system, text, image, schema, effort, max(timeout_s, 1.0))
             except ModelError as error:
                 raise ModelError(str(error), usage + error.usage) from error
             usage += answer.usage
@@ -121,19 +135,43 @@ class StructuredModel(ABC):
         )
 
 
-def action_prompt(goal: str, page: str, history: list[str]) -> str:
+def action_prompt(goal: str, page: str, history: list[str], notes: str = "") -> str:
     """The question for the next action. Training examples use the same words."""
     past = "\n".join(history) or "(nothing yet)"
+    if notes:
+        past += f"\n\n{notes}"
     return (
         f"Goal from the user:\n{goal}\n\nSteps so far:\n{past}\n\n"
         f"{wrap_untrusted(page)}\n\n{load('action')}"
     )
 
 
-def output_schema(shape: type[BaseModel]) -> dict[str, Any]:
-    """A plain JSON schema with every field required, so `kind` is never left out."""
+def output_schema(shape: type[BaseModel], leave_out: Collection[str] = ()) -> dict[str, Any]:
+    """A plain JSON schema with every field required, so `kind` is never left out.
+
+    `leave_out` names definitions that make no sense right now, such as skills if there are none.
+    """
     schema: dict[str, Any] = anthropic.transform_schema(shape)
+    if leave_out:
+        schema = _without(schema, leave_out)
     for part in [schema, *schema.get("$defs", {}).values()]:
         if "properties" in part:
             part["required"] = list(part["properties"])
     return schema
+
+
+def _without(node: Any, names: Collection[str]) -> Any:
+    """`node` with neither the definitions called `names` nor anything that points to them."""
+    refs = {f"#/$defs/{name}" for name in names}
+    if isinstance(node, dict):
+        return {key: _without(value, names) for key, value in node.items() if key not in names}
+    if isinstance(node, list):
+        return [
+            _without(item, names)
+            for item in node
+            if not (isinstance(item, dict) and item.get("$ref") in refs)
+        ]
+    if isinstance(node, str):  # the SDK writes the list of all kinds into a description
+        for ref in refs:
+            node = re.sub(rf"'\w+': '{re.escape(ref)}'(, )?", "", node)
+    return node

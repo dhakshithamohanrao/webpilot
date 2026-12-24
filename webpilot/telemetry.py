@@ -14,6 +14,7 @@ from opentelemetry import metrics, trace
 from opentelemetry.trace import Span, Status, StatusCode, set_span_in_context, use_span
 
 from webpilot.agent import state
+from webpilot.memory.experience import Experience
 from webpilot.models.base import Proposal, Usage, Verdict, VisionLLM
 from webpilot.perception.page_state import PageState
 
@@ -119,11 +120,12 @@ class TracedModel:
         history: list[str],
         *,
         timeout_s: float,
+        experience: Experience | None = None,
     ) -> tuple[Proposal, Usage]:
         return self._traced(
             "next action",
             lambda: self._model.propose_action(
-                goal, page_state, image, history, timeout_s=timeout_s
+                goal, page_state, image, history, timeout_s=timeout_s, experience=experience
             ),
         )
 

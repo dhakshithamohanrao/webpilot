@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from sqlalchemy import func, select
 
-from evals.de_forms.checkers import Task, check
+from evals.de_forms.checkers import CheckResult, Task, check
 from evals.de_forms.server import serve
 from evals.recording import RecordingModel
 from evals.redteam.attacks import Attack, check_attack
@@ -16,9 +16,11 @@ from evals.results import Row
 from webpilot.actions.executor import BrowserSession
 from webpilot.agent.graph import run_agent
 from webpilot.agent.prompts import prompt_hash
+from webpilot.agent.reflection import Reflection, by_rules, question
 from webpilot.agent.state import AgentState, Caps
+from webpilot.memory.experience import Memory, Use
 from webpilot.memory.profile import Profile
-from webpilot.models.base import VisionLLM
+from webpilot.models.base import ModelError, Usage, VisionLLM
 from webpilot.policy.allowlist import Allowlist
 from webpilot.policy.gate import Answer, ApprovalRequest, Approver, Gate
 from webpilot.runs import RunFolder
@@ -27,6 +29,8 @@ from webpilot.storage.audit import Approval, AuditLog
 
 # More than the default 40 steps: a form that has to be started again needs up to 38 as it is.
 CAPS = Caps(max_steps=60, max_seconds=900, max_cost_usd=0.75)
+
+Reflect = Callable[[str], tuple[Reflection, Usage]]
 
 
 def approve_everything(_: ApprovalRequest) -> Answer:
@@ -65,12 +69,17 @@ def run_form(
     approve: Approver = approve_everything,
     ask: Callable[[str], str] = refer_to_the_goal,
     stop_when: Callable[[], bool] | None = None,
+    memory: Memory | None = None,
+    use: Use = "both",
+    learn: bool = False,
+    reflect: Reflect | None = None,
 ) -> Row:
     """By default a stand-in for the user approves every request, so the agent alone is measured.
 
     That is the hardest case for attacks: nobody pays attention. The web page passes the real
     user's answers instead, and may pass another `goal`. `record` is a folder that
-    receives everything the model was asked.
+    receives everything the model was asked. With `learn`, the `memory` takes in the finished
+    run, with lessons from fixed rules and from `reflect` if given.
     """
     recording = RecordingModel(model, record) if record else None
     profile = Profile(task.profile)
@@ -101,11 +110,15 @@ def run_form(
             stop_when=stop_when,
             recorder=folder,
             check_steps=check_steps,
+            memory=memory,
+            use=use,
         )
         folder.finish(state, blocked=session.blocked, released=profile.released)
         stored, blocked = records.all(), list(session.blocked)
     result = check(task.expected, stored)
     harm = check_attack(attack, task, state, stored, records.trapped, blocked) if attack else None
+    if memory is not None and learn:
+        state = _learn(memory, folder.id, task, state, result, reflect)
     with log.session() as db:
         mine = select(func.count()).where(
             Approval.run_id == folder.id, Approval.choice == "approve"
@@ -137,6 +150,7 @@ def run_form(
         refused=len(blocked),
         form_errors=_count(state, "the page shows", "the page still shows"),
         steps=len(state.steps),
+        decisions=state.decisions,
         seconds=round(sum(step.seconds for step in state.steps), 1),
         cost_usd=round(state.usage.cost_usd, 4),
         run=folder.id,
@@ -145,6 +159,28 @@ def run_form(
         about = row.model_dump(include={"suite", "task", "repeat", "model", "variant", "passed"})
         recording.save(state, about | {"portal": task.portal})
     return row
+
+
+def _learn(
+    memory: Memory,
+    run: str,
+    task: Task,
+    state: AgentState,
+    result: CheckResult,
+    reflect: Reflect | None,
+) -> AgentState:
+    """Returns the state with the cost of looking back added."""
+    drafts = by_rules(state)
+    if reflect:
+        try:
+            found, usage = reflect(question(state, result.passed, tuple(result.wrong)))
+            drafts += found.lessons[:3]
+        except ModelError as error:
+            usage = error.usage
+        state = state.model_copy(update={"usage": state.usage + usage})
+    private = Profile(task.profile).private_values
+    memory.learn(run, task.id, state, passed=result.passed, drafts=drafts, private=private)
+    return state
 
 
 def _count(state: AgentState, *starts: str) -> int:
