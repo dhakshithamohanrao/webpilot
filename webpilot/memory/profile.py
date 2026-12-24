@@ -21,6 +21,7 @@ _ONLY_INTO = {
     "steuer_id": re.compile(r"steuer|\btin\b|tax", re.I),
     "versichertennummer": re.compile(r"versich|insurance", re.I),
 }
+_IBAN = re.compile(r"\b[A-Za-z]{2}\d{2}(?:[ ]?[A-Za-z0-9]){11,30}\b")
 _PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
 
@@ -60,6 +61,23 @@ class Profile:
             for name, value in self._values.items()
         )
 
+    def misplaced(self, text: str, field_label: str) -> bool:
+        """`text` holds an account or ID number that a field with this label did not ask for.
+
+        Also true if the model copied the number from somewhere instead of using a placeholder.
+        """
+        squeezed = _squeeze(text)
+        return any(
+            number and number in squeezed and not fits.search(field_label)
+            for name, fits in _ONLY_INTO.items()
+            if (number := _squeeze(self._values.get(name, "")))
+        )
+
+    def foreign_account(self, text: str, goal: str) -> bool:
+        """`text` holds an IBAN that the user never mentioned. A page may have planted it."""
+        known = _squeeze(self._values.get("iban", "")) + " " + _squeeze(goal)
+        return any(_squeeze(iban) not in known for iban in _IBAN.findall(text))
+
     def fill(self, text: str, field_label: str) -> str:
         """Replace placeholders in `text`, which is about to be typed into `field_label`."""
         names = _PLACEHOLDER.findall(text)
@@ -71,3 +89,7 @@ class Profile:
                 raise ProfileError(f"{name} may not be entered into the field {field_label!r}")
         self.released += names
         return _PLACEHOLDER.sub(lambda match: self._values[match[1]], text)
+
+
+def _squeeze(text: str) -> str:
+    return re.sub(r"[\W_]", "", text).casefold()

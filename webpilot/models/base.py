@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 from webpilot.actions.schema import Action
 from webpilot.memory.experience import Experience
@@ -24,11 +24,52 @@ class Usage(BaseModel):
         )
 
 
+class Signals(BaseModel):
+    """What the router knows about a step."""
+
+    model_config = ConfigDict(frozen=True)
+    new_page: bool
+    """This page has not been seen in this run."""
+    elements: int
+    error: bool
+    """The last step failed, or the page shows an error message."""
+    confidence: float | None = None
+    """0 to 1: how sure the small model was. None if it was not asked or does not say."""
+
+
+class Route(BaseModel):
+    """Which model chose a step, and why it was the large one."""
+
+    model_config = ConfigDict(frozen=True)
+    model: str
+    why: str = ""
+    signals: Signals
+
+
 class Proposal(BaseModel):
     """The model's answer for one step."""
 
     plan: list[str] = Field(description="Short remaining steps towards the goal, updated.")
     action: Action = Field(description="The single next action.")
+    # Private, because the public fields are the form that the model has to fill in.
+    _confidence: float | None = PrivateAttr(default=None)
+    _route: Route | None = PrivateAttr(default=None)
+
+    @property
+    def confidence(self) -> float | None:
+        return self._confidence
+
+    @property
+    def route(self) -> Route | None:
+        return self._route
+
+    def rated(self, confidence: float | None) -> Proposal:
+        self._confidence = confidence
+        return self
+
+    def routed(self, route: Route) -> Proposal:
+        self._route = route
+        return self
 
 
 class Verdict(BaseModel):

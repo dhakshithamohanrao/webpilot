@@ -6,7 +6,7 @@ import hashlib
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Any, Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from webpilot.actions.schema import Action, Click, Scroll, Select, Type, Upload, Wait
 from webpilot.perception.page_state import PageState
 from webpilot.policy.classifier import Decision, SecondOpinion, classify
+from webpilot.policy.engine import ENGINE, PolicyEngine, Ruling
 
 Choice = Literal["approve", "edit", "reject"]
 
@@ -58,9 +59,18 @@ Approver = Callable[[ApprovalRequest], Answer]
 
 
 class ApprovalRequired(Exception):
-    def __init__(self, request: ApprovalRequest) -> None:
+    def __init__(self, request: ApprovalRequest, ruling: Ruling) -> None:
         super().__init__(f"needs approval: {request.target} ({request.rule})")
         self.request = request
+        self.ruling = ruling
+
+
+class Forbidden(Exception):
+    """Not even an approval would allow this."""
+
+    def __init__(self, ruling: Ruling) -> None:
+        super().__init__(f"a safety rule forbids this: {ruling}")
+        self.ruling = ruling
 
 
 def _describe(action: Action, page: PageState) -> tuple[str, dict[str, str]]:
@@ -102,9 +112,13 @@ def request_for(action: Action, page: PageState, rule: str) -> ApprovalRequest:
 
 
 class Gate:
-    """`check` either returns the decision or raises `ApprovalRequired`."""
+    """`check` returns the decision, or raises `ApprovalRequired` or `Forbidden`.
 
-    def __init__(self) -> None:
+    It only collects the facts. What follows from them is written in `rules.cedar`.
+    """
+
+    def __init__(self, engine: PolicyEngine = ENGINE) -> None:
+        self._engine = engine
         self._used: set[str] = set()
 
     def check(
@@ -114,19 +128,40 @@ class Gate:
         approval: Approval | None = None,
         second_opinion: SecondOpinion | None = None,
         warning: str = "",
+        misplaced: bool = False,
+        foreign_account: bool = False,
     ) -> Decision:
-        """With a `warning` about the page, every action except looking needs approval."""
+        """`warning`: what looked like orders for AI agents. `misplaced` and
+        `foreign_account`: see `Profile`."""
         decision = classify(action, page, second_opinion)
-        wary = bool(warning) and not isinstance(action, Scroll | Wait)
-        if decision.label != "irreversible" and not wary:
-            return decision
+        if foreign_account and isinstance(action, Type | Select):
+            value = action.text if isinstance(action, Type) else action.option
+            rule = f"enters {value!r}, an account number that is not in your profile or goal"
+            decision = decision.model_copy(update={"rule": rule})
+        if isinstance(action, Scroll | Wait):
+            ruling = self._engine.decide(action.kind, {})
+            if not ruling.allowed:
+                raise Forbidden(ruling)
+            return decision.model_copy(update={"policy": str(ruling)})
         request = request_for(action, page, decision.rule).model_copy(update={"warning": warning})
-        if (
-            approval is None
-            or not approval.approved
-            or approval.request.payload_hash != request.payload_hash
-            or approval.id in self._used
-        ):
-            raise ApprovalRequired(request)
-        self._used.add(approval.id)  # one approval, one action
-        return decision
+        facts: dict[str, Any] = {
+            "label": decision.label,
+            "warned": bool(warning),
+            "payload": request.payload_hash,
+        }
+        if isinstance(action, Type | Select):
+            facts |= {"misplaced": misplaced, "foreign_account": foreign_account}
+        shown = {
+            "choice": approval.answer.choice,
+            "payload": approval.request.payload_hash,
+            "used": approval.id in self._used,
+        } if approval else None  # fmt: skip
+        ruling = self._engine.decide(action.kind, facts | ({"approval": shown} if shown else {}))
+        if not ruling.allowed:
+            yes = {"choice": "approve", "payload": request.payload_hash, "used": False}
+            if self._engine.decide(action.kind, facts | {"approval": yes}).allowed:
+                raise ApprovalRequired(request, ruling)
+            raise Forbidden(ruling)
+        if approval:
+            self._used.add(approval.id)  # one approval, one action
+        return decision.model_copy(update={"policy": str(ruling)})

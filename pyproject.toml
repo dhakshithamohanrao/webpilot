@@ -1,6 +1,6 @@
 [project]
 name = "webpilot"
-version = "0.6.0"
+version = "0.7.0"
 description = "A safe web agent for German online forms: it reads the page, fills it in, checks its own work, and asks before anything final."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -10,6 +10,7 @@ authors = [{ name = "Dhakshitha Mohan Rao" }]
 dependencies = [
     "alembic>=1.20.1",
     "anthropic>=2.25.0",
+    "cedarpy>=4.12",
     "cryptography>=51.0.1",
     "google-genai>=3.12.0",
     "httpx>=0.29.0",

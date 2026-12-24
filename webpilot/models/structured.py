@@ -27,6 +27,8 @@ class Answer(BaseModel):
     usage: Usage
     problem: str | None = None
     """Why the text is not usable, when the provider said so."""
+    confidence: float | None = None
+    """How sure the model was about its action, when the provider says so."""
 
 
 class StructuredModel(ABC):
@@ -121,9 +123,13 @@ class StructuredModel(ABC):
                 problem = answer.problem
                 continue
             try:
-                return shape.model_validate_json(answer.text), usage
+                found = shape.model_validate_json(answer.text)
             except ValidationError as error:
                 problem = f"the answer did not fit the schema: {error.errors()[0]['msg']}"
+                continue
+            if isinstance(found, Proposal):
+                found.rated(answer.confidence)
+            return found, usage
         raise ModelError(problem, usage)
 
     def _cost(self, model: str, fallback: str, tokens_in: int, tokens_out: int) -> Usage:

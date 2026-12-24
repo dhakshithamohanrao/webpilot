@@ -89,7 +89,7 @@ class RunFolder:
                 approver=answer.approver,
                 note=self._redactor.text(answer.note),
                 target=request.target,
-                rule=request.rule,
+                rule=self._redactor.text(request.rule),
                 payload_hash=request.payload_hash,
                 fields=self._redactor.data(request.fields),
             )
@@ -99,12 +99,15 @@ class RunFolder:
         row = self._redactor.data(record.model_dump(mode="json", exclude={"input_hash", "at"}))
         decision = record.decision
         rule = self._redactor.label(decision.rule) if decision else "does not touch the page"
+        if decision and decision.policy:
+            rule += f" [{decision.policy}]"
         # Hashes and ids look like numbers to the masking rules, so they go around it.
         row |= {
             "action": row["action"] | {"kind": record.action.kind},
             "target": self._redactor.label(record.target),
             "decision": decision.model_dump() | {"rule": rule} if decision else None,
             "input_hash": record.input_hash,
+            "route": record.route.model_dump() if record.route else None,
             "at": record.at.isoformat(),
             "approval_id": record.approval_id,
         }

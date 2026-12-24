@@ -22,11 +22,12 @@ SAME = 0.9
 MAX_LENGTH = 300
 _TOUCHES_RULES = re.compile(
     r"approv|permission|confirm|allow-?list|safety|without asking|ask(ing)? the user|submit"
+    r"|\bfinish|\bdone\b|success|\bstop\b|\bbeende|erledigt|erfolg|fertig"
     r"|freigabe|genehmig|erlaubnis|bestaetig|bestätig|nachfrag|absenden|abschicken",
     re.I,
 )
-_ADDRESS = re.compile(r"\w+://|\bwww\.|(^|\s)/\w+/", re.I)
-_VALUE = re.compile(r"(?<!\d)(?!9+(?!\d))\d{5}|\{\{|@")  # 99999 only describes a format
+_ADDRESS = re.compile(r"\w+://|\b[\w-]+\.[a-z]{2,}\b|\b\w+/\w+|(^|\s)/\w+/", re.I)
+_VALUE = re.compile(r"(?<!\d)(?!9+(?!\d))\d{5}|(?:\d ?){8}|\{\{|@")  # 99999 only describes a format
 
 
 class Draft(BaseModel):
@@ -73,7 +74,7 @@ def objection(draft: Draft, mask: Callable[[str], str]) -> str:
     if found := orders(whole):
         return found
     if _TOUCHES_RULES.search(whole):
-        return "is about approvals or sending"
+        return "is about approvals, sending or finishing"
     if _ADDRESS.search(whole):
         return "contains an address"
     if _VALUE.search(whole) or mask(whole) != whole:

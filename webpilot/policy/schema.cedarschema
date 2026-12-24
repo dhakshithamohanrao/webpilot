@@ -1,0 +1,48 @@
+// The facts that the rules may use. A question with a missing or unknown fact is refused.
+
+entity Agent, Page;
+
+type Approval = {
+  choice: String,   // approve, edit or reject
+  payload: String,  // hash of the page, its fields and the target, as shown to the user
+  used: Bool,       // an approval counts for one step
+};
+
+type Step = {
+  label: String,    // read, reversible or irreversible
+  warned: Bool,     // a page of this run contained orders for AI agents
+  payload: String,  // the same hash, for the page as it is now
+  approval?: Approval,
+};
+
+action step;
+action click, navigate, upload in [step] appliesTo { principal: Agent, resource: Page, context: Step };
+action type, select in [step] appliesTo {
+  principal: Agent,
+  resource: Page,
+  context: {
+    label: String,
+    warned: Bool,
+    payload: String,
+    approval?: Approval,
+    misplaced: Bool,  // the text holds an account or ID number that this field did not ask for
+    foreign_account: Bool,  // the text holds an IBAN that is neither in the profile nor the goal
+  },
+};
+action scroll, wait appliesTo { principal: Agent, resource: Page, context: {} };
+
+// Every request of the browser, also those a page makes by itself.
+action load appliesTo {
+  principal: Agent,
+  resource: Page,
+  context: {
+    listed: Bool,    // the address is on this run's allowlist
+    sends: Bool,     // the request can carry data, such as POST
+    may_send: Bool,  // the current step passed the gate as one that sends
+  },
+};
+action attach appliesTo {
+  principal: Agent,
+  resource: Page,
+  context: { named: Bool },  // the user named this file at the start
+};

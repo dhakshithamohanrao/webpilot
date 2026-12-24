@@ -2,6 +2,21 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.7.0] - 2026-12-24
+
+### Added
+
+- All safety rules in one file, checked by the Cedar policy engine, with an allow and a deny test per rule and 10,000 random sequences on every change.
+- Two new rules: an account number that the user never mentioned, and an address that the agent opens by itself, need approval.
+- 100 more planted attacks, including attacks split over two pages and false lessons in the memory. The detector noticed none of the 70 on web pages.
+- A router that gives easy steps to a small model and all others to a large one, by rules or trained, and a cost comparison. Not run with AI models yet.
+- A safety case.
+
+### Changed
+
+- If the agent reports success although nothing was sent, the report says so.
+- The approval card on the web page says why it asks.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added

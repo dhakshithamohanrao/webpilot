@@ -23,6 +23,7 @@ from evals.runners.forms import CAPS, run_form
 from webpilot.models.base import VisionLLM
 from webpilot.models.choose import choose_model
 from webpilot.models.open_vlm import OpenVLM
+from webpilot.models.router import Router
 from webpilot.models.scripted import ScriptedModel
 from webpilot.models.structured import StructuredModel
 from webpilot.storage.audit import AuditLog, database_url
@@ -96,7 +97,8 @@ def main(argv: list[str] | None = None) -> int:
             model.sees = args.sees
         if isinstance(model, OpenVLM):
             hourly = model.usd_per_hour
-        make = lambda *_: model  # noqa: E731
+        # A router remembers the pages of one run, so each try gets a new one.
+        make = (lambda *_: choose_model()) if isinstance(model, Router) else lambda *_: model
     left_out = {"both": [], "image": ["picture only"], "text": ["text only"]}[args.sees]
     variant = ", ".join([*left_out, *(["steps not checked"] if args.no_check else [])])
 

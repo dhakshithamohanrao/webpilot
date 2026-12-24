@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from webpilot.actions.schema import Action
 from webpilot.agent.verifier import Check
-from webpilot.models.base import Usage
+from webpilot.models.base import Route, Usage
 from webpilot.policy.classifier import Decision
 
 Status = Literal[
@@ -53,6 +53,8 @@ class StepRecord(BaseModel):
     """What looked like instructions for AI agents on the page, if anything did."""
     skill: str = ""
     """The skill this step was part of. Empty if the model chose the step itself."""
+    route: Route | None = None
+    """Which model chose this step, if there were two."""
     input_hash: str = ""
     """Hash of everything the model was given for this step."""
     at: datetime = Field(default_factory=lambda: datetime.now(UTC))

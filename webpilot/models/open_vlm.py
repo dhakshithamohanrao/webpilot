@@ -10,6 +10,7 @@ import base64
 import os
 import time
 from ipaddress import ip_address
+from math import exp
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -33,7 +34,10 @@ class OpenVLM(StructuredModel):
         url: str | None = None,
         usd_per_hour: float | None = None,
         transport: httpx.BaseTransport | None = None,
+        rate_answers: bool = False,
     ) -> None:
+        """`rate_answers`: also report how sure the model was, for the router."""
+        self._rate = rate_answers
         self.name = model or os.environ.get("WEBPILOT_MODEL") or DEFAULT_MODEL
         self.check_name = check_model or os.environ.get("WEBPILOT_CHECK_MODEL") or self.name
         address = (url or os.environ.get(URL_VARIABLE) or "").rstrip("/")
@@ -68,6 +72,8 @@ class OpenVLM(StructuredModel):
             "max_tokens": _MAX_ANSWER,
             "temperature": 0,
         }
+        if self._rate:
+            request["logprobs"] = True
         started = time.monotonic()
 
         def used(tokens_in: int = 0, tokens_out: int = 0) -> Usage:
@@ -96,7 +102,24 @@ class OpenVLM(StructuredModel):
         usage = used(tokens.get("prompt_tokens", 0), tokens.get("completion_tokens", 0))
         if reason != "stop":
             return Answer(text="", usage=usage, problem=f"the answer stopped early ({reason})")
-        return Answer(text=content or "", usage=usage)
+        return Answer(text=content or "", usage=usage, confidence=_confidence(choice))
+
+
+def _confidence(choice: dict[str, Any]) -> float | None:
+    """The chance of the least certain token of the action, after the free text of its reason."""
+    try:
+        tokens = [(t["token"], float(t["logprob"])) for t in choice["logprobs"]["content"]]
+    except (KeyError, TypeError, ValueError):
+        return None
+    start = "".join(token for token, _ in tokens).rfind('"kind"')
+    if start < 0:
+        return None
+    place, lowest = 0, 0.0
+    for token, chance in tokens:
+        place += len(token)
+        if place > start:
+            lowest = min(lowest, chance)
+    return exp(lowest)
 
 
 def messages(system: str, text: str, image: bytes) -> list[dict[str, Any]]:

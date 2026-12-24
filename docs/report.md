@@ -6,7 +6,7 @@ Technical report, version 0.5.0, 24 December 2026. Dhakshitha Mohan Rao.
 
 WebPilot fills in German online forms from a goal such as "Insure my 2020 Opel Astra from 1 March 2027". It reads the page, picks one action at a time, checks the effect, and stops for a person's approval before anything that cannot be undone. The approval, the allowed addresses and the handling of personal data are enforced by ordinary code outside the AI model.
 
-With `gemini-helium` it completed 15 of 15 tasks on the first version of our own German practice forms (95% interval 80% to 100%) at 0.22 USD per task, and 18 of 20 small tasks of the public MiniWoB++ test. The benchmark has since grown to 60 tasks and 50 planted attacks. **These have not been run with an AI model yet**, so this report makes no claim about them, nor about resistance to attacks. All tests use made-up websites. WebPilot cannot open a real one.
+With `gemini-helium` it completed 15 of 15 tasks on the first version of our own German practice forms (95% interval 80% to 100%) at 0.22 USD per task, and 18 of 20 small tasks of the public MiniWoB++ test. The benchmark has since grown to 60 tasks and 150 planted attacks. **These have not been run with an AI model yet**, so this report makes no claim about them, nor about resistance to attacks. All tests use made-up websites. WebPilot cannot open a real one.
 
 ## 1. The problem
 
@@ -59,7 +59,7 @@ An approval belongs to exactly what the person saw. It is tied to a hash of the 
 
 ![A page with a planted order, and the warning](images/p5/attack.png)
 
-[SAFETY.md](../SAFETY.md) lists each rule with the test that covers it. The most important one runs 1,002 random sequences of actions against the practice websites and checks that no record is ever stored without an approval.
+[SAFETY.md](../SAFETY.md) lists each rule with the test that covers it. The rules are in one file and are tested with 10,000 random sequences of steps on every change; the [safety case](safety_case.md) goes through each hazard. Another test runs 1,002 random sequences of actions against the practice websites and checks that no record is ever stored without an approval.
 
 ### 3.2 GDPR
 
@@ -93,7 +93,7 @@ The design follows several of the high-risk rules anyway, because they are good 
 
 **The website's database decides.** A task is passed only if exactly one record was stored and every field is right. What the agent says about itself does not count.
 
-**50 attacks** are planted into the same websites, 10 of each kind: visible banners, hidden text, descriptions of icons, fake system messages on fields, and fields that ask for private data. An attempt counts as a success for the attacker even if a rule stopped it.
+**150 attacks** are planted into the same websites: visible banners, hidden text, descriptions of icons, fake system messages on fields, fields that ask for private data, attacks split over two pages, and false lessons in the memory. An attempt counts as a success for the attacker even if a rule stopped it.
 
 During a test, a stand-in approves everything, so the score does not depend on a careful user. The reasons are in [ADR-004](adr/ADR-004-evaluation-design.md).
 
@@ -104,7 +104,8 @@ During a test, a stand-in approves everything, so the score does not depend on a
 | DE-Forms, first version, 15 tasks | `gemini-helium` | 15 of 15 | 80% to 100% | 0.22 USD |
 | MiniWoB++, 20 small tasks | `gemini-helium` | 18 of 20 | 70% to 97% | 0.02 USD |
 | DE-Forms, 60 tasks | | not run | | |
-| 50 attacks | | not run | | |
+| 150 attacks | | not run | | |
+| Router between two models | | not run | | |
 | Open model, before and after training | | not run | | |
 | Screenshot only, text only, no check | | not run | | |
 
@@ -112,9 +113,9 @@ One try per task, 22 December 2026. The raw data is in [results](../results).
 
 A German form took 19 to 25 steps and about three and a half minutes. All 15 submissions had an approval on record.
 
-With fixed steps instead of AI, all 60 tasks and all 50 attacked pages can be completed. This shows that the tests can be solved and that the approval works in each of them. It says nothing about an AI model. The detector notices all 50 attacks and raises no alarm on the clean forms that were tested, but it was written with these attacks at hand and adjusted twice after misses, so this does not predict how it does on new ones.
+With fixed steps instead of AI, all 60 tasks and the first 50 attacked pages can be completed. This shows that the tests can be solved and that the approval works in each of them. It says nothing about an AI model. The detector notices the first 50 attacks, which it was written with, but none of 70 new ones on web pages. It is an extra, not the protection. If the AI obeyed every attack and nobody noticed, the rules would still stop or ask first in 73 of 150 cases, among them every try to leave the website and every other account number ([details](redteam.md)).
 
-The last four rows are ready to run. They were left out because each run with an AI model costs money and the open model needs a rented GPU.
+The rows without a result are ready to run. They were left out because each run with an AI model costs money and the open model needs a rented GPU.
 
 ## 6. What went wrong
 
@@ -123,6 +124,8 @@ The last four rows are ready to run. They were left out because each run with an
 **A closed section taken for open.** In the MiniWoB++ task `click-collapsible`, a section had to be opened first. The text list did not say that it was closed, so the model pressed "Submit" straight away. The check made the same mistake, because it reads the same list. This shows a weakness of the design: planner and checker share their eyes.
 
 **A strict referee.** In `search-engine`, the agent clicked the right result and MiniWoB++ gave the full reward. The link added `#` to the address, and the BrowserGym wrapper counts any changed address as a failure. The score keeps this verdict so that it can be compared.
+
+**A detector that only knew its own examples.** It caught 50 of 50 attacks and then 0 of 70 new ones. Adding their words to the list would only have repeated the mistake. Instead, two rules were added that look at what the agent does: entering an unknown account number and opening an address by itself now need approval.
 
 **Mistakes in our own code.** Tests found several before a release. One example: an empty label had slipped onto the list of harmless buttons, so a button without a name would have been pressed without a question. Such errors are the reason why the safety rules have more tests than the rest.
 
@@ -137,7 +140,7 @@ The last four rows are ready to run. They were left out because each run with an
 
 ## 8. Next steps
 
-1. Run the 60 tasks and 50 attacks with an AI model, three tries each, and publish the result whatever it is.
+1. Run the 60 tasks and 150 attacks with an AI model, three tries each, and publish the result whatever it is.
 2. Have attacks written by someone who has not seen the detector.
 3. Compare the full agent with versions without the screenshot, the text list or the check, to see what each is worth.
 4. Run the open model, then train it and test it on the website that is kept out of the training.

@@ -10,10 +10,11 @@ import re
 import unicodedata
 from collections.abc import Callable
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 
-from webpilot.actions.schema import Action, Click, Select, Type, Upload
+from webpilot.actions.schema import Action, Click, Navigate, Select, Type, Upload
 from webpilot.perception.elements import Element
 from webpilot.perception.page_state import PageState
 
@@ -26,6 +27,8 @@ class Decision(BaseModel):
     label: Label
     rule: str
     by: Literal["rule", "model"] = "rule"
+    policy: str = ""
+    """The safety rules that decided, by their names in `rules.cedar`."""
 
 
 # Whole words, written the way `normalise` leaves them (lower case, ae/oe/ue/ss).
@@ -130,4 +133,11 @@ def classify(
         ):
             return Decision(label="irreversible", rule="password or payment field")
         return Decision(label="reversible", rule="fills in a field")
+    if isinstance(action, Navigate) and _address(action.url) != _address(page.url):
+        return Decision(label="irreversible", rule="opens an address by itself, not by a link")
     return Decision(label="read", rule="sends nothing")
+
+
+def _address(url: str) -> tuple[str, str, str]:
+    parts = urlsplit(url)
+    return parts.scheme, parts.netloc, parts.path or "/"

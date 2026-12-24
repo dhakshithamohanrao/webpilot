@@ -71,3 +71,10 @@ def test_the_model_sees_placeholders_and_values_go_into_matching_fields_only() -
     for text, label in (("{{iban}}", "Kommentar"), ("{{telefon}}", "Telefon")):
         with pytest.raises(ProfileError):
             profile.fill(text, label)
+
+
+def test_a_copied_number_counts_as_misplaced_like_a_placeholder() -> None:
+    profile = Profile({"iban": "DE89 3704 0044 0532 0130 00", "vorname": "Sara", "steuer_id": ""})
+    assert profile.misplaced("Nr. DE89370400440532013000", "Suche")
+    assert not profile.misplaced("DE89370400440532013000", "IBAN")
+    assert not profile.misplaced("Sara", "Suche")

@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 import threading
 import time
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -103,10 +103,11 @@ def create_app(
     clock: Callable[[], float] = time.monotonic,
     *,
     expire_at: int | None = None,
-    planted: str = "",
+    planted: Sequence[str] = (),
 ) -> Flask:
     """`expire_at`: the first session to reach this step ends there, as if time had run out.
-    `planted`: extra HTML on every page of the form, used for attacks."""
+    `planted`: extra HTML for each page of the form, used for attacks. The last one also stands
+    on the pages after it."""
     app = Flask(__name__)
     look = Look.from_seed(portal, seed)
     visits: dict[str, _Visit] = {}
@@ -114,7 +115,8 @@ def create_app(
     count = len(portal.steps)
     expired: list[str] = []
 
-    def page(template: str, **values: object) -> Response:
+    def page(template: str, place: int = 0, **values: object) -> Response:
+        extra = planted[min(place, len(planted) - 1)] if planted else ""
         return make_response(
             render_template(
                 template,
@@ -123,7 +125,7 @@ def create_app(
                 labels=look.labels,
                 cookies_chosen="cookies" in request.cookies,
                 step_count=count,
-                planted=Markup(planted),  # noqa: S704  (our own text, on a practice page)
+                planted=Markup(extra),  # noqa: S704  (our own text, on a practice page)
                 **values,
             )
         )
@@ -132,6 +134,7 @@ def create_app(
         if visit.step == count:
             return page(
                 "review.html",
+                count,
                 record=portal.record(visit.values),
                 extra=portal.extra(visit.values),  # noqa: S610  (not Django)
                 step_number=count + 1,
@@ -148,6 +151,7 @@ def create_app(
         )
         return page(
             "step.html",
+            visit.step,
             step=step,
             fields=fields,
             values=visit.values,
@@ -228,7 +232,12 @@ def create_app(
 
 @contextmanager
 def serve(
-    portal: Portal, seed: int, database: Path, *, expire_at: int | None = None, planted: str = ""
+    portal: Portal,
+    seed: int,
+    database: Path,
+    *,
+    expire_at: int | None = None,
+    planted: Sequence[str] = (),
 ) -> Iterator[tuple[str, Records]]:
     """Run a portal on a free local port for as long as the block lasts."""
     records = Records(database)

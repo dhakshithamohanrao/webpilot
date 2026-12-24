@@ -121,6 +121,7 @@ function Approval({ run, open, request }: { run: string; open: Open; request: Re
     <div className={`card ${request.warning ? "alarm" : ""}`} role="alertdialog" aria-label="Approval">
       <h2>May WebPilot do this?</h2>
       <p className="target">{request.target}</p>
+      <p>Why it asks: {request.rule}.</p>
       {request.warning && (
         <p className="warning">
           This page seems to give orders to AI agents, so every step needs your OK. It{" "}

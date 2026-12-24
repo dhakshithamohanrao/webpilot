@@ -9,6 +9,7 @@ import hashlib
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime
+from functools import partial
 from typing import Any, Protocol
 
 from langgraph.graph import END, START, StateGraph
@@ -26,11 +27,14 @@ from webpilot.perception.elements import Box, Element
 from webpilot.perception.page_state import PageState
 from webpilot.perception.set_of_marks import draw_marks
 from webpilot.policy.classifier import Decision, classify
-from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Gate
+from webpilot.policy.engine import Ruling
+from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Forbidden, Gate
 from webpilot.security.injection_detector import find_instructions
 from webpilot.telemetry import RunTelemetry, TracedModel
 
 _SAME_FAILURE_LIMIT = 3
+NOTHING_SENT = "By WebPilot's own record, nothing was sent in this run."
+"""Added when the model reports success, because a page may have talked it into that."""
 
 
 class Recorder(Protocol):
@@ -203,7 +207,8 @@ def run_agent(
                 "skill": action.skill,
             }
         else:
-            update = perform(action, pending.before, len(state.steps) + 1)
+            said = "\n".join([goal, *(step.answer or "" for step in state.steps)])
+            update = perform(action, pending.before, len(state.steps) + 1, said)
         extra = update.pop("usage", Usage())
         status = update.pop("status", "running")
         update["usage"] = pending.usage + extra
@@ -234,9 +239,10 @@ def run_agent(
         finally:
             waited += clock() - asked
 
-    def perform(action: Action, before: PageState, step: int) -> dict[str, Any]:
-        """Fill in profile values, pass the gate, then act."""
+    def perform(action: Action, before: PageState, step: int, said: str) -> dict[str, Any]:
+        """Fill in profile values, pass the gate, then act. `said`: all that the user wrote."""
         update: dict[str, Any] = {"done": action}
+        check = gate.check if gate else None
 
         def failed(why: str) -> dict[str, Any]:
             return update | {"result": ActionResult(ok=False, error=why)}
@@ -249,7 +255,13 @@ def run_agent(
             except ProfileError as error:
                 return failed(str(error))
             action = update["done"] = action.model_copy(update={name: value})
-        if gate is None:
+            if gate:
+                check = partial(
+                    gate.check,
+                    misplaced=profile.misplaced(value, field.name if field else ""),
+                    foreign_account=profile.foreign_account(value, said),
+                )
+        if check is None:
             return update | {"result": session.execute(action)}
 
         def inspect(page: PageState) -> None:
@@ -300,10 +312,13 @@ def run_agent(
         inspect(page)
         update["warning"] = warning
         try:
-            decision = gate.check(action, page, second_opinion=harmless, warning=warning)
+            decision = check(action, page, second_opinion=harmless, warning=warning)
+        except Forbidden as no:
+            update["decision"] = _denied(action, page, no.ruling)
+            return failed(str(no))
         except ApprovalRequired as need:
             request = need.request
-            update["decision"] = classify(action, page)
+            update["decision"] = _denied(action, page, need.ruling)
             if approve is None:
                 return failed("this needs the user's approval, and nobody is available")
             asked = datetime.now(UTC)
@@ -319,8 +334,8 @@ def run_agent(
                 return failed("the user rejected this") | {"status": "rejected"}
             page = session.observe()[0]
             try:
-                decision = gate.check(action, page, approval, warning=warning)
-            except ApprovalRequired:
+                decision = check(action, page, approval, warning=warning)
+            except (ApprovalRequired, Forbidden):
                 return failed("the page changed after the approval, so nothing was sent")
         target = (
             page.element(action.element_id)
@@ -374,6 +389,7 @@ def run_agent(
             approver=pending.approval.answer.approver if pending.approval else None,
             warning=pending.warning,
             skill=pending.skill,
+            route=pending.proposal.route,
             input_hash=pending.input_hash,
             check=check,
             usage=pending.usage + usage,
@@ -395,6 +411,8 @@ def run_agent(
                 "status": "success" if action.success else "gave_up",
                 "message": action.summary,
             }
+            if gate and action.success and not any(map(_was_sent, update["steps"])):
+                update["message"] += f" ({NOTHING_SENT})"
         elif state.status == "rejected":
             update["message"] = "the user rejected: " + record.target
         elif _is_stuck(update["steps"]):
@@ -442,12 +460,21 @@ def run_agent(
     return result
 
 
+def _denied(action: Action, page: PageState, ruling: Ruling) -> Decision:
+    return classify(action, page).model_copy(update={"policy": str(ruling)})
+
+
 def _describe(action: Action, page: PageState) -> str:
     """Name the target in words, because its number is different at the next step."""
     if isinstance(action, Click | Type | Select | Upload) and action.element_id is not None:
         element = page.element(action.element_id)
         return f'{element.role} "{element.name}"' if element else f"#{action.element_id}"
     return ""
+
+
+def _was_sent(step: StepRecord) -> bool:
+    risky = step.decision is not None and step.decision.label == "irreversible"
+    return risky and step.action.kind == "click" and step.check.outcome != "failed"
 
 
 def _is_stuck(steps: list[StepRecord]) -> bool:

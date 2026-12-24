@@ -143,6 +143,10 @@ class Portal:
     extra: Callable[[Values], dict[str, str]] = field(default=lambda _values: {})
     """Values the portal works out itself and shows on the last page, such as a price."""
 
+    @property
+    def page_title(self) -> str:
+        return f"{self.title} – {self.organisation}"
+
     def on_one_page(self) -> Portal:
         return replace(self, steps=(merge(self.steps),))
 

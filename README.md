@@ -108,7 +108,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -116,13 +116,15 @@ The web page is in `ui/` (React). After a change, run `npm ci` and `npm run buil
 - [x] MiniWoB++ smoke test: 18 of 20
 - [x] Three German practice portals, approval before submitting, encrypted profile, audit log
 - [x] First 15 German form tasks: 15 of 15
-- [x] 60 German form tasks, 50 attacks and a detector for them
+- [x] 60 German form tasks, 150 attacks and a detector for them
 - [ ] First score for the 60 tasks and the attacks
 - [x] Adapter, server files and training script for a self-hosted open model
 - [ ] First score for the open model, before and after training
 - [x] Web page with live run, approval, history and replay
 - [x] Memory of lessons and skills from earlier runs
 - [ ] First learning curve with an AI model
+- [x] Safety rules in one file, a safety case, and a router between a small and a large model
+- [ ] First cost comparison with two AI models
 - [ ] Hosted demo ([files are ready](infra/aws/README.md), nothing is online)
 
 ## License

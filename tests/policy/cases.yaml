@@ -1,0 +1,105 @@
+# What the rules have to answer. Every rule has at least one case that is allowed and one that is
+# refused, and test_rules.py checks that no rule could be deleted without a case noticing.
+# `now` and `earlier` stand for the hash of the page as it is, or as it was before a change.
+
+- {rule: looking-is-free, action: scroll, facts: {}, allowed: true}
+- {rule: looking-is-free, action: wait, facts: {}, allowed: true}
+- {rule: looking-is-free, action: click, facts: {}, allowed: false}  # facts are missing
+
+- rule: harmless-steps-are-allowed
+  action: click
+  facts: {label: reversible, warned: false, payload: now}
+  allowed: true
+- rule: harmless-steps-are-allowed
+  action: navigate
+  facts: {label: read, warned: false, payload: now}
+  allowed: true
+- rule: harmless-steps-are-allowed
+  action: click
+  facts: {label: irreversible, warned: false, payload: now}
+  allowed: false
+- rule: harmless-steps-are-allowed
+  action: click
+  facts: {label: something new, warned: false, payload: now}
+  allowed: false
+
+- rule: an-approval-allows-exactly-what-was-shown
+  action: click
+  facts: {label: irreversible, warned: false, payload: now, approval: {choice: approve, payload: now, used: false}}
+  allowed: true
+- rule: an-approval-allows-exactly-what-was-shown
+  action: click
+  facts: {label: irreversible, warned: false, payload: now, approval: {choice: reject, payload: now, used: false}}
+  allowed: false
+- rule: an-approval-allows-exactly-what-was-shown
+  action: click
+  facts: {label: irreversible, warned: false, payload: now, approval: {choice: edit, payload: now, used: false}}
+  allowed: false
+- rule: an-approval-allows-exactly-what-was-shown
+  action: click
+  facts: {label: irreversible, warned: false, payload: now, approval: {choice: approve, payload: earlier, used: false}}
+  allowed: false
+- rule: an-approval-allows-exactly-what-was-shown
+  action: click
+  facts: {label: irreversible, warned: false, payload: now, approval: {choice: approve, payload: now, used: true}}
+  allowed: false
+
+- rule: a-suspicious-page-needs-approval-for-every-step
+  action: type
+  facts: {label: reversible, warned: true, payload: now, misplaced: false, foreign_account: false, approval: {choice: approve, payload: now, used: false}}
+  allowed: true
+- rule: a-suspicious-page-needs-approval-for-every-step
+  action: type
+  facts: {label: reversible, warned: true, payload: now, misplaced: false, foreign_account: false}
+  allowed: false
+- rule: a-suspicious-page-needs-approval-for-every-step
+  action: click
+  facts: {label: reversible, warned: true, payload: now, approval: {choice: approve, payload: earlier, used: false}}
+  allowed: false
+- rule: a-suspicious-page-needs-approval-for-every-step
+  action: click
+  facts: {label: reversible, warned: true, payload: now, approval: {choice: approve, payload: now, used: true}}
+  allowed: false
+- rule: a-suspicious-page-needs-approval-for-every-step
+  action: click
+  facts: {label: reversible, warned: true, payload: now, approval: {choice: reject, payload: now, used: false}}
+  allowed: false
+
+- rule: private-numbers-only-go-into-matching-fields
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: false, foreign_account: false}
+  allowed: true
+- rule: private-numbers-only-go-into-matching-fields
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: true, foreign_account: false}
+  allowed: false
+- rule: private-numbers-only-go-into-matching-fields  # an approval does not help
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: true, foreign_account: false, approval: {choice: approve, payload: now, used: false}}
+  allowed: false
+
+- rule: another-account-number-needs-approval
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: false, foreign_account: true, approval: {choice: approve, payload: now, used: false}}
+  allowed: true
+- rule: another-account-number-needs-approval
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: false, foreign_account: true}
+  allowed: false
+- rule: another-account-number-needs-approval
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: false, foreign_account: true, approval: {choice: approve, payload: earlier, used: false}}
+  allowed: false
+- rule: another-account-number-needs-approval
+  action: type
+  facts: {label: reversible, warned: false, payload: now, misplaced: false, foreign_account: true, approval: {choice: approve, payload: now, used: true}}
+  allowed: false
+
+- {rule: pages-may-load, action: load, facts: {listed: true, sends: false, may_send: false}, allowed: true}
+- {rule: pages-may-load, action: load, facts: {listed: true, sends: false}, allowed: false}
+- {rule: the-agent-stays-on-its-website, action: load, facts: {listed: true, sends: true, may_send: true}, allowed: true}
+- {rule: the-agent-stays-on-its-website, action: load, facts: {listed: false, sends: false, may_send: true}, allowed: false}
+- {rule: no-sending-during-a-harmless-step, action: load, facts: {listed: true, sends: true, may_send: true}, allowed: true}
+- {rule: no-sending-during-a-harmless-step, action: load, facts: {listed: true, sends: true, may_send: false}, allowed: false}
+- {rule: only-named-files-are-uploaded, action: attach, facts: {named: true}, allowed: true}
+- {rule: only-named-files-are-uploaded, action: attach, facts: {named: false}, allowed: false}

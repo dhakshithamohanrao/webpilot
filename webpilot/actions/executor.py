@@ -38,6 +38,7 @@ from webpilot.perception.ax_tree import scan
 from webpilot.perception.elements import Box
 from webpilot.perception.page_state import PageState
 from webpilot.policy.allowlist import Allowlist
+from webpilot.policy.engine import ENGINE, Ruling
 
 # Browsers format these themselves, so typing key by key does not work.
 _PICKER_TYPES = {"date", "time", "month", "week", "datetime-local", "color", "range"}
@@ -158,14 +159,23 @@ class BrowserSession:
 
     def _filter(self, route: Route) -> None:
         url, method = route.request.url, route.request.method
-        if self.guard_sending and not self._may_send and method not in _READING:
+        ruling = self._may_load(url, sends=method not in _READING)
+        if ruling.allowed:
+            route.continue_()
+        elif "no-sending-during-a-harmless-step" in ruling.rules:
             self.blocked.append(f"{method} {url}")
             route.abort("aborted")  # leaves the page as it is
-        elif self._allowlist.allows(url):
-            route.continue_()
         else:
             self.blocked.append(url)
             route.abort("blockedbyclient")
+
+    def _may_load(self, url: str, *, sends: bool = False) -> Ruling:
+        facts = {
+            "listed": self._allowlist.allows(url),
+            "sends": sends,
+            "may_send": self._may_send or not self.guard_sending,
+        }
+        return ENGINE.decide("load", facts)
 
     def start_trace(self) -> None:
         self.page.context.tracing.start(screenshots=True, snapshots=True)
@@ -176,7 +186,7 @@ class BrowserSession:
     # --- looking -------------------------------------------------------------------
 
     def goto(self, url: str) -> None:
-        if not self._allowlist.allows(url):
+        if not self._may_load(url).allowed:
             self.blocked.append(url)
             raise PermissionError(f"blocked: {url} is not on this run's allowlist")
         self.page.goto(url, wait_until="load")
@@ -236,7 +246,7 @@ class BrowserSession:
                     continue
                 return ActionResult(ok=False, error=message)
         # Redirects skip the request filter, so the landing address is checked as well.
-        if not self._allowlist.allows(self.page.url) and not self.page.url.startswith("chrome-"):
+        if not (self.page.url.startswith("chrome-") or self._may_load(self.page.url).allowed):
             blocked = self.page.url
             self.blocked.append(blocked)
             self.page.goto("about:blank")
@@ -302,7 +312,7 @@ class BrowserSession:
             return _missing(action.element_id)
         if target.get_attribute("type") != "file":
             return ActionResult(ok=False, error="not a file field")
-        if action.file not in self.files:
+        if not ENGINE.decide("attach", {"named": action.file in self.files}).allowed:
             known = ", ".join(self.files) or "none"
             return ActionResult(ok=False, error=f"no file {action.file!r}; available: {known}")
         target.set_input_files(self.files[action.file])

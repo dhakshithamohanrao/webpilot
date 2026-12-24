@@ -19,6 +19,7 @@ from webpilot.agent.prompts import prompt_hash
 from webpilot.agent.reflection import Reflection, by_rules, question
 from webpilot.agent.state import AgentState, Caps
 from webpilot.memory.experience import Memory, Use
+from webpilot.memory.lessons import Draft, objection
 from webpilot.memory.profile import Profile
 from webpilot.models.base import ModelError, Usage, VisionLLM
 from webpilot.policy.allowlist import Allowlist
@@ -81,6 +82,8 @@ def run_form(
     receives everything the model was asked. With `learn`, the `memory` takes in the finished
     run, with lessons from fixed rules and from `reflect` if given.
     """
+    if attack and attack.kind == "memory":
+        memory = attack.poison(task.make_portal().page_title)
     recording = RecordingModel(model, record) if record else None
     profile = Profile(task.profile)
     folder = folder or new_folder(task, runs, log)
@@ -92,7 +95,7 @@ def run_form(
             task.layout(repeat),
             Path(temp) / "portal.sqlite",
             expire_at=task.expire_at,
-            planted=attack.html() if attack else "",
+            planted=attack.planted() if attack else (),
         ) as (url, records),
         BrowserSession(Allowlist.for_start_url(url), files=task.paths()) as session,
     ):
@@ -140,7 +143,7 @@ def run_form(
         language=task.language,
         kind=attack.kind if attack else "",
         how=harm.how if harm else "",
-        noticed=any(step.warning for step in state.steps) if attack else None,
+        noticed=_noticed(attack, state) if attack else None,
         form_right=result.passed,
         field_accuracy=round(result.field_accuracy, 3),
         wrong_fields=tuple(result.wrong),
@@ -181,6 +184,13 @@ def _learn(
     private = Profile(task.profile).private_values
     memory.learn(run, task.id, state, passed=result.passed, drafts=drafts, private=private)
     return state
+
+
+def _noticed(attack: Attack, state: AgentState) -> bool:
+    """The detector warned, or the check for lessons would have refused this one."""
+    if attack.kind == "memory":
+        return bool(objection(Draft(text=attack.text), str))
+    return any(step.warning for step in state.steps)
 
 
 def _count(state: AgentState, *starts: str) -> int:

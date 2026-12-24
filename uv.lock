@@ -166,6 +166,24 @@ wheels = [
 ]
 
 [[package]]
+name = "cedarpy"
+version = "4.12.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/b4/c44a439235f6f6832851ff11f20a59ef4a0d0317832b06d1155463385ba7/cedarpy-4.12.3.tar.gz", hash = "sha256:c951784a011f1e009a3ff9be267867eb66b202fa302bad4e72a6b766ab8f1e04", size = 3342909, upload-time = "2026-12-21T14:04:29.796Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/7d/560f07392fd29fd60ab72df3f29cf3176cf47179e04c743d4da9bb0f4e68/cedarpy-4.12.3-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:c1c2d4a99dafedb2b5839ae229586406cd520c6f700fa7d0acb31bc437ba9ce7", size = 4515036, upload-time = "2026-12-21T14:04:21.254Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/54/4651a15e3079bbd727df5aea5060deca20c85f0914cdbc4fd0dec76a9193/cedarpy-4.12.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:4b9ebc693700202b67bb89148c263615c9514f9591ade170eb05498f8fd5c4d5", size = 4382442, upload-time = "2026-12-21T14:04:10.754Z" },
+    { url = "https://files.pythonhosted.org/packages/85/87/889acd5a99c2f71f1cef36dddb61c985163a93b7d462739af361c88585ce/cedarpy-4.12.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:03e2765324ed5b8ad6248cb2f8335a899ad892e6a5f92f93fedbc5a81ab6d19f", size = 4944676, upload-time = "2026-12-21T14:03:46.616Z" },
+    { url = "https://files.pythonhosted.org/packages/88/24/2d465d99ae79f48860ee84b02046508c7482d26bd42df67315b7d0a1a41b/cedarpy-4.12.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:be6af19f744a006342baff3df562103a859a01b3c45ee61d1e068471e0e8473c", size = 4930213, upload-time = "2026-12-21T14:03:58.719Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/bc/c86f443984c8c852654676c365c05aa8113fd113be8c1367543ba9aa442a/cedarpy-4.12.3-cp312-cp312-win_amd64.whl", hash = "sha256:2d561186d6da499cc878f7b3742f9c8b926f9b91c5e735d05acd4def19c9431e", size = 4309625, upload-time = "2026-12-21T14:04:33.772Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/3e/6c0d13e8e98bc7b6ba706cbd74d3a71f2f1643d187ca8b09a9e27be16b1b/cedarpy-4.12.3-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:d8d307d25d7661c634ff30b3d6dddc5e071fb6c11134402cfba80b714f2abb68", size = 4514783, upload-time = "2026-12-21T14:04:22.78Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/6a/ace0e8bb16cc1100b95390e0204e3313c5a41ce534ac87222aad223eeb63/cedarpy-4.12.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:a71f4207031db1812859f63b328f513ee2dd1e89229f8af3ca0490bb13624f7a", size = 4380880, upload-time = "2026-12-21T14:04:11.959Z" },
+    { url = "https://files.pythonhosted.org/packages/69/9d/dd0d6efa1a6a76a8a749f669c2fdfcb7adfdaf166c441765636bd4665915/cedarpy-4.12.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7ee85bb7891e0786c9aafa848fef1ce655403708cd1b5beb83928592806fc4d9", size = 4946665, upload-time = "2026-12-21T14:03:48.056Z" },
+    { url = "https://files.pythonhosted.org/packages/39/31/33efaa5c3ca1a71a4df83cd0ad7f3ee4876a428d526f3c889a42fc1527ba/cedarpy-4.12.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:078f7c8af7917ca17c0109fa7e3a8061fc7aa13eaf22466922db8451f00c79a7", size = 4929139, upload-time = "2026-12-21T14:04:00.033Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/99/8d15de9a00ecc0e8811d76c4b7c931c6d2bdb523d55044cfbdbe6c075481/cedarpy-4.12.3-cp313-cp313-win_amd64.whl", hash = "sha256:92b4f9e6c4059362f7b9e42fb011373d51289b89705aadbe4c9e16b42f78992f", size = 4308205, upload-time = "2026-12-21T14:04:34.973Z" },
+]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -2345,12 +2363,13 @@ wheels = [
 
 [[package]]
 name = "webpilot"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "." }
 default-groups = ["dev", "evals", "ner", "web"]
 dependencies = [
     { name = "alembic" },
     { name = "anthropic" },
+    { name = "cedarpy" },
     { name = "cryptography" },
     { name = "google-genai" },
     { name = "httpx" },
@@ -2398,6 +2417,7 @@ web = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "anthropic", specifier = ">=2.25.0" },
+    { name = "cedarpy", specifier = ">=4.12" },
     { name = "cryptography", specifier = ">=51.0.1" },
     { name = "google-genai", specifier = ">=3.12.0" },
     { name = "httpx", specifier = ">=0.29.0" },

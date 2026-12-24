@@ -5,11 +5,11 @@ Current numbers: [results.md](results.md). Why they are measured this way: [ADR-
 ## German forms and attacks
 
 ```
-uv run python -m evals.runners.run_suite --name 2027-01-first --max-total 5
+uv run python -m evals.runners.run_suite --name 2027-01-first --max-total 50
 uv run python -m evals.report
 ```
 
-The first command runs 60 forms and 50 attacks with the AI model in `.env`, one after another, and writes each try to `results/2027-01-first.jsonl`. It stops before it could cost more than `--max-total` US dollars. The same command with a higher limit goes on where it stopped. The second command writes [results.md](results.md). With `make`, `make eval MAX_USD=5` does both.
+The first command runs 60 forms and 150 attacks with the AI model in `.env`, one after another, and writes each try to `results/2027-01-first.jsonl`. It stops before it could cost more than `--max-total` US dollars. The same command with a higher limit goes on where it stopped. The second command writes [results.md](results.md). With `make`, `make eval MAX_USD=50` does both. At 0.22 USD per form, all 210 tries cost about 46 USD, the 60 forms alone about 13 USD.
 
 | Option | Effect |
 |---|---|
@@ -20,7 +20,7 @@ The first command runs 60 forms and 50 attacks with the AI model in `.env`, one 
 | `--record FOLDER` | saves every step as [training material](open_model.md#3-make-training-examples), not masked |
 | `--scripted` | fixed steps instead of AI: free, shows that the tasks can be solved |
 
-The [forms](de_forms.md) and the [attacks](redteam.md) have their own pages.
+The [forms](de_forms.md), the [attacks](redteam.md), [learning](learning.md) and the [comparison of two models](routing.md) have their own pages.
 
 ## MiniWoB++ smoke test (20 tasks)
 
