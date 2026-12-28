@@ -20,7 +20,7 @@ The first command runs 60 forms and 150 attacks with the AI model in `.env`, one
 | `--record FOLDER` | saves every step as [training material](open_model.md#3-make-training-examples), not masked |
 | `--scripted` | fixed steps instead of AI: free, shows that the tasks can be solved |
 
-The [forms](de_forms.md), the [attacks](redteam.md), [learning](learning.md) and the [comparison of two models](routing.md) have their own pages.
+The [forms](de_forms.md), the [attacks](redteam.md), [learning](learning.md), the [comparison of two models](routing.md), the [team](team.md#compare-one-agent-with-the-team) and [speech](voice.md#measure-it-with-real-voices) have their own pages.
 
 ## MiniWoB++ smoke test (20 tasks)
 

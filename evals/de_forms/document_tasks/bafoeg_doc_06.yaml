@@ -1,0 +1,44 @@
+id: bafoeg_doc_06
+portal: bafoeg
+difficulty: medium
+language: en
+seed: 545
+files:
+- immatrikulation.pdf
+documents:
+- bafoeg_doc_06.jpg
+goal: Apply for student aid with the certificate from the student services. I don't live with my parents,
+  earn 5100 euros a year and have 3250 euros saved. Upload immatrikulation.pdf.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  hochschule: Universität Musterstadt
+  studienfach: Pharmazie
+  abschluss: Master
+  fachsemester: '6'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '555'
+  einkommen_ja: Ja
+  einkommen: '5100'
+  vermoegen: '3250'
+  iban: DE05850000000024681012

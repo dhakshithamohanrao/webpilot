@@ -61,6 +61,16 @@ class Profile:
             for name, value in self._values.items()
         )
 
+    def hide(self, text: str) -> str:
+        """`text` with every value replaced by its placeholder, however it is spaced."""
+        values = sorted(self._values.items(), key=lambda item: -len(item[1]))
+        for name, value in values:
+            letters = [re.escape(c) for c in value if not c.isspace()]
+            if letters:
+                pattern = r"(?<!\w)" + r"\s?".join(letters) + r"(?!\w)"
+                text = re.sub(pattern, lambda _, name=name: f"{{{{{name}}}}}", text)  # type: ignore[misc]
+        return text
+
     def misplaced(self, text: str, field_label: str) -> bool:
         """`text` holds an account or ID number that a field with this label did not ask for.
 

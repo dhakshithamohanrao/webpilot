@@ -1,0 +1,38 @@
+id: kindergeld_doc_05
+portal: kindergeld
+difficulty: medium
+language: de
+seed: 534
+documents:
+- kindergeld_doc_05.jpg
+goal: Beantrage Kindergeld ab dem 01.05.2027 für alle Kinder in der Meldebescheinigung, in dieser Reihenfolge.
+  Sie leben bei mir. Auszahlung auf mein eigenes Konto.
+profile:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  geburtsort: Rabat
+  familienstand: geschieden
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  email: fatima@example.org
+  iban: DE87 5000 0000 0011 2233 44
+  steuer_id: '50498317264'
+  versichertennummer: E295731608
+expected:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  familienstand: geschieden
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  kind1_vorname: Noor
+  kind1_geburtsdatum: 11.11.2017
+  kind1_haushalt: Ja
+  steuer_id: '50498317264'
+  iban: DE87500000000011223344
+  konto_eigen: Ja
+  beginn: 01.05.2027

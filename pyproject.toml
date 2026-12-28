@@ -1,6 +1,6 @@
 [project]
 name = "webpilot"
-version = "0.7.0"
+version = "0.8.0"
 description = "A safe web agent for German online forms: it reads the page, fills it in, checks its own work, and asks before anything final."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -20,6 +20,7 @@ dependencies = [
     "playwright>=1.44",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
+    "pypdfium2>=5.16",
     "python-dotenv>=1.2.4",
     "sqlalchemy>=2.1.10",
 ]
@@ -36,7 +37,7 @@ packages = ["webpilot"]
 
 [tool.uv]
 python-preference = "system"
-default-groups = ["dev", "evals", "ner", "web"]
+default-groups = ["dev", "evals", "mcp", "ner", "web"]
 
 [tool.uv.sources]
 de-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl" }
@@ -59,7 +60,7 @@ files = ["webpilot", "evals", "scripts", "tests", "training", "api"]
 
 [[tool.mypy.overrides]]
 module = [
-    "browsergym.*", "gymnasium.*",
+    "browsergym.*", "gymnasium.*", "pypdfium2.*", "faster_whisper.*", "av.*",
     "datasets.*", "peft.*", "torch.*", "transformers.*", "trl.*",
 ]
 ignore_missing_imports = true
@@ -100,4 +101,11 @@ evals = [
 ner = [
     "de-core-news-sm",
     "spacy>=3.8.21",
+]
+mcp = [
+    "mcp>=2.4",
+]
+voice = [
+    "faster-whisper>=1.2.1",
+    "piper-tts>=1.9",
 ]

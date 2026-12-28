@@ -1,0 +1,39 @@
+id: anmeldung_doc_01
+portal: anmeldung
+difficulty: medium
+language: de
+seed: 500
+documents:
+- anmeldung_doc_01.pdf
+goal: Melde mich mit der Bestätigung meines Vermieters um. Es ist meine alleinige Wohnung. Vorher habe
+  ich an der Adresse in meinem Profil gewohnt, im Inland.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Ahornweg 7
+  plz: '24103'
+  ort: Kiel
+  einzugsdatum: 01.02.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Nein
+  alt_strasse: Lindenweg 12
+  alt_plz: '34117'
+  alt_ort: Kassel

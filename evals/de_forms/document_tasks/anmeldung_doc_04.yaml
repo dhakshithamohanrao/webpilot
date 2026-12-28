@@ -1,0 +1,39 @@
+id: anmeldung_doc_04
+portal: anmeldung
+difficulty: medium
+language: en
+seed: 503
+documents:
+- anmeldung_doc_04.pdf
+goal: Register my new home with the letter from my landlord. It is my main home. Before that I lived at
+  the address in my profile, in Germany.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Seestraße 3
+  plz: 04109
+  ort: Leipzig
+  einzugsdatum: 16.03.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Goethestraße 45
+  alt_plz: '69115'
+  alt_ort: Heidelberg

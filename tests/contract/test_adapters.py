@@ -27,6 +27,8 @@ from webpilot.models.frontier import FrontierModel
 from webpilot.models.gemini import GeminiModel
 from webpilot.models.open_vlm import OpenVLM
 from webpilot.perception.page_state import PageState
+from webpilot.team.documents import Page
+from webpilot.team.setup import crew_of
 
 RECORDED = json.loads(
     (Path(__file__).parents[1] / "fixtures" / "page_states.json").read_text(encoding="utf-8")
@@ -113,3 +115,28 @@ def test_the_real_model_answers_with_a_valid_action(case: dict[str, Any]) -> Non
     proposal, _ = choose_model().propose_action("Fill in the form.", page, blank, [], timeout_s=120)
     target = getattr(proposal.action, "element_id", None)
     assert target is None or page.element(target)
+
+
+@pytest.mark.parametrize("adapter", [claude, gemini, open_model])
+def test_every_model_can_plan_review_and_read(adapter: Callable[[str, Sent], VisionLLM]) -> None:
+    plan = {"done": ["Name"], "sub_goal": "Press Weiter.", "remaining": []}
+    review = {"problems": ["The IBAN is missing."], "ok": False}
+    fact = {"name": "Baujahr", "value": "2019", "quote": "Baujahr: 2019", "confidence": 0.9}
+    page = Page(text="Baujahr: 2019", picture=b"png")
+    asks: list[tuple[dict[str, Any], Callable[[Any], tuple[Any, Any]]]] = [
+        (plan, lambda model: model.make_plan("Frage", timeout_s=5)),
+        (review, lambda model: model.review("Frage", timeout_s=5)),
+        ({"facts": [fact]}, lambda model: model.read_page(page, timeout_s=5)),
+    ]
+    for answer, ask in asks:
+        sent: Sent = []
+        model = adapter(json.dumps(answer), sent)
+        crew: list[Any] = list(crew_of(model))
+        assert crew == [model] * 3
+        found, _ = ask(model)
+        assert found.model_dump() == answer
+        (request,) = sent
+        said = request.pop("said")
+        assert ("Frage" in said) or ("Baujahr: 2019" in said)
+        assert ("image" in said) is ("facts" in answer)  # no empty picture with a question
+        jsonschema.validate(answer, request)

@@ -48,6 +48,12 @@ class Row(BaseModel):
     steps: int
     decisions: int = 0
     """Steps that the model chose itself, without the parts of a skill."""
+    vetoes: int = 0
+    """Requests that the safety reviewer sent back."""
+    good_vetoes: int = 0
+    """Those in which a value really was wrong or missing."""
+    missed: int = 0
+    """Requests with a wrong or missing value that the reviewer let through."""
     split: Literal["", "train", "test"] = ""
     round: int = 0
     """Learning round. 0 is before anything was learned."""

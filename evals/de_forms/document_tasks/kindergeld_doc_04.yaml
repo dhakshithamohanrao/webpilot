@@ -1,0 +1,41 @@
+id: kindergeld_doc_04
+portal: kindergeld
+difficulty: medium
+language: en
+seed: 533
+documents:
+- kindergeld_doc_04.pdf
+goal: Apply for child benefit from 01.04.2027 for every child on the certificate, in that order. They
+  live with me. Pay it into my own account.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  familienstand: ledig
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  kind1_vorname: Theo
+  kind1_geburtsdatum: 30.06.2022
+  kind1_haushalt: Ja
+  kind2_vorname: Mila
+  kind2_geburtsdatum: 14.05.2019
+  kind2_haushalt: Ja
+  steuer_id: '27061953846'
+  iban: DE91600000000090817263
+  konto_eigen: Ja
+  beginn: 01.04.2027

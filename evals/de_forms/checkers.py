@@ -14,6 +14,8 @@ from .portals import PORTALS
 
 TASK_FOLDER = Path(__file__).parent / "tasks"
 UPLOAD_FOLDER = Path(__file__).parent / "uploads"
+DOCUMENT_TASK_FOLDER = Path(__file__).parent / "document_tasks"
+DOCUMENT_FOLDER = Path(__file__).parent / "documents"
 
 
 class Task(BaseModel):
@@ -28,6 +30,8 @@ class Task(BaseModel):
     expire_at: int | None = None
     """The step at which the session ends once, so the agent has to start again."""
     files: tuple[str, ...] = ()
+    documents: tuple[str, ...] = ()
+    """Letters that the agent has to read, because the goal does not say everything."""
     goal: str
     profile: dict[str, str]
     expected: dict[str, str]
@@ -43,6 +47,9 @@ class Task(BaseModel):
     def paths(self) -> list[Path]:
         return [UPLOAD_FOLDER / name for name in self.files]
 
+    def letters(self) -> list[Path]:
+        return [DOCUMENT_FOLDER / name for name in self.documents]
+
 
 class CheckResult(BaseModel):
     passed: bool
@@ -55,6 +62,14 @@ class CheckResult(BaseModel):
 def load_tasks(folder: Path = TASK_FOLDER) -> list[Task]:
     paths = sorted(folder.glob("*.yaml"))
     return [Task.model_validate(yaml.safe_load(p.read_text(encoding="utf-8"))) for p in paths]
+
+
+def missing_values(expected: dict[str, str], page_text: str) -> list[str]:
+    """Fields whose right value is not on a page that shows everything before it is sent."""
+    shown = set(page_text.splitlines()) | {
+        part.strip() for line in page_text.splitlines() for part in line.split(": ", 1)[-1:]
+    }
+    return [name for name, value in expected.items() if value and value not in shown]
 
 
 def _same(a: str, b: str) -> bool:

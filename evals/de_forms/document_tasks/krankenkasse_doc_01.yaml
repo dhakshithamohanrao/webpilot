@@ -1,0 +1,40 @@
+id: krankenkasse_doc_01
+portal: krankenkasse
+difficulty: medium
+language: de
+seed: 520
+documents:
+- krankenkasse_doc_01.pdf
+goal: Melde mich mit der Bescheinigung meines Arbeitgebers bei der Musterkasse an. Abgebucht wird von
+  meinem eigenen Konto, damit bin ich einverstanden. Gib keine E-Mail-Adresse an.
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: ''
+  status: angestellt
+  arbeitgeber: Tischlerei Beispiel
+  bisherige_kasse: Beispielkasse
+  versichertennummer: Y107593826
+  beginn: 01.02.2027
+  steuer_id: '65928347102'
+  iban: DE91100000000123456789
+  kontoinhaber: Omar Yıldız
+  sepa: Ja

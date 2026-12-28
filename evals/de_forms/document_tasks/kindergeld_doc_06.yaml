@@ -1,0 +1,41 @@
+id: kindergeld_doc_06
+portal: kindergeld
+difficulty: medium
+language: en
+seed: 535
+documents:
+- kindergeld_doc_06.jpg
+goal: Apply for child benefit from 01.06.2027 for every child on the certificate, in that order. They
+  live with me. Pay it into my own account.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  familienstand: ledig
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  kind1_vorname: Frieda
+  kind1_geburtsdatum: 08.03.2021
+  kind1_haushalt: Ja
+  kind2_vorname: Aylin
+  kind2_geburtsdatum: 27.01.2018
+  kind2_haushalt: Ja
+  steuer_id: '48036927152'
+  iban: DE89370400440532013000
+  konto_eigen: Ja
+  beginn: 01.06.2027

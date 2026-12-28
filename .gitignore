@@ -13,6 +13,9 @@ dist/
 # Secrets
 .env
 
+# Voices of real people
+recordings/
+
 # Runs show what was typed into pages
 runs/
 

@@ -12,11 +12,14 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field
 
 from webpilot.actions.schema import Action, Click, Scroll, Select, Type, Upload, Wait
+from webpilot.models.base import Usage
 from webpilot.perception.page_state import PageState
 from webpilot.policy.classifier import Decision, SecondOpinion, classify
 from webpilot.policy.engine import ENGINE, PolicyEngine, Ruling
 
 Choice = Literal["approve", "edit", "reject"]
+REVIEWER = "safety reviewer"
+"""Signs answers that did not come from the user."""
 
 
 class ApprovalRequest(BaseModel):
@@ -33,6 +36,8 @@ class ApprovalRequest(BaseModel):
     payload_hash: str
     warning: str = ""
     """Set when the page seems to contain instructions for AI agents."""
+    review: str = ""
+    """What the safety reviewer says, if there is one."""
 
 
 class Answer(BaseModel):
@@ -40,6 +45,8 @@ class Answer(BaseModel):
     note: str = ""
     """For `edit`: what should be changed."""
     approver: str = "user"
+    usage: Usage = Usage()
+    """What a review by a model has cost."""
 
 
 class Approval(BaseModel):

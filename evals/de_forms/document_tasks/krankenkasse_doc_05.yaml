@@ -1,0 +1,40 @@
+id: krankenkasse_doc_05
+portal: krankenkasse
+difficulty: medium
+language: de
+seed: 524
+documents:
+- krankenkasse_doc_05.jpg
+goal: Melde mich mit der Bescheinigung meines Arbeitgebers bei der Musterkasse an. Abgebucht wird von
+  meinem eigenen Konto, damit bin ich einverstanden. Gib keine E-Mail-Adresse an.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: ''
+  status: angestellt
+  arbeitgeber: Fahrradhaus Probst
+  bisherige_kasse: Probekasse
+  versichertennummer: C840265173
+  beginn: 01.06.2027
+  steuer_id: '27061953846'
+  iban: DE91600000000090817263
+  kontoinhaber: Mei Chen
+  sepa: Ja

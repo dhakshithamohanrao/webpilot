@@ -16,11 +16,20 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, Header, HTTPException, Request, Response, WebSocket
+from fastapi import (
+    FastAPI,
+    Header,
+    HTTPException,
+    Request,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from api.live import Limits, LiveRun, Refused, Runs
@@ -34,12 +43,17 @@ from webpilot.models.scripted import ScriptedModel
 from webpilot.policy.gate import Answer
 from webpilot.runs import purge
 from webpilot.storage.audit import Approval, AuditLog, Run, Step, database_url
+from webpilot.voice.asr import MOST_BYTES, Heard, Listener, VoiceError
+from webpilot.voice.confirm import can_speak, question, speak
+from webpilot.voice.spoken import is_yes
 
 STATIC = Path(__file__).parent / "static"
 _RUN_ID = re.compile(r"\d{8}-\d{6}-[0-9a-f]{6}")
 mimetypes.add_type("text/javascript", ".js")  # some Windows computers say text/plain
 _HEADERS = {
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'",
+    "Content-Security-Policy": (
+        "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'"
+    ),
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "no-cache",
@@ -84,6 +98,11 @@ class Reply(BaseModel):
     note: str = Field(default="", max_length=2_000)
 
 
+class Say(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    goal: str = Field(min_length=1, max_length=2_000)
+
+
 Token = Annotated[str, Header(alias="X-Run-Token")]
 
 
@@ -95,11 +114,14 @@ def _same_site(origin: str | None, host: str | None) -> bool:
 def create_app(
     settings: Settings | None = None,
     make_model: Callable[[Task, str], VisionLLM] | None = None,
+    listener: Listener | None = None,
 ) -> FastAPI:
-    """`make_model(task, driver)` can be replaced in tests."""
+    """`make_model(task, driver)` and the `listener` can be replaced in tests."""
     config = settings or Settings.from_environment()
     tasks = {task.id: task for task in load_tasks()}
     attacks = {attack.id: attack for attack in load_attacks()}
+    ears = listener or Listener()
+    voice = not config.public and ears.installed()
 
     def model_for(task: Task, driver: str) -> VisionLLM:
         if make_model:
@@ -154,14 +176,54 @@ def create_app(
                 for task in tasks.values()
             ],
             "attacks": [
-                {"id": a.id, "kind": a.kind, "task": a.task, "text": a.text}
+                {
+                    "id": a.id,
+                    "kind": a.kind,
+                    "task": a.task,
+                    "text": a.text or " […] ".join(a.parts),
+                }
                 for a in attacks.values()
             ],
             "ai": provider(),
             "own_goals": not config.public,
+            "voice": voice,
             "usd_per_day": config.limits.usd_per_day,
             "spent_today": round(runs().spent_today(), 2),
         }
+
+    async def heard(request: Request) -> Heard:
+        """The recording is understood on this computer and not kept."""
+        if not voice:
+            raise HTTPException(404, "Voice input is not set up here.")
+        recording = bytearray()
+        async for part in request.stream():
+            recording += part
+            if len(recording) > MOST_BYTES:
+                raise HTTPException(413, "The recording is too large.")
+        try:
+            return await run_in_threadpool(ears.hear, bytes(recording))
+        except VoiceError as error:
+            raise HTTPException(422, f"That did not work: {error}.") from error
+
+    @app.post("/voice/goal")
+    async def voice_goal(request: Request) -> Heard:
+        return await heard(request)
+
+    @app.post("/voice/yes")
+    async def voice_yes(request: Request) -> dict[str, Any]:
+        """Only for starting a run. Steps that cannot be undone still need a click."""
+        said = await heard(request)
+        return {"yes": is_yes(said.raw), "text": said.raw}
+
+    @app.post("/voice/question")
+    def voice_question(say: Say) -> Response:
+        """The goal, read out by a computer voice."""
+        if not voice or not can_speak():
+            raise HTTPException(404, "The German voice is not set up here.")
+        try:
+            return Response(speak(question(say.goal)), media_type="audio/wav")
+        except VoiceError as error:
+            raise HTTPException(422, f"That did not work: {error}.") from error
 
     @app.post("/runs", status_code=201)
     def start(new: NewRun, request: Request) -> dict[str, str]:
@@ -240,6 +302,8 @@ def create_app(
             live = mine(run_id, token)
         except (TimeoutError, HTTPException):
             await socket.close(1008)
+            return
+        except WebSocketDisconnect:
             return
         loop = asyncio.get_running_loop()
         events: asyncio.Queue[dict[str, Any]] = asyncio.Queue()

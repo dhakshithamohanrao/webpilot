@@ -1,0 +1,38 @@
+id: kfz_doc_01
+portal: kfz_quote
+difficulty: medium
+language: de
+seed: 510
+documents:
+- kfz_doc_01.pdf
+goal: Schließe bei der Musterschutz Versicherung ab dem 01.01.2027 einen Vertrag für mein Auto ab, mit
+  denselben Angaben wie in der Rechnung meiner alten Versicherung.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  hersteller: Volkswagen
+  modell: Polo
+  baujahr: '2014'
+  kilometer: '7000'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Vollkasko
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  beginn: 01.01.2027

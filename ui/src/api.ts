@@ -12,6 +12,7 @@ export type Options = {
   attacks: Attack[];
   ai: string | null;
   own_goals: boolean;
+  voice: boolean;
   usd_per_day: number;
   spent_today: number;
 };
@@ -104,6 +105,17 @@ const post = <T>(path: string, body: unknown, token?: string) =>
     headers: { "Content-Type": "application/json", ...(token && { "X-Run-Token": token }) },
     body: JSON.stringify(body),
   });
+
+export const hearGoal = (sound: Blob) =>
+  call<{ text: string; raw: string }>("/voice/goal", { method: "POST", body: sound });
+export const hearYes = (sound: Blob) =>
+  call<{ yes: boolean; text: string }>("/voice/yes", { method: "POST", body: sound });
+export async function readOut(goal: string): Promise<Blob | null> {
+  const headers = { "Content-Type": "application/json" };
+  const init = { method: "POST", headers, body: JSON.stringify({ goal }) };
+  const response = await fetch("/voice/question", init).catch(() => null);
+  return response?.ok ? response.blob() : null; // the text on the page is enough
+}
 
 export const getOptions = () => call<Options>("/options");
 export const getRuns = () => call<RunRow[]>("/runs");

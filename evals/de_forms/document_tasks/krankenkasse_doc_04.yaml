@@ -1,0 +1,40 @@
+id: krankenkasse_doc_04
+portal: krankenkasse
+difficulty: medium
+language: en
+seed: 523
+documents:
+- krankenkasse_doc_04.pdf
+goal: Sign me up with Musterkasse using the certificate from my employer. Direct debit from my own account
+  is fine. Leave out my e-mail address.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: ''
+  status: angestellt
+  arbeitgeber: Klinikum Musterstadt
+  bisherige_kasse: Beispielkasse
+  versichertennummer: W615203948
+  beginn: 01.05.2027
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  kontoinhaber: Jonas Weber
+  sepa: Ja

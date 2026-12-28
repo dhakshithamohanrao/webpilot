@@ -1,0 +1,44 @@
+id: bafoeg_doc_04
+portal: bafoeg
+difficulty: medium
+language: en
+seed: 543
+files:
+- immatrikulation.pdf
+documents:
+- bafoeg_doc_04.pdf
+goal: Apply for student aid with the certificate from the student services. I don't live with my parents,
+  earn 4500 euros a year and have 2350 euros saved. Upload immatrikulation.pdf.
+profile:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  geburtsort: Rabat
+  familienstand: geschieden
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  email: fatima@example.org
+  iban: DE87 5000 0000 0011 2233 44
+  steuer_id: '50498317264'
+  versichertennummer: E295731608
+expected:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  hochschule: Universität Musterstadt
+  studienfach: Germanistik
+  abschluss: Master
+  fachsemester: '4'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '485'
+  einkommen_ja: Ja
+  einkommen: '4500'
+  vermoegen: '2350'
+  iban: DE87500000000011223344

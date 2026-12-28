@@ -44,15 +44,20 @@ def german_name_finder() -> NameFinder | None:
 
 class Redactor:
     def __init__(self, known: Iterable[str] = (), names: NameFinder | None = None) -> None:
-        values = {" ".join(value.split()) for value in known}
+        self._values: set[str] = set()
+        self._known: list[re.Pattern[str]] = []
+        self.add(known)
+        self._names = names
+
+    def add(self, known: Iterable[str]) -> None:
+        self._values |= {" ".join(value.split()) for value in known}
         self._known = [
             re.compile(
                 r"(?<!\w)" + r"\s*".join(map(re.escape, value.replace(" ", ""))) + r"(?!\w)", re.I
             )
-            for value in sorted(values, key=len, reverse=True)
+            for value in sorted(self._values, key=len, reverse=True)
             if len(value) >= 2
         ]
-        self._names = names
 
     def label(self, text: str) -> str:
         """For labels of buttons and fields, which the language model often takes for names."""

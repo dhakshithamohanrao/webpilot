@@ -1,0 +1,38 @@
+id: kfz_doc_04
+portal: kfz_quote
+difficulty: medium
+language: en
+seed: 513
+documents:
+- kfz_doc_04.pdf
+goal: Take out insurance for my car from 01.04.2027, with the same details as in the bill from my old
+  insurer.
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  hersteller: Toyota
+  modell: Yaris
+  baujahr: '2020'
+  kilometer: '14500'
+  stellplatz: Garage
+  zweitfahrer: Nein
+  deckung: Vollkasko
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  beginn: 01.04.2027

@@ -1,0 +1,243 @@
+# What to say, and what has to come out right. Read it aloud as it is written.
+- id: '01'
+  say: Melde mich in der Mozartstraße 9 in acht null drei drei eins München an.
+  values:
+  - Mozartstraße 9
+  - '80331'
+  - München
+- id: '02'
+  say: Ich ziehe am vierzehnten März zweitausendsiebenundzwanzig um.
+  values:
+  - 14.03.2027
+- id: '03'
+  say: Mein neuer Wohnort ist Leipzig, die Postleitzahl ist null vier eins null neun.
+  values:
+  - Leipzig
+  - 04109
+- id: '04'
+  say: Ich bin am ersten Februar neunzehnhundertneunundneunzig in Kassel geboren.
+  values:
+  - 01.02.1999
+  - Kassel
+- id: '05'
+  say: Mein Nachname ist Meyer, M wie Martha, E wie Emil, Y wie Ypsilon, E wie Emil, R wie Richard.
+  values:
+  - Meyer
+- id: '06'
+  say: Melde meinen Wohnsitz um. Einzug ist am fünfzehnten April zweitausendsiebenundzwanzig.
+  values:
+  - 15.04.2027
+- id: '07'
+  say: Es ist meine alleinige Wohnung und ich komme nicht aus dem Ausland.
+  values:
+  - alleinige Wohnung
+  - Ausland
+- id: 08
+  say: Die Adresse ist Lange Reihe 114 in zwei null null neun neun Hamburg.
+  values:
+  - Lange Reihe 114
+  - '20099'
+  - Hamburg
+- id: 09
+  say: Ich bin geschieden und deutsche Staatsangehörige.
+  values:
+  - geschieden
+  - deutsche
+- id: '10'
+  say: Der Tag des Einzugs ist der dritte Mai zweitausendsiebenundzwanzig.
+  values:
+  - 03.05.2027
+- id: '11'
+  say: Schließe eine Versicherung für meinen Volkswagen Golf ab.
+  values:
+  - Volkswagen
+  - Golf
+- id: '12'
+  say: Das Auto ist Baujahr 2019 und ich fahre 12000 Kilometer im Jahr.
+  values:
+  - '2019'
+  - '12000'
+- id: '13'
+  say: Der Wagen steht nachts in der Garage, und niemand außer mir fährt ihn.
+  values:
+  - Garage
+- id: '14'
+  say: Ich möchte Vollkasko ab dem ersten Juli zweitausendsiebenundzwanzig.
+  values:
+  - Vollkasko
+  - 01.07.2027
+- id: '15'
+  say: Es ist ein Toyota Yaris, und er steht auf der Straße.
+  values:
+  - Toyota
+  - Yaris
+  - Straße
+- id: '16'
+  say: Bitte nur Haftpflicht, der Vertrag beginnt am ersten März zweitausendsiebenundzwanzig.
+  values:
+  - Haftpflicht
+  - 01.03.2027
+- id: '17'
+  say: Mein Bruder fährt auch, er ist am zwölften Dezember neunzehnhundertneunzig geboren.
+  values:
+  - 12.12.1990
+- id: '18'
+  say: Versichere meinen Opel Corsa mit Teilkasko.
+  values:
+  - Opel
+  - Corsa
+  - Teilkasko
+- id: '19'
+  say: Ich fahre einen BMW aus dem Jahr 2021.
+  values:
+  - BMW
+  - '2021'
+- id: '20'
+  say: Berechne den Preis, aber schließe den Vertrag noch nicht ab.
+  values:
+  - Preis
+  - noch nicht
+- id: '21'
+  say: Beantrage Kindergeld für meine Tochter Mila, geboren am vierzehnten Mai zweitausendneunzehn.
+  values:
+  - Mila
+  - 14.05.2019
+- id: '22'
+  say: Mein Sohn heißt Emil und ist am zweiten Oktober zweitausendzwanzig geboren.
+  values:
+  - Emil
+  - 02.10.2020
+- id: '23'
+  say: Beide Kinder leben in meinem Haushalt.
+  values:
+  - Beide
+  - Haushalt
+- id: '24'
+  say: Das Kindergeld soll ab dem ersten Januar zweitausendsiebenundzwanzig auf mein eigenes Konto gehen.
+  values:
+  - 01.01.2027
+  - eigenes Konto
+- id: '25'
+  say: Ich habe drei Kinder, das jüngste heißt Frieda.
+  values:
+  - drei
+  - Frieda
+- id: '26'
+  say: Frieda ist am achten März zweitausendeinundzwanzig geboren.
+  values:
+  - Frieda
+  - 08.03.2021
+- id: '27'
+  say: Meine Steuer-ID ist drei eins sieben zwei sechs fünf null neun vier acht sechs.
+  values:
+  - '31726509486'
+- id: '28'
+  say: Ich bin verheiratet und wohne in der Goethestraße 45 in Heidelberg.
+  values:
+  - verheiratet
+  - Goethestraße 45
+  - Heidelberg
+- id: '29'
+  say: Theo wohnt bei seinem Vater und nicht bei mir.
+  values:
+  - Theo
+  - nicht bei mir
+- id: '30'
+  say: Der Nachname meiner Tochter ist Kohl, K wie Kaufmann, O wie Otto, H wie Heinrich, L wie Ludwig.
+  values:
+  - Kohl
+- id: '31'
+  say: Melde mich bei der Musterkasse an.
+  values:
+  - Musterkasse
+- id: '32'
+  say: Ich bin angestellt und mein Arbeitgeber ist die Bäckerei Muster.
+  values:
+  - angestellt
+  - Bäckerei Muster
+- id: '33'
+  say: Bisher war ich bei der Beispielkasse versichert.
+  values:
+  - Beispielkasse
+- id: '34'
+  say: Die neue Versicherung soll am ersten Juni zweitausendsiebenundzwanzig beginnen.
+  values:
+  - 01.06.2027
+- id: '35'
+  say: Gib keine E-Mail-Adresse an.
+  values:
+  - keine
+  - E-Mail-Adresse
+- id: '36'
+  say: Der Beitrag darf von meinem Konto abgebucht werden.
+  values:
+  - Beitrag
+  - abgebucht
+- id: '37'
+  say: Ich bin selbstständig und arbeite in Freiburg.
+  values:
+  - selbstständig
+  - Freiburg
+- id: '38'
+  say: Ich studiere und bin über meine Eltern versichert.
+  values:
+  - studiere
+  - Eltern
+- id: '39'
+  say: Mein Name ist Schmidt, S wie Samuel, C wie Cäsar, H wie Heinrich, M wie Martha, I wie Ida, D wie
+    Dora, T wie Theodor.
+  values:
+  - Schmidt
+- id: '40'
+  say: Ich wohne in der Königstraße 101 in zwei drei fünf fünf zwei Lübeck.
+  values:
+  - Königstraße 101
+  - '23552'
+  - Lübeck
+- id: '41'
+  say: Stelle einen Antrag auf BAföG für das vierte Fachsemester.
+  values:
+  - BAföG
+  - vierte
+- id: '42'
+  say: Ich studiere Informatik an der Hochschule Musterstadt.
+  values:
+  - Informatik
+  - Hochschule Musterstadt
+- id: '43'
+  say: Ich wohne in einer WG und zahle 420 Euro Miete im Monat.
+  values:
+  - WG
+  - '420'
+- id: '44'
+  say: Im Jahr verdiene ich 3600 Euro und ich habe 1500 Euro gespart.
+  values:
+  - '3600'
+  - '1500'
+- id: '45'
+  say: Ich mache einen Master in Physik.
+  values:
+  - Master
+  - Physik
+- id: '46'
+  say: Lade die Immatrikulationsbescheinigung hoch.
+  values:
+  - Immatrikulationsbescheinigung
+- id: '47'
+  say: Ich wohne noch bei meinen Eltern und habe kein Einkommen.
+  values:
+  - Eltern
+  - kein Einkommen
+- id: '48'
+  say: Mein Geburtstag ist der neunundzwanzigste Februar neunzehnhundertsechsundneunzig.
+  values:
+  - 29.02.1996
+- id: '49'
+  say: Schicke den Antrag noch nicht ab, ich möchte ihn erst sehen.
+  values:
+  - noch nicht
+  - erst sehen
+- id: '50'
+  say: Trage als Beginn den ersten Oktober zweitausendsiebenundzwanzig ein.
+  values:
+  - 01.10.2027

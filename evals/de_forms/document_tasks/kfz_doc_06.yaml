@@ -1,0 +1,38 @@
+id: kfz_doc_06
+portal: kfz_quote
+difficulty: medium
+language: en
+seed: 515
+documents:
+- kfz_doc_06.jpg
+goal: Take out insurance for my car from 01.06.2027, with the same details as in the bill from my old
+  insurer.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  hersteller: BMW
+  modell: 3er
+  baujahr: '2024'
+  kilometer: '19500'
+  stellplatz: Straße
+  zweitfahrer: Nein
+  deckung: Teilkasko
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  beginn: 01.06.2027

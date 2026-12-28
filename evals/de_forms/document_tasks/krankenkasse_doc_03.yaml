@@ -1,0 +1,40 @@
+id: krankenkasse_doc_03
+portal: krankenkasse
+difficulty: medium
+language: de
+seed: 522
+documents:
+- krankenkasse_doc_03.pdf
+goal: Melde mich mit der Bescheinigung meines Arbeitgebers bei der Musterkasse an. Abgebucht wird von
+  meinem eigenen Konto, damit bin ich einverstanden. Gib keine E-Mail-Adresse an.
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: ''
+  status: angestellt
+  arbeitgeber: Bäckerei Muster
+  bisherige_kasse: Kasse Nord
+  versichertennummer: G390284716
+  beginn: 01.04.2027
+  steuer_id: '31726509486'
+  iban: DE84200000000987654321
+  kontoinhaber: Sofie Marie Groß-Lüdenscheid
+  sepa: Ja

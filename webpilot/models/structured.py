@@ -15,6 +15,8 @@ from webpilot.agent.reflection import Reflection
 from webpilot.memory.experience import Experience
 from webpilot.models.base import ModelError, Proposal, Usage, Verdict
 from webpilot.perception.page_state import PageState
+from webpilot.team.agents import Plan, Review
+from webpilot.team.documents import Facts, Page
 
 Effort = Literal["low", "medium"]
 Sees = Literal["both", "image", "text"]
@@ -90,6 +92,18 @@ class StructuredModel(ABC):
         """Lessons from a finished run, not checked yet (see `Memory.learn`)."""
         text = wrap_untrusted(question)
         return self._ask(self.check_name, load("reflect"), text, b"", Reflection, "low", timeout_s)
+
+    def make_plan(self, question: str, *, timeout_s: float) -> tuple[Plan, Usage]:
+        return self._ask(self.name, load("plan"), question, b"", Plan, "medium", timeout_s)
+
+    def review(self, question: str, *, timeout_s: float) -> tuple[Review, Usage]:
+        return self._ask(
+            self.check_name, load("review"), question, b"", Review, "medium", timeout_s
+        )
+
+    def read_page(self, page: Page, *, timeout_s: float) -> tuple[Facts, Usage]:
+        text = wrap_untrusted(page.text or "(This page is a picture without text.)")
+        return self._ask(self.name, load("read"), text, page.picture, Facts, "medium", timeout_s)
 
     def _text(self, page: PageState) -> str:
         if self.sees != "image":

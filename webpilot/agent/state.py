@@ -11,6 +11,7 @@ from webpilot.actions.schema import Action
 from webpilot.agent.verifier import Check
 from webpilot.models.base import Route, Usage
 from webpilot.policy.classifier import Decision
+from webpilot.policy.gate import REVIEWER
 
 Status = Literal[
     "running",
@@ -70,7 +71,8 @@ class StepRecord(BaseModel):
         said = " ".join(f"{key}={value!r}" for key, value in details.items())
         line = " ".join(part for part in (f"{self.number}. {a.kind}", self.target, said) if part)
         line += f" -> {self.check.outcome}: {self.check.detail}"
-        return line + (f" | the user answered: {self.answer!r}" if self.answer is not None else "")
+        who = self.approver if self.approver == REVIEWER else "user"
+        return line + (f" | the {who} answered: {self.answer!r}" if self.answer is not None else "")
 
 
 class AgentState(BaseModel):

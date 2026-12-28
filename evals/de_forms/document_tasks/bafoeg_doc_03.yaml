@@ -1,0 +1,44 @@
+id: bafoeg_doc_03
+portal: bafoeg
+difficulty: medium
+language: de
+seed: 542
+files:
+- immatrikulation.pdf
+documents:
+- bafoeg_doc_03.pdf
+goal: Stelle den Antrag auf Förderung mit der Bescheinigung vom Studierendenwerk. Ich wohne nicht bei
+  meinen Eltern, verdiene 4200 Euro im Jahr und habe 1900 Euro gespart. Lade immatrikulation.pdf hoch.
+profile:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  geburtsort: Chengdu
+  familienstand: ledig
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  email: mei@example.org
+  iban: DE91 6000 0000 0090 8172 63
+  steuer_id: '27061953846'
+  versichertennummer: C840265173
+expected:
+  vorname: Mei
+  nachname: Chen
+  geburtsdatum: 17.01.1999
+  staatsangehoerigkeit: chinesisch
+  strasse: Parkstraße 27
+  plz: '70173'
+  ort: Stuttgart
+  hochschule: Hochschule Musterstadt
+  studienfach: Physik
+  abschluss: Bachelor
+  fachsemester: '3'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '450'
+  einkommen_ja: Ja
+  einkommen: '4200'
+  vermoegen: '1900'
+  iban: DE91600000000090817263

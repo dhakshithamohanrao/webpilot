@@ -1,0 +1,38 @@
+id: kfz_doc_02
+portal: kfz_quote
+difficulty: medium
+language: en
+seed: 511
+documents:
+- kfz_doc_02.pdf
+goal: Take out insurance for my car from 01.02.2027, with the same details as in the bill from my old
+  insurer.
+profile:
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  geburtsort: Izmir
+  familienstand: verheiratet
+  staatsangehoerigkeit: türkisch
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  email: omar@example.org
+  iban: DE91 1000 0000 0123 4567 89
+  steuer_id: '65928347102'
+  versichertennummer: Y107593826
+expected:
+  hersteller: BMW
+  modell: X1
+  baujahr: '2016'
+  kilometer: '9500'
+  stellplatz: Carport
+  zweitfahrer: Nein
+  deckung: Haftpflicht
+  vorname: Omar
+  nachname: Yıldız
+  geburtsdatum: 02.11.1988
+  strasse: Am Alten Markt 3a
+  plz: '50667'
+  ort: Köln
+  beginn: 01.02.2027

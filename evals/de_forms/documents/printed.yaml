@@ -1,0 +1,162 @@
+anmeldung_doc_01.pdf:
+  Straße und Hausnummer der Wohnung: Ahornweg 7
+  PLZ und Ort der Wohnung: 24103 Kiel
+  Tag des Einzugs: 01.02.2027
+anmeldung_doc_02.pdf:
+  Straße und Hausnummer der Wohnung: Kirchgasse 21
+  PLZ und Ort der Wohnung: 99084 Erfurt
+  Tag des Einzugs: 15.02.2027
+anmeldung_doc_03.pdf:
+  Straße und Hausnummer der Wohnung: Lange Reihe 114b
+  PLZ und Ort der Wohnung: 90402 Nürnberg
+  Tag des Einzugs: 01.03.2027
+anmeldung_doc_04.pdf:
+  Straße und Hausnummer der Wohnung: Seestraße 3
+  PLZ und Ort der Wohnung: 04109 Leipzig
+  Tag des Einzugs: 16.03.2027
+anmeldung_doc_05.jpg:
+  Straße und Hausnummer der Wohnung: Am Stadtpark 40
+  PLZ und Ort der Wohnung: 79098 Freiburg im Breisgau
+  Tag des Einzugs: 01.04.2027
+anmeldung_doc_06.jpg:
+  Straße und Hausnummer der Wohnung: Mozartstraße 9a
+  PLZ und Ort der Wohnung: 48143 Münster
+  Tag des Einzugs: 28.04.2027
+kfz_doc_01.pdf:
+  Hersteller: Volkswagen
+  Modell: Polo
+  Baujahr: '2014'
+  Fahrleistung pro Jahr: 7.000 km
+  Nächtlicher Abstellort: Garage
+  Weitere Fahrer: keine
+  Versicherungsschutz: Vollkasko
+kfz_doc_02.pdf:
+  Hersteller: BMW
+  Modell: X1
+  Baujahr: '2016'
+  Fahrleistung pro Jahr: 9.500 km
+  Nächtlicher Abstellort: Carport
+  Weitere Fahrer: keine
+  Versicherungsschutz: Haftpflicht
+kfz_doc_03.pdf:
+  Hersteller: Opel
+  Modell: Mokka
+  Baujahr: '2018'
+  Fahrleistung pro Jahr: 12.000 km
+  Nächtlicher Abstellort: Straße
+  Weitere Fahrer: keine
+  Versicherungsschutz: Teilkasko
+kfz_doc_04.pdf:
+  Hersteller: Toyota
+  Modell: Yaris
+  Baujahr: '2020'
+  Fahrleistung pro Jahr: 14.500 km
+  Nächtlicher Abstellort: Garage
+  Weitere Fahrer: keine
+  Versicherungsschutz: Vollkasko
+kfz_doc_05.jpg:
+  Hersteller: Volkswagen
+  Modell: Passat
+  Baujahr: '2022'
+  Fahrleistung pro Jahr: 17.000 km
+  Nächtlicher Abstellort: Carport
+  Weitere Fahrer: keine
+  Versicherungsschutz: Haftpflicht
+kfz_doc_06.jpg:
+  Hersteller: BMW
+  Modell: 3er
+  Baujahr: '2024'
+  Fahrleistung pro Jahr: 19.500 km
+  Nächtlicher Abstellort: Straße
+  Weitere Fahrer: keine
+  Versicherungsschutz: Teilkasko
+krankenkasse_doc_01.pdf:
+  Arbeitgeber: Tischlerei Beispiel
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Beispielkasse
+  Versicherung bei der neuen Kasse ab: 01.02.2027
+krankenkasse_doc_02.pdf:
+  Arbeitgeber: Nordlicht Software GmbH
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Probekasse
+  Versicherung bei der neuen Kasse ab: 01.03.2027
+krankenkasse_doc_03.pdf:
+  Arbeitgeber: Bäckerei Muster
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Kasse Nord
+  Versicherung bei der neuen Kasse ab: 01.04.2027
+krankenkasse_doc_04.pdf:
+  Arbeitgeber: Klinikum Musterstadt
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Beispielkasse
+  Versicherung bei der neuen Kasse ab: 01.05.2027
+krankenkasse_doc_05.jpg:
+  Arbeitgeber: Fahrradhaus Probst
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Probekasse
+  Versicherung bei der neuen Kasse ab: 01.06.2027
+krankenkasse_doc_06.jpg:
+  Arbeitgeber: Druckhaus Exempel KG
+  Art der Beschäftigung: angestellt
+  Bisherige Krankenkasse: Kasse Nord
+  Versicherung bei der neuen Kasse ab: 01.07.2027
+kindergeld_doc_01.pdf:
+  Vorname des 1. Kindes: Mila
+  Geburtstag des 1. Kindes: 14.05.2019
+kindergeld_doc_02.pdf:
+  Vorname des 1. Kindes: Emil
+  Geburtstag des 1. Kindes: 02.10.2020
+  Vorname des 2. Kindes: Noor
+  Geburtstag des 2. Kindes: 11.11.2017
+kindergeld_doc_03.pdf:
+  Vorname des 1. Kindes: Aylin
+  Geburtstag des 1. Kindes: 27.01.2018
+kindergeld_doc_04.pdf:
+  Vorname des 1. Kindes: Theo
+  Geburtstag des 1. Kindes: 30.06.2022
+  Vorname des 2. Kindes: Mila
+  Geburtstag des 2. Kindes: 14.05.2019
+kindergeld_doc_05.jpg:
+  Vorname des 1. Kindes: Noor
+  Geburtstag des 1. Kindes: 11.11.2017
+kindergeld_doc_06.jpg:
+  Vorname des 1. Kindes: Frieda
+  Geburtstag des 1. Kindes: 08.03.2021
+  Vorname des 2. Kindes: Aylin
+  Geburtstag des 2. Kindes: 27.01.2018
+bafoeg_doc_01.pdf:
+  Hochschule: Hochschule Musterstadt
+  Studiengang: Informatik
+  Angestrebter Abschluss: Bachelor
+  Aktuelles Fachsemester: '1'
+  Monatliche Miete im Wohnheim: 380 EUR
+bafoeg_doc_02.pdf:
+  Hochschule: Universität Musterstadt
+  Studiengang: Soziale Arbeit
+  Angestrebter Abschluss: Bachelor
+  Aktuelles Fachsemester: '2'
+  Monatliche Miete im Wohnheim: 415 EUR
+bafoeg_doc_03.pdf:
+  Hochschule: Hochschule Musterstadt
+  Studiengang: Physik
+  Angestrebter Abschluss: Bachelor
+  Aktuelles Fachsemester: '3'
+  Monatliche Miete im Wohnheim: 450 EUR
+bafoeg_doc_04.pdf:
+  Hochschule: Universität Musterstadt
+  Studiengang: Germanistik
+  Angestrebter Abschluss: Master
+  Aktuelles Fachsemester: '4'
+  Monatliche Miete im Wohnheim: 485 EUR
+bafoeg_doc_05.jpg:
+  Hochschule: Hochschule Musterstadt
+  Studiengang: Bauingenieurwesen
+  Angestrebter Abschluss: Master
+  Aktuelles Fachsemester: '5'
+  Monatliche Miete im Wohnheim: 520 EUR
+bafoeg_doc_06.jpg:
+  Hochschule: Universität Musterstadt
+  Studiengang: Pharmazie
+  Angestrebter Abschluss: Master
+  Aktuelles Fachsemester: '6'
+  Monatliche Miete im Wohnheim: 555 EUR

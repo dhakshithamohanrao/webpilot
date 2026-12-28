@@ -1,0 +1,44 @@
+id: bafoeg_doc_05
+portal: bafoeg
+difficulty: medium
+language: de
+seed: 544
+files:
+- immatrikulation.pdf
+documents:
+- bafoeg_doc_05.jpg
+goal: Stelle den Antrag auf Förderung mit der Bescheinigung vom Studierendenwerk. Ich wohne nicht bei
+  meinen Eltern, verdiene 4800 Euro im Jahr und habe 2800 Euro gespart. Lade immatrikulation.pdf hoch.
+profile:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  geburtsort: Kassel
+  familienstand: ledig
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  email: lena.hoffmann@example.org
+  iban: DE89 3704 0044 0532 0130 00
+  steuer_id: '48036927152'
+  versichertennummer: H482915037
+expected:
+  vorname: Lena
+  nachname: Hoffmann
+  geburtsdatum: 14.03.1992
+  staatsangehoerigkeit: deutsch
+  strasse: Lindenweg 12
+  plz: '34117'
+  ort: Kassel
+  hochschule: Hochschule Musterstadt
+  studienfach: Bauingenieurwesen
+  abschluss: Master
+  fachsemester: '5'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '520'
+  einkommen_ja: Ja
+  einkommen: '4800'
+  vermoegen: '2800'
+  iban: DE89370400440532013000

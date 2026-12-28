@@ -2,6 +2,21 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.8.0] - 2026-12-28
+
+### Added
+
+- A team of agents (`webpilot run --team`): a planner, the form filler, a document reader and a safety reviewer that can send a request back before you see it, but never approve one. Not run with an AI model yet.
+- Letters and certificates as PDF or picture (`--document FILE`). Unsure values are asked about, and orders in a letter make every step a question.
+- 30 form tasks that need a letter, 10 of them scans, and a comparison of one agent with the team.
+- `webpilot mcp`: other AI programs can use the browser, with the same rules and the same approval.
+- German speech for the goal, understood on your own computer, with a microphone button on the web page. Tried with a computer voice only.
+
+### Fixed
+
+- The list of attacks on the web page had no text for attacks that are split over several places.
+- Closing the page at the wrong moment no longer writes an error into the terminal.
+
 ## [0.7.0] - 2026-12-24
 
 ### Added

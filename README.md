@@ -64,6 +64,12 @@ uv run webpilot profile import my_data.json
 
 Put the key from the first command into `.env`. The JSON file is a flat list such as `{"vorname": "Sara", "iban": "DE..."}`; delete it after the import. `uv run webpilot purge` deletes runs older than 7 days.
 
+## Letters, a team, and your voice
+
+With `--document brief.pdf`, WebPilot takes values from a letter, also from a scan. With `--team`, a planner helps the form filler, and a safety reviewer checks each request before it reaches you ([how it works](docs/team.md)). Other AI programs can use the browser through `webpilot mcp`, under the same rules. You can also [say the goal in German](docs/voice.md); the recording stays on your computer. All of this is tested without an AI model only, so whether the team is better than one agent is not known yet.
+
+![The goal was spoken, and WebPilot shows what it understood](docs/images/p9/voice.png)
+
 ## How it sees the page
 
 ![A form with a number drawn on every field and button](docs/images/p1/set_of_marks.png)
@@ -108,7 +114,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -125,6 +131,9 @@ The web page is in `ui/` (React). After a change, run `npm ci` and `npm run buil
 - [ ] First learning curve with an AI model
 - [x] Safety rules in one file, a safety case, and a router between a small and a large model
 - [ ] First cost comparison with two AI models
+- [x] Planner, document reader and safety reviewer, tools for other AI programs, German speech
+- [ ] First comparison of the team with one agent
+- [ ] Speech test with real voices
 - [ ] Hosted demo ([files are ready](infra/aws/README.md), nothing is online)
 
 ## License

@@ -93,3 +93,7 @@ code { margin-left: 0.4rem; padding: 0 0.3rem; background: var(--page); border-r
   .run { grid-template-columns: minmax(0, 1fr); }
   .history { display: block; overflow-x: auto; }
 }
+.voice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.voice p, .voice small { flex-basis: 100%; margin: 0; }
+.voice p:empty { display: none; }
+.voice .recording { color: var(--bad); border-color: var(--bad); }

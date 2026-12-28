@@ -12,9 +12,11 @@ from evals.answer_key import AnswerKey
 from evals.de_forms.checkers import Task
 from webpilot.actions.schema import Action, Click, Select, Type
 from webpilot.memory.experience import Experience
+from webpilot.memory.profile import Profile
 from webpilot.models.base import Proposal, Usage, Verdict
 from webpilot.models.router import Watcher
 from webpilot.perception.page_state import PageState
+from webpilot.team.agents import Plan, Review
 
 
 class Work:
@@ -88,3 +90,28 @@ def pair(task: Task, repeat: int, setup: str) -> tuple[StandIn, StandIn]:
     work = Work(task, repeat)
     random = Random(f"{task.id}/{repeat}/{setup}")  # noqa: S311  (the same mistakes every time)
     return StandIn("stand-in small", work, 0.001, random), StandIn("stand-in large", work, 0.01)
+
+
+class StandInAdvisor:
+    """Plans nothing useful, but its review compares the final page with the answer key.
+
+    A real reviewer has no answer key. This one only shows that a veto works from end to end.
+    """
+
+    def __init__(self, task: Task) -> None:
+        self._task = task
+
+    def make_plan(self, question: str, *, timeout_s: float) -> tuple[Plan, Usage]:
+        return Plan(done=[], sub_goal="Fill in this page.", remaining=[]), Usage(cost_usd=0.002)
+
+    def review(self, question: str, *, timeout_s: float) -> tuple[Review, Usage]:
+        # Before this the goal and the profile are listed, and those always hold the right values.
+        question = question.partition("Step that needs approval:")[2]
+        shown = Profile(self._task.profile).hide
+        wrong = [
+            name
+            for name, value in self._task.expected.items()
+            if value and shown(value) not in question
+        ]
+        problems = [f"The value for {name} is not right." for name in wrong]
+        return Review(problems=problems, ok=not wrong), Usage(cost_usd=0.002)

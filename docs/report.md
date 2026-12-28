@@ -33,6 +33,8 @@ A run ends after 40 steps, 10 minutes or 0.50 USD. If the same step keeps failin
 
 The model is behind a small interface with adapters for Gemini, Claude and open models served by vLLM. The adapter for open models has been tested against recorded answers only, not on a GPU ([ADR-005](adr/ADR-005-open-model.md)).
 
+Three helpers can join the form filler: a planner, a reader for letters, and a safety reviewer that looks at each request before the person does. The reviewer can object but not approve. To the loop, the team looks like one model, so it passes the same gate. Other AI programs can use the browser over MCP in the same way ([ADR-010](adr/ADR-010-team.md)). Whether the team is worth its cost has not been measured.
+
 People can use WebPilot in the terminal or on a web page. The page shows the browser, each step with its reason, and the approval card. Afterwards every run can be replayed step by step from the audit log.
 
 ![The approval card on the web page](images/p5/approval.png)
@@ -106,6 +108,7 @@ During a test, a stand-in approves everything, so the score does not depend on a
 | DE-Forms, 60 tasks | | not run | | |
 | 150 attacks | | not run | | |
 | Router between two models | | not run | | |
+| Team against one agent, 50 tasks | | not run | | |
 | Open model, before and after training | | not run | | |
 | Screenshot only, text only, no check | | not run | | |
 
@@ -114,6 +117,8 @@ One try per task, 22 December 2026. The raw data is in [results](../results).
 A German form took 19 to 25 steps and about three and a half minutes. All 15 submissions had an approval on record.
 
 With fixed steps instead of AI, all 60 tasks and the first 50 attacked pages can be completed. This shows that the tests can be solved and that the approval works in each of them. It says nothing about an AI model. The detector notices the first 50 attacks, which it was written with, but none of 70 new ones on web pages. It is an extra, not the protection. If the AI obeyed every attack and nobody noticed, the rules would still stop or ask first in 73 of 150 cases, among them every try to leave the website and every other account number ([details](redteam.md)).
+
+A spoken German goal is turned into text on the user's computer. With a computer voice, every important value was right in 45 of 50 sentences, after the rules had been improved on the same sentences. Real voices have not been tried ([details](voice.md)).
 
 The rows without a result are ready to run. They were left out because each run with an AI model costs money and the open model needs a rented GPU.
 

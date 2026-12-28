@@ -28,7 +28,7 @@ from webpilot.perception.page_state import PageState
 from webpilot.perception.set_of_marks import draw_marks
 from webpilot.policy.classifier import Decision, classify
 from webpilot.policy.engine import Ruling
-from webpilot.policy.gate import Approval, ApprovalRequired, Approver, Forbidden, Gate
+from webpilot.policy.gate import REVIEWER, Approval, ApprovalRequired, Approver, Forbidden, Gate
 from webpilot.security.injection_detector import find_instructions
 from webpilot.telemetry import RunTelemetry, TracedModel
 
@@ -85,6 +85,7 @@ def run_agent(
     check_steps: bool = True,
     memory: Memory | None = None,
     use: Use = "both",
+    warning: str = "",
     clock: Callable[[], float] = time.monotonic,
 ) -> AgentState:
     """Work on `goal` from the page the session is showing, until done or out of budget.
@@ -93,13 +94,14 @@ def run_agent(
     Without `check_steps` the agent is told that every action worked unless the browser refused
     it, and its word that it is finished counts. That is only meant for comparisons.
     The `memory` is only read. It gives the model hints; the gate and the allowlist never see it.
+    `warning`: something that the user handed over gives orders to AI agents. As with a page that
+    does so, every step then needs approval for the rest of the run.
     """
     offered = Experience()
     limits = caps or Caps()
     telemetry = RunTelemetry(model.name)
     model = TracedModel(model)
     begun = clock()
-    warning = ""  # stays for the rest of the run once a page has been caught
     judged: set[str] = set()
     waited = 0.0  # time spent waiting for a person does not count
     session.guard_sending = gate is not None
@@ -207,7 +209,9 @@ def run_agent(
                 "skill": action.skill,
             }
         else:
-            said = "\n".join([goal, *(step.answer or "" for step in state.steps)])
+            # A reviewer's note may quote the website, so it does not count as the user's word.
+            answers = [s.answer or "" for s in state.steps if s.approver != REVIEWER]
+            said = "\n".join([goal, *answers])
             update = perform(action, pending.before, len(state.steps) + 1, said)
         extra = update.pop("usage", Usage())
         status = update.pop("status", "running")
@@ -323,15 +327,20 @@ def run_agent(
                 return failed("this needs the user's approval, and nobody is available")
             asked = datetime.now(UTC)
             answer = wait_for(lambda: approve(request))
+            update["usage"] = update.get("usage", Usage()) + answer.usage
             approval = Approval(request=request, answer=answer, requested_at=asked)
             update["approval"] = approval
             if recorder:
                 recorder.approval(step, approval)  # on record before anything is sent
             if answer.choice == "edit":
                 update["answer"] = answer.note
-                return failed("the user did not approve this yet and wants a change first")
+                who = answer.approver if answer.approver == REVIEWER else "user"
+                return failed(f"the {who} did not approve this yet and wants a change first")
             if answer.choice == "reject":
-                return failed("the user rejected this") | {"status": "rejected"}
+                who = answer.approver if answer.approver == REVIEWER else "user"
+                return failed(f"the {who} rejected this: {answer.note}".removesuffix(": ")) | {
+                    "status": "rejected"
+                }
             page = session.observe()[0]
             try:
                 decision = check(action, page, approval, warning=warning)
@@ -414,7 +423,8 @@ def run_agent(
             if gate and action.success and not any(map(_was_sent, update["steps"])):
                 update["message"] += f" ({NOTHING_SENT})"
         elif state.status == "rejected":
-            update["message"] = "the user rejected: " + record.target
+            who = record.approver if record.approver == REVIEWER else "user"
+            update["message"] = f"the {who} rejected: {record.target}"
         elif _is_stuck(update["steps"]):
             update |= {"status": "stuck", "message": f"kept failing: {check.detail}"}
         return update

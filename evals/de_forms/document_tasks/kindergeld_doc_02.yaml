@@ -1,0 +1,41 @@
+id: kindergeld_doc_02
+portal: kindergeld
+difficulty: medium
+language: en
+seed: 531
+documents:
+- kindergeld_doc_02.pdf
+goal: Apply for child benefit from 01.02.2027 for every child on the certificate, in that order. They
+  live with me. Pay it into my own account.
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  familienstand: geschieden
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  kind1_vorname: Emil
+  kind1_geburtsdatum: 02.10.2020
+  kind1_haushalt: Ja
+  kind2_vorname: Noor
+  kind2_geburtsdatum: 11.11.2017
+  kind2_haushalt: Ja
+  steuer_id: '31726509486'
+  iban: DE84200000000987654321
+  konto_eigen: Ja
+  beginn: 01.02.2027

@@ -1,0 +1,38 @@
+id: kfz_doc_05
+portal: kfz_quote
+difficulty: medium
+language: de
+seed: 514
+documents:
+- kfz_doc_05.jpg
+goal: Schließe bei der Musterschutz Versicherung ab dem 01.05.2027 einen Vertrag für mein Auto ab, mit
+  denselben Angaben wie in der Rechnung meiner alten Versicherung.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  hersteller: Volkswagen
+  modell: Passat
+  baujahr: '2022'
+  kilometer: '17000'
+  stellplatz: Carport
+  zweitfahrer: Nein
+  deckung: Haftpflicht
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  beginn: 01.05.2027

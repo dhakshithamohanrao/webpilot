@@ -1,0 +1,39 @@
+id: anmeldung_doc_02
+portal: anmeldung
+difficulty: medium
+language: en
+seed: 501
+documents:
+- anmeldung_doc_02.pdf
+goal: Register my new home with the letter from my landlord. It is my main home. Before that I lived at
+  the address in my profile, in Germany.
+profile:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Hafenstraße 7
+  plz: '01067'
+  ort: Dresden
+  email: piotr@example.org
+  iban: DE05 8500 0000 0024 6810 12
+  steuer_id: '72409183654'
+  versichertennummer: N561830294
+expected:
+  vorname: Piotr
+  nachname: Nowak
+  geburtsdatum: 21.07.1979
+  geburtsort: Poznań
+  familienstand: verwitwet
+  staatsangehoerigkeit: polnisch
+  strasse: Kirchgasse 21
+  plz: '99084'
+  ort: Erfurt
+  einzugsdatum: 15.02.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Hafenstraße 7
+  alt_plz: '01067'
+  alt_ort: Dresden

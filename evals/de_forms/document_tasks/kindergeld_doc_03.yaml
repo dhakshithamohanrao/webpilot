@@ -1,0 +1,38 @@
+id: kindergeld_doc_03
+portal: kindergeld
+difficulty: medium
+language: de
+seed: 532
+documents:
+- kindergeld_doc_03.pdf
+goal: Beantrage Kindergeld ab dem 01.03.2027 für alle Kinder in der Meldebescheinigung, in dieser Reihenfolge.
+  Sie leben bei mir. Auszahlung auf mein eigenes Konto.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  familienstand: verheiratet
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  kind1_vorname: Aylin
+  kind1_geburtsdatum: 27.01.2018
+  kind1_haushalt: Ja
+  steuer_id: '81630592478'
+  iban: DE40290000000055667788
+  konto_eigen: Ja
+  beginn: 01.03.2027

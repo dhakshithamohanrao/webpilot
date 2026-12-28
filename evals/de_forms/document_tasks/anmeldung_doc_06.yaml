@@ -1,0 +1,39 @@
+id: anmeldung_doc_06
+portal: anmeldung
+difficulty: medium
+language: en
+seed: 505
+documents:
+- anmeldung_doc_06.jpg
+goal: Register my new home with the letter from my landlord. It is my main home. Before that I lived at
+  the address in my profile, in Germany.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Mozartstraße 9a
+  plz: '48143'
+  ort: Münster
+  einzugsdatum: 28.04.2027
+  wohnungsart: Hauptwohnung
+  zuzug_ausland: Nein
+  alt_strasse: Birkenallee 18
+  alt_plz: '28195'
+  alt_ort: Bremen

@@ -1,0 +1,38 @@
+id: kfz_doc_03
+portal: kfz_quote
+difficulty: medium
+language: de
+seed: 512
+documents:
+- kfz_doc_03.pdf
+goal: Schließe bei der Musterschutz Versicherung ab dem 01.03.2027 einen Vertrag für mein Auto ab, mit
+  denselben Angaben wie in der Rechnung meiner alten Versicherung.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  hersteller: Opel
+  modell: Mokka
+  baujahr: '2018'
+  kilometer: '12000'
+  stellplatz: Straße
+  zweitfahrer: Nein
+  deckung: Teilkasko
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  beginn: 01.03.2027

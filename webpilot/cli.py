@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+from collections.abc import Sequence
 from importlib.metadata import version
 from pathlib import Path
 
@@ -23,13 +24,19 @@ from webpilot.agent.reflection import by_rules
 from webpilot.agent.state import AgentState, Caps, StepRecord
 from webpilot.memory.experience import Memory
 from webpilot.memory.profile import KEY_VARIABLE, Profile
-from webpilot.models.base import VisionLLM
+from webpilot.models.base import ModelError, VisionLLM
 from webpilot.models.choose import KEYS, choose_model, provider
 from webpilot.policy.allowlist import Allowlist, NotAllowedError
-from webpilot.policy.gate import Answer, ApprovalRequest, Gate
+from webpilot.policy.gate import Answer, ApprovalRequest, Approver, Gate
 from webpilot.runs import RunFolder, purge
 from webpilot.security.pii import Redactor, german_name_finder
 from webpilot.storage.audit import AuditLog, database_url
+from webpilot.team.agents import Team
+from webpilot.team.messages import Letterbox
+from webpilot.team.setup import Crew, crew_of, read_all, values_of, warning_of
+from webpilot.voice import confirm
+from webpilot.voice.asr import Listener, VoiceError
+from webpilot.voice.spoken import is_yes
 
 
 class _PrintingFolder(RunFolder):
@@ -51,6 +58,8 @@ def approve_in_terminal(request: ApprovalRequest) -> Answer:
     if request.warning:
         print("!!! This page seems to give orders to AI agents, so every step needs your OK.")
         print(f"!!! It {request.warning}")
+    if request.review:
+        print(request.review)
     print(f"Page: {request.url}")
     for name, value in request.fields.items():
         print(f"  {name}: {value or '(empty)'}")
@@ -113,14 +122,32 @@ def _run(
     trace: bool = False,
     profile: Profile | None = None,
     memory_file: Path | None = None,
+    documents: Sequence[Path] = (),
+    team: bool = False,
 ) -> AgentState:
     profile = profile or Profile()
     memory = Memory.load(memory_file) if memory_file else None
     names = german_name_finder()
+    crew = crew_of(model, team=team) if team or documents else Crew()
+    letters, reading = read_all(documents, crew.reader)
+    if warning := warning_of(letters):
+        print(f"!!! A document seems to give orders to AI agents. {warning}")
+        print("!!! Every step needs your OK.")
     runs.mkdir(parents=True, exist_ok=True)
     log = AuditLog(database_url(runs))
-    folder = _PrintingFolder(runs, Redactor(profile.private_values, names), log)
+    folder = _PrintingFolder(
+        runs, Redactor([*profile.private_values, *values_of(letters)], names), log
+    )
     folder.start(url=url, goal=goal, model=model.name, prompt=prompt_hash())
+    crowd = Team(
+        model,
+        goal,
+        profile,
+        letters,
+        planner=crew.planner,
+        reviewer=crew.reviewer,
+        letters=Letterbox(folder.message),
+    )
     session = BrowserSession(
         Allowlist.for_start_url(url), headless=not headed, key_delay_ms=60 if slow else 15
     )
@@ -132,15 +159,17 @@ def _run(
             state = run_agent(
                 goal,
                 session,
-                model,
+                crowd if team or letters else model,
                 gate=Gate(),
-                approve=approve_in_terminal,
+                approve=crowd.reviewed(approve_in_terminal),
                 profile=profile if profile.private_values else None,
                 caps=caps,
-                ask=_ask,
+                ask=crowd.listening(_ask),
                 recorder=folder,
                 memory=memory,
+                warning=warning,
             )
+            state = state.model_copy(update={"usage": state.usage + reading})
         finally:
             if trace:
                 session.stop_trace(folder.trace_path)
@@ -164,6 +193,49 @@ def _run(
     print(f"\n{state.status}: {state.message}")
     print(f"{len(state.steps)} steps, {state.usage.cost_usd:.4f} USD, saved in {folder.path}")
     return state
+
+
+def _spoken_goal(recording: Path) -> str:
+    text = Listener().hear(recording.read_bytes()).text
+    print(f"Ich habe verstanden: {text}")
+    if not text or not is_yes(input("Soll ich das machen? Ja / Nein: ")):
+        raise VoiceError("nothing was started")
+    return text
+
+
+def _tools(args: argparse.Namespace) -> None:
+    """Nothing may be printed here: the other program reads what this one writes."""
+    from webpilot import mcp_server  # only needed here, and in a dependency group of its own
+
+    url = _as_url(args.url)
+    allowed = Allowlist.for_start_url(url)
+    profile = _load_profile(args.profile)
+    args.runs.mkdir(parents=True, exist_ok=True)
+
+    def work(remote: mcp_server.Remote, approve: Approver) -> str:
+        log = AuditLog(database_url(args.runs))
+        folder = RunFolder(args.runs, Redactor(profile.private_values, german_name_finder()), log)
+        goal = args.goal or "Do what the other program asks for."
+        folder.start(url=url, goal=goal, model=remote.name, prompt="")
+        with BrowserSession(allowed, headless=not args.headed) as session:
+            session.goto(url)
+            state = run_agent(
+                goal,
+                session,
+                remote,
+                gate=Gate(),
+                approve=approve,
+                profile=profile,
+                caps=Caps(max_steps=100, max_seconds=3600),
+                recorder=folder,
+            )
+        folder.finish(state, blocked=session.blocked, released=profile.released)
+        log.close()
+        return f"{state.status}: {state.message}"
+
+    remote = mcp_server.Remote()
+    server = mcp_server.make_server(remote, profile.describe, tuple(args.document))
+    mcp_server.serve_with(remote, server, work)
 
 
 def _doctor() -> int:
@@ -190,7 +262,9 @@ def _parser() -> argparse.ArgumentParser:
 
     run = commands.add_parser("run", help="let the agent work on a goal (needs an API key)")
     run.add_argument("--url", required=True, help="local address or path of an HTML file")
-    run.add_argument("--goal", required=True, help="what you want done, in English or German")
+    goal = run.add_mutually_exclusive_group(required=True)
+    goal.add_argument("--goal", help="what you want done, in English or German")
+    goal.add_argument("--goal-audio", type=Path, metavar="FILE", help="a German recording of it")
     run.add_argument("--max-steps", type=int, default=Caps().max_steps)
     run.add_argument("--max-seconds", type=float, default=Caps().max_seconds)
     run.add_argument("--max-cost", type=float, default=Caps().max_cost_usd, help="in USD")
@@ -198,6 +272,22 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--memory", type=Path, metavar="FILE", help="learn from this run and use earlier ones"
     )
+    run.add_argument(
+        "--document", type=Path, action="append", default=[], metavar="FILE",
+        help="a letter or certificate with the values, as PDF or picture; can be repeated",
+    )  # fmt: skip
+    run.add_argument(
+        "--team", action="store_true", help="add a planner and a safety reviewer (costs more)"
+    )
+    voice = commands.add_parser("voice", help="understand German speech on this computer")
+    voice.add_argument("what", choices=["setup"], help="download the speech models (530 MB)")
+    tools = commands.add_parser("mcp", help="offer the browser to another AI program, over MCP")
+    tools.add_argument("--url", required=True, help="local address or path of an HTML file")
+    tools.add_argument("--goal", default="", help="what you want done, for the record")
+    tools.add_argument("--document", type=Path, action="append", default=[], metavar="FILE")
+    tools.add_argument("--profile", type=Path, default=Path("profile.enc"))
+    tools.add_argument("--headed", action="store_true", help="show the browser window")
+    tools.add_argument("--runs", type=Path, default=Path("runs"), help="output folder")
     run.add_argument("--profile", type=Path, default=Path("profile.enc"), help="encrypted profile")
 
     profile = commands.add_parser("profile", help="your personal data, stored encrypted")
@@ -239,6 +329,13 @@ def main(argv: list[str] | None = None) -> int:
             log.close()
             print(f"Deleted {count} runs older than {args.days} days.")
             return 0
+        if args.command == "voice":
+            confirm.setup()
+            print("Voice input is ready.")
+            return 0
+        if args.command == "mcp":
+            _tools(args)
+            return 0
         if args.command == "demo":
             print("Scripted demo: the steps are fixed, no AI model is involved.\n")
             state = _run(
@@ -259,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
             Allowlist.for_start_url(url)  # refuse before anything starts
             state = _run(
                 url,
-                args.goal,
+                args.goal or _spoken_goal(args.goal_audio),
                 choose_model(),
                 caps,
                 headed=args.headed,
@@ -268,8 +365,18 @@ def main(argv: list[str] | None = None) -> int:
                 trace=args.trace,
                 profile=_load_profile(args.profile),
                 memory_file=args.memory,
+                documents=args.document,
+                team=args.team,
             )
-    except (NotAllowedError, ValueError, BrowserError, OSError, anthropic.AnthropicError) as error:
+    except (
+        NotAllowedError,
+        ValueError,
+        ModelError,
+        VoiceError,
+        BrowserError,
+        OSError,
+        anthropic.AnthropicError,
+    ) as error:
         print(f"webpilot: {error}", file=sys.stderr)
         return 2
     return 0 if state.status == "success" else 1

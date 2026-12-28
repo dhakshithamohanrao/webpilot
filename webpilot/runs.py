@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import secrets
 import shutil
+from collections.abc import Iterable
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -34,6 +36,10 @@ class RunFolder:
         self._redactor = redactor or Redactor()
         self._log = log
         self.about: dict[str, Any] = {}
+
+    def mask(self, values: Iterable[str]) -> None:
+        """Also hide these from now on."""
+        self._redactor.add(values)
 
     @property
     def id(self) -> str:
@@ -73,6 +79,15 @@ class RunFolder:
             image.save(buffer, "PNG")
             png = buffer.getvalue()
         (self.path / _picture(step)).write_bytes(png)
+
+    def message(self, entry: dict[str, Any]) -> None:
+        """Letters between the agents of a team."""
+        entry = deepcopy(entry)
+        message = entry.get("message") or entry["statusUpdate"]["status"]["message"]
+        for part in message["parts"]:  # the media type is no text and has to stay valid
+            part.update(self._redactor.data({k: part[k] for k in ("text", "data") if k in part}))
+        with (self.path / "messages.jsonl").open("a", encoding="utf-8") as file:
+            file.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     def approval(self, step: int, approval: Approval) -> None:
         if not self._log:

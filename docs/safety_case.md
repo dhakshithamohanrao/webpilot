@@ -1,6 +1,6 @@
 # Safety case
 
-What could go wrong, which rule stands against it, which test shows that the rule works, and what risk is left. It covers version 0.7.0 on practice websites on the user's own computer. It is not a certificate, and nobody outside the project has reviewed it.
+What could go wrong, which rule stands against it, which test shows that the rule works, and what risk is left. It covers version 0.8.0 on practice websites on the user's own computer. It is not a certificate, and nobody outside the project has reviewed it.
 
 **The claim:** WebPilot sends nothing and changes nothing that cannot be undone unless the user has seen exactly that step and said yes. This does not depend on the AI model being right or on a trick being noticed.
 
@@ -22,6 +22,10 @@ What could go wrong, which rule stands against it, which test shows that the rul
 | 12 | The small model makes a mistake on an important step | The [router](routing.md) gives steps that cannot be undone, the claim to be finished and all checks to the large model | `test_an_irreversible_step_always_comes_from_the_large_model` | A wrong value in an ordinary field, until a check or the user sees it |
 | 13 | Private data ends up in logs | Masking before saving | `test_privacy.py` | Unusual names, see [SAFETY.md](../SAFETY.md) |
 | 14 | A run does not end or costs too much | Limits for steps, time and money | `test_agent.py` | At most 0.50 USD per run by default, plus the step in progress |
+| 15 | A letter gives orders or contains another account number | Rules 5 and 7 also apply to letters | `test_team.py` | Orders in a scan that the AI does not write down |
+| 16 | The safety reviewer is wrong | It can only object. The user is still asked | `test_a_veto_never_reaches_the_user_and_the_third_one_ends_the_run` | A right form that is not sent. "Nothing found" may make the user less careful |
+| 17 | Another AI program works around the approval | Its tools are steps of the same loop, and no tool takes a yes | `test_mcp_tools.py` | It shows the question itself and could answer in the user's name |
+| 18 | A goal is misheard | Shown and read out first, only a clear "Ja" starts | `test_only_a_clear_yes_counts` | A user who does not look |
 
 ## What this does not show
 

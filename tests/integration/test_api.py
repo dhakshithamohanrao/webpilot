@@ -18,6 +18,8 @@ from webpilot.actions.schema import AskHuman
 from webpilot.agent.state import AgentState, Caps
 from webpilot.models.base import Usage, VisionLLM
 from webpilot.models.scripted import ScriptedModel
+from webpilot.voice.asr import MOST_BYTES, Heard, Listener, VoiceError
+from webpilot.voice.spoken import tidy
 
 Events = list[dict[str, Any]]
 
@@ -192,3 +194,37 @@ def test_a_crash_is_reported_and_counted(tmp_path: Path, monkeypatch: pytest.Mon
         assert "boom" not in done["message"]
         assert api.get("/options").json()["spent_today"] >= Caps().max_cost_usd
         assert api.get(f"/runs/{run['id']}").json()["status"] == "crashed"
+
+
+class FakeListener(Listener):
+    def installed(self) -> bool:
+        return True
+
+    def hear(self, recording: bytes) -> Heard:
+        if recording == b"noise":
+            raise VoiceError("this is not a recording that can be read")
+        text = recording.decode()
+        return Heard(text=tidy(text), raw=text)
+
+
+def test_a_goal_can_be_spoken(tmp_path: Path) -> None:
+    config = Settings(runs=tmp_path / "runs")
+    app = create_app(config, fake, FakeListener())
+    with TestClient(app, base_url="http://localhost") as api:
+        assert api.get("/options").json()["voice"] is True
+        goal = api.post("/voice/goal", content="am ersten Mai").json()
+        assert goal == {"text": "am 01.05.", "raw": "am ersten Mai"}
+        assert api.post("/voice/yes", content="Ja, bitte.").json()["yes"] is True
+        assert api.post("/voice/yes", content="Ja, aber").json()["yes"] is False
+        assert api.post("/voice/goal", content=b"noise").status_code == 422
+        assert api.post("/voice/goal", content=bytes(MOST_BYTES + 1)).status_code == 413
+        other = {"Origin": "http://other.example"}
+        assert api.post("/voice/goal", content="x", headers=other).status_code == 403
+
+
+def test_no_voice_in_the_public_demo(tmp_path: Path) -> None:
+    app = create_app(Settings(runs=tmp_path / "runs", public=True), fake, FakeListener())
+    with TestClient(app, base_url="http://localhost") as api:
+        assert api.get("/options").json()["voice"] is False
+        assert api.post("/voice/goal", content="x").status_code == 404
+        assert api.post("/voice/question", json={"goal": "x"}).status_code == 404

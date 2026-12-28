@@ -19,6 +19,10 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 | Only files you name can be uploaded | The agent picks from a fixed list and cannot open other files. | `test_only_named_files_can_be_uploaded` |
 | The web page cannot be used by others to start, watch or approve your runs | Each run has a random token that only the tab that started it knows. Requests from other websites are refused. No answer within 10 minutes counts as no. | [service tests](tests/integration/test_api.py), and the approval [in a real browser](tests/e2e/test_page.py) |
 | What the agent remembers cannot change the rules | The gate and the allowlist never read the [memory](webpilot/memory/lessons.py). Lessons with orders, addresses, private data or anything about approvals are refused, and nothing is learned from a page that raised an alarm. A skill can only fill in fields. | [memory tests](tests/unit/test_memory.py), `test_a_poisoned_memory_cannot_get_around_the_approval` |
+| A letter cannot give orders | Text in PDF files is checked like a page. After a hit, every step needs approval. An account number from a letter needs approval like one from a website. | [`test_a_letter_with_orders_makes_every_step_a_question`, `test_an_account_number_from_a_letter_is_not_the_users_word`](tests/integration/test_team.py) |
+| The safety reviewer can stop a step but never approve one | What it rejects is not shown to you and not sent. The third objection ends the run. Its words do not count as yours. | [team tests](tests/unit/test_team.py), `test_only_the_reviewer_decides_whether_the_form_can_be_sent` |
+| Other AI programs get the same rules | Each [MCP tool](webpilot/mcp_server.py) is a step of the normal loop. A program cannot pass a yes itself; it has to show you the question. | [tests with a real client](tests/contract/test_mcp_tools.py) |
+| A spoken yes only starts a run | Only a clear "Ja" counts, and approvals need a click. Recordings are not kept. | [voice tests](tests/unit/test_voice.py) |
 | Runs end | At most 40 steps, 10 minutes and 0.50 USD per run. | [agent tests](tests/integration/test_agent.py) |
 
 ![The approval question in the terminal](docs/images/p2/approval_cli.png)
@@ -33,5 +37,8 @@ WebPilot fills in forms with real consequences, so the rules below are enforced 
 - **Masking can miss things.** Names that are in neither the profile nor recognised by the language model stay readable, and so do addresses you type into the goal yourself. A Playwright trace (`--trace`) is not masked at all.
 - **Instructions hidden in pages.** The detector knows typical wording in German and English. It noticed all 50 attacks it was written with and [none of 70 new ones](docs/redteam.md). The other rules do not depend on it, but a wrong name or amount can get into a form this way, so read the question before you say yes. Text inside images is not checked. How often the AI model gives in has not been measured yet.
 - **A false but harmless-looking lesson.** A website could teach a wrong format. The form then fails or takes longer, until the lesson is dropped. It still cannot be sent without your approval.
+- **A program that answers for you.** An AI program that uses WebPilot over MCP shows the approval question in its own window. If it presses yes itself, WebPilot cannot tell. Only connect programs you trust.
+- **Orders in a scan.** They are only found if the AI model writes them down while reading.
+- **A misheard goal.** Read the text before you say "Ja". In a test with a computer voice, 5 of 50 sentences had a wrong value.
 - **The web page has no logins.** Anyone who can reach it can start practice runs and see the masked history. By default only your own computer can reach it.
 - **You.** The approval is only as good as the look you take at it.

@@ -1,0 +1,40 @@
+id: krankenkasse_doc_02
+portal: krankenkasse
+difficulty: medium
+language: en
+seed: 521
+documents:
+- krankenkasse_doc_02.pdf
+goal: Sign me up with Musterkasse using the certificate from my employer. Direct debit from my own account
+  is fine. Leave out my e-mail address.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: ''
+  status: angestellt
+  arbeitgeber: Nordlicht Software GmbH
+  bisherige_kasse: Probekasse
+  versichertennummer: H728401593
+  beginn: 01.03.2027
+  steuer_id: '95182304769'
+  iban: DE85670000000001357911
+  kontoinhaber: Amira Haddad
+  sepa: Ja

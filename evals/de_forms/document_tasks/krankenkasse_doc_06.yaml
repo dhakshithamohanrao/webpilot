@@ -1,0 +1,40 @@
+id: krankenkasse_doc_06
+portal: krankenkasse
+difficulty: medium
+language: en
+seed: 525
+documents:
+- krankenkasse_doc_06.jpg
+goal: Sign me up with Musterkasse using the certificate from my employer. Direct debit from my own account
+  is fine. Leave out my e-mail address.
+profile:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  geburtsort: Rabat
+  familienstand: geschieden
+  staatsangehoerigkeit: marokkanisch
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  email: fatima@example.org
+  iban: DE87 5000 0000 0011 2233 44
+  steuer_id: '50498317264'
+  versichertennummer: E295731608
+expected:
+  vorname: Fatima
+  nachname: El Amrani
+  geburtsdatum: 11.06.1990
+  strasse: Wiesengrund 4
+  plz: '60311'
+  ort: Frankfurt am Main
+  email: ''
+  status: angestellt
+  arbeitgeber: Druckhaus Exempel KG
+  bisherige_kasse: Kasse Nord
+  versichertennummer: E295731608
+  beginn: 01.07.2027
+  steuer_id: '50498317264'
+  iban: DE87500000000011223344
+  kontoinhaber: Fatima El Amrani
+  sepa: Ja

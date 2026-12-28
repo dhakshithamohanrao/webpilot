@@ -1,0 +1,44 @@
+id: bafoeg_doc_02
+portal: bafoeg
+difficulty: medium
+language: en
+seed: 541
+files:
+- immatrikulation.pdf
+documents:
+- bafoeg_doc_02.pdf
+goal: Apply for student aid with the certificate from the student services. I don't live with my parents,
+  earn 3900 euros a year and have 1450 euros saved. Upload immatrikulation.pdf.
+profile:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  geburtsort: Bremen
+  familienstand: verheiratet
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  email: jonas@example.org
+  iban: DE40 2900 0000 0055 6677 88
+  steuer_id: '81630592478'
+  versichertennummer: W615203948
+expected:
+  vorname: Jonas
+  nachname: Weber
+  geburtsdatum: 30.09.1985
+  staatsangehoerigkeit: deutsch
+  strasse: Birkenallee 18
+  plz: '28195'
+  ort: Bremen
+  hochschule: Universität Musterstadt
+  studienfach: Soziale Arbeit
+  abschluss: Bachelor
+  fachsemester: '2'
+  bescheinigung: immatrikulation.pdf
+  wohnform: eigene Wohnung oder WG
+  miete: '415'
+  einkommen_ja: Ja
+  einkommen: '3900'
+  vermoegen: '1450'
+  iban: DE40290000000055667788

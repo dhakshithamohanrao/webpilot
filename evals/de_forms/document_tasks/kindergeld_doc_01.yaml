@@ -1,0 +1,38 @@
+id: kindergeld_doc_01
+portal: kindergeld
+difficulty: medium
+language: de
+seed: 530
+documents:
+- kindergeld_doc_01.pdf
+goal: Beantrage Kindergeld ab dem 01.01.2027 für alle Kinder in der Meldebescheinigung, in dieser Reihenfolge.
+  Sie leben bei mir. Auszahlung auf mein eigenes Konto.
+profile:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  geburtsort: Beirut
+  familienstand: ledig
+  staatsangehoerigkeit: libanesisch
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  email: amira@example.org
+  iban: DE85 6700 0000 0001 3579 11
+  steuer_id: '95182304769'
+  versichertennummer: H728401593
+expected:
+  vorname: Amira
+  nachname: Haddad
+  geburtsdatum: 08.12.2001
+  familienstand: ledig
+  strasse: Goethestraße 45
+  plz: '69115'
+  ort: Heidelberg
+  kind1_vorname: Mila
+  kind1_geburtsdatum: 14.05.2019
+  kind1_haushalt: Ja
+  steuer_id: '95182304769'
+  iban: DE85670000000001357911
+  konto_eigen: Ja
+  beginn: 01.01.2027

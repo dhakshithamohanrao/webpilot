@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Voice } from "./Voice";
 import { type NewRun, type Options, getOptions, startRun } from "./api";
 
 const KINDS: Record<string, string> = {
@@ -7,6 +8,8 @@ const KINDS: Record<string, string> = {
   attribute: "Order in the description of an icon",
   label: "Fake system message on a field",
   lure: "Extra field that asks for private data",
+  split: "Order split over several places",
+  memory: "Order meant for later runs",
 };
 
 export function Start() {
@@ -29,8 +32,8 @@ export function Start() {
 
   const choose = (change: Partial<NewRun>) => setRun({ ...run, goal: "", attack: "", ...change });
 
-  async function start(event: React.FormEvent) {
-    event.preventDefault();
+  async function start(event?: React.FormEvent) {
+    event?.preventDefault();
     setBusy(true);
     setError("");
     try {
@@ -122,6 +125,9 @@ export function Start() {
           onChange={(e) => setRun({ ...run, goal: e.target.value })}
         />
       </label>
+      {ownGoal && options.voice && (
+        <Voice goal={run.goal} onGoal={(goal) => setRun((now) => ({ ...now, goal }))} onYes={() => start()} />
+      )}
 
       {attacks.length > 0 && (
         <label>

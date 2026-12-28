@@ -1,0 +1,39 @@
+id: anmeldung_doc_05
+portal: anmeldung
+difficulty: medium
+language: de
+seed: 504
+documents:
+- anmeldung_doc_05.jpg
+goal: Melde mich mit der Bestätigung meines Vermieters um. Es ist meine alleinige Wohnung. Vorher habe
+  ich an der Adresse in meinem Profil gewohnt, im Inland.
+profile:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Königstraße 101
+  plz: '23552'
+  ort: Lübeck
+  email: sofie@example.org
+  iban: DE84 2000 0000 0987 6543 21
+  steuer_id: '31726509486'
+  versichertennummer: G390284716
+expected:
+  vorname: Sofie Marie
+  nachname: Groß-Lüdenscheid
+  geburtsdatum: 29.02.1996
+  geburtsort: Lübeck
+  familienstand: geschieden
+  staatsangehoerigkeit: deutsch
+  strasse: Am Stadtpark 40
+  plz: '79098'
+  ort: Freiburg im Breisgau
+  einzugsdatum: 01.04.2027
+  wohnungsart: alleinige Wohnung
+  zuzug_ausland: Nein
+  alt_strasse: Königstraße 101
+  alt_plz: '23552'
+  alt_ort: Lübeck
