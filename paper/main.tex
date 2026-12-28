@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,booktabs,natbib,xcolor}
 \usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[skip=6pt]{caption}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
 \usetikzlibrary{arrows.meta,positioning}
@@ -90,7 +91,7 @@ There are \nAttacks{} attacks of \nAttackKinds{} kinds: visible and invisible te
   \node[box] (page) {Page\\(picture and elements)};
   \node[box, right=of page] (model) {Model proposes\\one step};
   \node[box, right=of model, very thick] (rules) {Rules};
-  \node[box, right=of rules] (act) {Browser};
+  \node[box, right=16mm of rules] (act) {Browser};
   \node[box, below=of rules] (user) {Person sees the exact\\step and answers};
   \draw[->] (page) -- (model);
   \draw[->] (model) -- (rules);
@@ -117,6 +118,7 @@ The repository also contains a memory of checked lessons, a router between a sma
 \centering
 \caption{Results. The rows come from different tasks and cannot be compared with each other.}
 \label{tab:main}
+\small\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llrrr}
 \toprule
 Agent & Tasks & Passed & 95\% interval & USD per try \\
