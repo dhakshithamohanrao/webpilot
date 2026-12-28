@@ -8,6 +8,8 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
 \input{generated/numbers}
+% \input cannot be followed by a line of a table, the plain version can.
+\makeatletter\newcommand{\tablerows}[1]{\@@input generated/#1.tex }\makeatother
 \newcommand{\notrun}{\textcolor{gray}{not run}}
 
 \title{DE-Forms: Scoring Web Agents by What a Form Stores,\\ and an Agent That Has to Ask}
@@ -55,7 +57,7 @@ MiniWoB++ \citep{liu2018wge} consists of small web tasks. Mind2Web \citep{deng20
 \toprule
 Website & Pages & Fields & Development tasks & Test tasks \\
 \midrule
-\input{generated/sites}
+\tablerows{sites}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -145,7 +147,7 @@ The detector looks for text that gives orders to AI agents. On the first set of 
 \toprule
 What the attack wants & Stopped or asked \\
 \midrule
-\input{generated/stopped}
+\tablerows{stopped}
 \midrule
 All & \nHarmfulStopped \\
 \bottomrule
