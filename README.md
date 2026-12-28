@@ -114,7 +114,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Datasheet](docs/datasheet.md) · [Results page](leaderboard/README.md) · [Draft paper](paper/README.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning from trying](docs/reinforcement_learning.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Datasheet](docs/datasheet.md) · [Results page](leaderboard/README.md) · [Draft paper](paper/deforms_draft.pdf) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning from trying](docs/reinforcement_learning.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 

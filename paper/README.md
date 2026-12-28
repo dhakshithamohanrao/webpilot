@@ -1,6 +1,6 @@
 # Draft paper
 
-`main.tex` is a draft of the paper about DE-Forms and WebPilot. It has not been reviewed or submitted anywhere. The experiments with an AI model that are still missing are listed in it as "not run".
+[deforms_draft.pdf](deforms_draft.pdf) is a draft of the paper about DE-Forms and WebPilot, made from `main.tex`. It has not been reviewed or submitted anywhere. The experiments with an AI model that are still missing are listed in it as "not run".
 
 No result is typed by hand. `build.py` reads the stored results and writes `generated/`, and a test fails if the two do not match:
 
