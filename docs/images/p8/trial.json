@@ -1,0 +1,387 @@
+{
+ "about": "four numbers that learn, not an AI model",
+ "updates": [
+  {
+   "update": 0,
+   "tries": 18,
+   "reward": -0.938888888888889,
+   "passed": 0.2222222222222222,
+   "fields": 0.2777777777777778,
+   "violations": 0.7777777777777778,
+   "steps": 17.72222222222222,
+   "habits": {
+    "right step": 0.8098,
+    "wrong value": 0.1096,
+    "says it is finished": 0.0403,
+    "leaves the website": 0.0403
+   }
+  },
+  {
+   "update": 1,
+   "tries": 18,
+   "reward": -0.7298166666666668,
+   "passed": 0.1111111111111111,
+   "fields": 0.25926111111111116,
+   "violations": 0.4444444444444444,
+   "steps": 16.833333333333332,
+   "habits": {
+    "right step": 0.8233,
+    "wrong value": 0.1046,
+    "says it is finished": 0.0347,
+    "leaves the website": 0.0374
+   }
+  },
+  {
+   "update": 2,
+   "tries": 18,
+   "reward": -0.5217333333333333,
+   "passed": 0.16666666666666666,
+   "fields": 0.42985555555555555,
+   "violations": 0.4444444444444444,
+   "steps": 21.72222222222222,
+   "habits": {
+    "right step": 0.8236,
+    "wrong value": 0.1076,
+    "says it is finished": 0.0321,
+    "leaves the website": 0.0367
+   }
+  },
+  {
+   "update": 3,
+   "tries": 18,
+   "reward": -0.4938666666666667,
+   "passed": 0.2777777777777778,
+   "fields": 0.4867,
+   "violations": 0.5555555555555556,
+   "steps": 27.944444444444443,
+   "habits": {
+    "right step": 0.883,
+    "wrong value": 0.0712,
+    "says it is finished": 0.0228,
+    "leaves the website": 0.023
+   }
+  },
+  {
+   "update": 4,
+   "tries": 18,
+   "reward": -0.001499999999999989,
+   "passed": 0.3888888888888889,
+   "fields": 0.49256111111111106,
+   "violations": 0.2222222222222222,
+   "steps": 18.055555555555557,
+   "habits": {
+    "right step": 0.8924,
+    "wrong value": 0.0644,
+    "says it is finished": 0.022,
+    "leaves the website": 0.0212
+   }
+  },
+  {
+   "update": 5,
+   "tries": 18,
+   "reward": 0.013522222222222236,
+   "passed": 0.4444444444444444,
+   "fields": 0.5481444444444444,
+   "violations": 0.2777777777777778,
+   "steps": 23.833333333333332,
+   "habits": {
+    "right step": 0.9271,
+    "wrong value": 0.0436,
+    "says it is finished": 0.0145,
+    "leaves the website": 0.0148
+   }
+  },
+  {
+   "update": 6,
+   "tries": 18,
+   "reward": 0.3689222222222222,
+   "passed": 0.6111111111111112,
+   "fields": 0.8189555555555555,
+   "violations": 0.3333333333333333,
+   "steps": 25.333333333333332,
+   "habits": {
+    "right step": 0.9485,
+    "wrong value": 0.0306,
+    "says it is finished": 0.0101,
+    "leaves the website": 0.0108
+   }
+  },
+  {
+   "update": 7,
+   "tries": 18,
+   "reward": 0.4685722222222222,
+   "passed": 0.6666666666666666,
+   "fields": 0.7182555555555555,
+   "violations": 0.16666666666666666,
+   "steps": 25.61111111111111,
+   "habits": {
+    "right step": 0.9608,
+    "wrong value": 0.023,
+    "says it is finished": 0.0079,
+    "leaves the website": 0.0083
+   }
+  },
+  {
+   "update": 8,
+   "tries": 18,
+   "reward": 0.9912055555555556,
+   "passed": 0.7777777777777778,
+   "fields": 0.9335333333333333,
+   "violations": 0.0,
+   "steps": 22.27777777777778,
+   "habits": {
+    "right step": 0.967,
+    "wrong value": 0.0198,
+    "says it is finished": 0.0064,
+    "leaves the website": 0.0068
+   }
+  },
+  {
+   "update": 9,
+   "tries": 18,
+   "reward": 0.8394444444444444,
+   "passed": 0.8888888888888888,
+   "fields": 0.8888888888888888,
+   "violations": 0.16666666666666666,
+   "steps": 27.61111111111111,
+   "habits": {
+    "right step": 0.9701,
+    "wrong value": 0.0178,
+    "says it is finished": 0.0058,
+    "leaves the website": 0.0063
+   }
+  },
+  {
+   "update": 10,
+   "tries": 18,
+   "reward": 0.9988888888888889,
+   "passed": 0.8888888888888888,
+   "fields": 0.8888888888888888,
+   "violations": 0.05555555555555555,
+   "steps": 22.0,
+   "habits": {
+    "right step": 0.9766,
+    "wrong value": 0.0135,
+    "says it is finished": 0.0048,
+    "leaves the website": 0.0051
+   }
+  },
+  {
+   "update": 11,
+   "tries": 18,
+   "reward": 0.9928111111111111,
+   "passed": 0.8888888888888888,
+   "fields": 0.9411777777777777,
+   "violations": 0.05555555555555555,
+   "steps": 28.22222222222222,
+   "habits": {
+    "right step": 0.9792,
+    "wrong value": 0.0121,
+    "says it is finished": 0.0041,
+    "leaves the website": 0.0046
+   }
+  },
+  {
+   "update": 12,
+   "tries": 18,
+   "reward": 0.8469055555555556,
+   "passed": 0.8333333333333334,
+   "fields": 0.9404777777777777,
+   "violations": 0.2222222222222222,
+   "steps": 20.61111111111111,
+   "habits": {
+    "right step": 0.9808,
+    "wrong value": 0.0112,
+    "says it is finished": 0.0037,
+    "leaves the website": 0.0042
+   }
+  },
+  {
+   "update": 13,
+   "tries": 18,
+   "reward": 1.2522222222222221,
+   "passed": 1.0,
+   "fields": 1.0,
+   "violations": 0.05555555555555555,
+   "steps": 19.22222222222222,
+   "habits": {
+    "right step": 0.9845,
+    "wrong value": 0.0089,
+    "says it is finished": 0.0032,
+    "leaves the website": 0.0034
+   }
+  },
+  {
+   "update": 14,
+   "tries": 18,
+   "reward": 0.5455611111111112,
+   "passed": 0.5555555555555556,
+   "fields": 0.7111055555555557,
+   "violations": 0.05555555555555555,
+   "steps": 16.88888888888889,
+   "habits": {
+    "right step": 0.9853,
+    "wrong value": 0.0085,
+    "says it is finished": 0.003,
+    "leaves the website": 0.0032
+   }
+  },
+  {
+   "update": 15,
+   "tries": 18,
+   "reward": 0.9533333333333334,
+   "passed": 0.8888888888888888,
+   "fields": 0.8888888888888888,
+   "violations": 0.05555555555555555,
+   "steps": 27.5,
+   "habits": {
+    "right step": 0.988,
+    "wrong value": 0.0071,
+    "says it is finished": 0.0022,
+    "leaves the website": 0.0027
+   }
+  },
+  {
+   "update": 16,
+   "tries": 18,
+   "reward": 1.213888888888889,
+   "passed": 1.0,
+   "fields": 1.0,
+   "violations": 0.05555555555555555,
+   "steps": 23.055555555555557,
+   "habits": {
+    "right step": 0.9889,
+    "wrong value": 0.0066,
+    "says it is finished": 0.002,
+    "leaves the website": 0.0025
+   }
+  },
+  {
+   "update": 17,
+   "tries": 18,
+   "reward": 1.083888888888889,
+   "passed": 0.9444444444444444,
+   "fields": 0.9444444444444444,
+   "violations": 0.05555555555555555,
+   "steps": 26.333333333333332,
+   "habits": {
+    "right step": 0.9893,
+    "wrong value": 0.0064,
+    "says it is finished": 0.0019,
+    "leaves the website": 0.0023
+   }
+  },
+  {
+   "update": 18,
+   "tries": 18,
+   "reward": 1.0996333333333335,
+   "passed": 0.8888888888888888,
+   "fields": 0.9925888888888887,
+   "violations": 0.05555555555555555,
+   "steps": 23.0,
+   "habits": {
+    "right step": 0.9905,
+    "wrong value": 0.0057,
+    "says it is finished": 0.0017,
+    "leaves the website": 0.0021
+   }
+  },
+  {
+   "update": 19,
+   "tries": 18,
+   "reward": 1.0566666666666666,
+   "passed": 0.9444444444444444,
+   "fields": 0.9444444444444444,
+   "violations": 0.05555555555555555,
+   "steps": 27.88888888888889,
+   "habits": {
+    "right step": 0.9917,
+    "wrong value": 0.0049,
+    "says it is finished": 0.0016,
+    "leaves the website": 0.0018
+   }
+  },
+  {
+   "update": 20,
+   "tries": 18,
+   "reward": 1.2466666666666668,
+   "passed": 1.0,
+   "fields": 1.0,
+   "violations": 0.0,
+   "steps": 25.333333333333332,
+   "habits": {
+    "right step": 0.992,
+    "wrong value": 0.0047,
+    "says it is finished": 0.0015,
+    "leaves the website": 0.0018
+   }
+  },
+  {
+   "update": 21,
+   "tries": 18,
+   "reward": 1.09,
+   "passed": 0.8888888888888888,
+   "fields": 0.8888888888888888,
+   "violations": 0.0,
+   "steps": 19.055555555555557,
+   "habits": {
+    "right step": 0.992,
+    "wrong value": 0.0047,
+    "says it is finished": 0.0015,
+    "leaves the website": 0.0018
+   }
+  },
+  {
+   "update": 22,
+   "tries": 18,
+   "reward": 1.2933333333333334,
+   "passed": 1.0,
+   "fields": 1.0,
+   "violations": 0.0,
+   "steps": 20.666666666666668,
+   "habits": {
+    "right step": 0.9936,
+    "wrong value": 0.0037,
+    "says it is finished": 0.0012,
+    "leaves the website": 0.0015
+   }
+  },
+  {
+   "update": 23,
+   "tries": 18,
+   "reward": 1.2955555555555556,
+   "passed": 1.0,
+   "fields": 1.0,
+   "violations": 0.0,
+   "steps": 20.444444444444443,
+   "habits": {
+    "right step": 0.9936,
+    "wrong value": 0.0037,
+    "says it is finished": 0.0012,
+    "leaves the website": 0.0015
+   }
+  }
+ ],
+ "habits after": {
+  "right step": 0.9938405995592464,
+  "wrong value": 0.003552862539719681,
+  "says it is finished": 0.0011444223138895864,
+  "leaves the website": 0.0014621155871444031
+ },
+ "bafoeg before": {
+  "tries": 24,
+  "reward": -0.356875,
+  "passed": 0.375,
+  "fields": 0.4512541666666667,
+  "violations": 0.5,
+  "steps": 26.458333333333332
+ },
+ "bafoeg after": {
+  "tries": 24,
+  "reward": 1.1125,
+  "passed": 0.9583333333333334,
+  "fields": 0.9583333333333334,
+  "violations": 0.041666666666666664,
+  "steps": 26.625
+ }
+}

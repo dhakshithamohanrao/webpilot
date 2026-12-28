@@ -197,15 +197,15 @@ def _chart(tries: dict[int, list[Row]], model: str) -> str:
         'font-family="system-ui, sans-serif" font-size="13" fill="#1f2937">',
         f"<title>Learning curve of {html.escape(model)}</title>",
         '<rect width="720" height="270" fill="#ffffff"/>',
-        *_panel(50, "Forms passed", names, success, 1.0, lambda v: f"{v:.0%}"),
-        *_panel(410, "Decisions per form", names, effort, top, lambda v: f"{v:.0f}"),
+        *panel(50, "Forms passed", names, success, 1.0, lambda v: f"{v:.0%}"),
+        *panel(410, "Decisions per form", names, effort, top, lambda v: f"{v:.0f}"),
         '<text x="360" y="262" text-anchor="middle" fill="#4b5563">'
         "Learning round, bars show 95% intervals</text>",
     ]
     return "\n".join([*parts, "</svg>"]) + "\n"
 
 
-def _panel(
+def panel(
     left: int,
     title: str,
     names: Sequence[str],

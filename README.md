@@ -89,7 +89,7 @@ With `--memory runs/memory.json`, WebPilot remembers what a form rejected and wh
 3. **Act**: the gate checks whether the action needs your approval, then the browser carries it out. Addresses outside the allowlist are blocked.
 4. **Verify**: fixed rules check the effect (does the field hold the value, did an error appear). Only if they cannot tell, a cheaper model looks. A failure goes back to step 2 with the error text.
 
-The model can be Gemini, Claude or an open model on your own GPU. The last one is built but [has not been run on a GPU yet](docs/open_model.md).
+The model can be Gemini, Claude or an open model on your own GPU. The last one is built but [has not been run on a GPU yet](docs/open_model.md). It can also [learn from its own tries](docs/reinforcement_learning.md), which has only been tried without an AI model.
 
 The scope and its safety reasoning are in [ADR-001](docs/adr/ADR-001-scope.md).
 
@@ -114,7 +114,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning from trying](docs/reinforcement_learning.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -126,6 +126,8 @@ The web page is in `ui/` (React). After a change, run `npm ci` and `npm run buil
 - [ ] First score for the 60 tasks and the attacks
 - [x] Adapter, server files and training script for a self-hosted open model
 - [ ] First score for the open model, before and after training
+- [x] Practice environment, points and script to let the open model learn from trying
+- [ ] First training of that kind on a rented GPU
 - [x] Web page with live run, approval, history and replay
 - [x] Memory of lessons and skills from earlier runs
 - [ ] First learning curve with an AI model

@@ -2668,7 +2668,7 @@ wheels = [
 
 [[package]]
 name = "webpilot"
-version = "0.8.0"
+version = "0.9.0"
 source = { editable = "." }
 default-groups = ["dev", "evals", "mcp", "ner", "web"]
 dependencies = [

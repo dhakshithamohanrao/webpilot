@@ -91,6 +91,10 @@ To see what each part of the agent contributes, leave one out, each under its ow
 | `--sees text` | the screenshot |
 | `--no-check` | the check after every step |
 
+## 6. Let it learn from trying
+
+Optional, needs a larger GPU: [Learning from trying](reinforcement_learning.md).
+
 ## Before publishing the trained model
 
 Fill in [training/MODEL_CARD.md](../training/MODEL_CARD.md) with real numbers. Then **delete the rented computer**.

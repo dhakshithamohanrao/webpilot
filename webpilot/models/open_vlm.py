@@ -35,8 +35,11 @@ class OpenVLM(StructuredModel):
         usd_per_hour: float | None = None,
         transport: httpx.BaseTransport | None = None,
         rate_answers: bool = False,
+        temperature: float = 0,
     ) -> None:
-        """`rate_answers`: also report how sure the model was, for the router."""
+        """`rate_answers`: also report how sure the model was, for the router.
+        `temperature`: chance in the answers, for training."""
+        self._temperature = temperature
         self._rate = rate_answers
         self.name = model or os.environ.get("WEBPILOT_MODEL") or DEFAULT_MODEL
         self.check_name = check_model or os.environ.get("WEBPILOT_CHECK_MODEL") or self.name
@@ -70,7 +73,7 @@ class OpenVLM(StructuredModel):
                 "json_schema": {"name": "answer", "schema": schema, "strict": True},
             },
             "max_tokens": _MAX_ANSWER,
-            "temperature": 0,
+            "temperature": self._temperature,
         }
         if self._rate:
             request["logprobs"] = True

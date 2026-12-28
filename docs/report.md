@@ -31,7 +31,7 @@ Each step has four parts.
 
 A run ends after 40 steps, 10 minutes or 0.50 USD. If the same step keeps failing, it ends earlier.
 
-The model is behind a small interface with adapters for Gemini, Claude and open models served by vLLM. The adapter for open models has been tested against recorded answers only, not on a GPU ([ADR-005](adr/ADR-005-open-model.md)).
+The model is behind a small interface with adapters for Gemini, Claude and open models served by vLLM. The adapter for open models has been tested against recorded answers only, not on a GPU ([ADR-005](adr/ADR-005-open-model.md)). An environment to train it by trial and error is ready too. Only what the website stored gives points there, and ten fixed programs, eight of them with mistakes or tricks, were used to check that ([ADR-011](adr/ADR-011-rewards.md)).
 
 Three helpers can join the form filler: a planner, a reader for letters, and a safety reviewer that looks at each request before the person does. The reviewer can object but not approve. To the loop, the team looks like one model, so it passes the same gate. Other AI programs can use the browser over MCP in the same way ([ADR-010](adr/ADR-010-team.md)). Whether the team is worth its cost has not been measured.
 
@@ -148,7 +148,7 @@ The rows without a result are ready to run. They were left out because each run 
 1. Run the 60 tasks and 150 attacks with an AI model, three tries each, and publish the result whatever it is.
 2. Have attacks written by someone who has not seen the detector.
 3. Compare the full agent with versions without the screenshot, the text list or the check, to see what each is worth.
-4. Run the open model, then train it and test it on the website that is kept out of the training.
+4. Run the open model, then train it, first from examples and then [from its own tries](reinforcement_learning.md), and test it on the website that is kept out of the training.
 5. Only then consider reading, not submitting, on real websites, with permission.
 
 ## Reproduce it

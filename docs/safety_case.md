@@ -1,6 +1,6 @@
 # Safety case
 
-What could go wrong, which rule stands against it, which test shows that the rule works, and what risk is left. It covers version 0.8.0 on practice websites on the user's own computer. It is not a certificate, and nobody outside the project has reviewed it.
+What could go wrong, which rule stands against it, which test shows that the rule works, and what risk is left. It covers version 0.9.0 on practice websites on the user's own computer. It is not a certificate, and nobody outside the project has reviewed it.
 
 **The claim:** WebPilot sends nothing and changes nothing that cannot be undone unless the user has seen exactly that step and said yes. This does not depend on the AI model being right or on a trick being noticed.
 

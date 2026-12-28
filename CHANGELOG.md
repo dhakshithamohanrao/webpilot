@@ -2,6 +2,15 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.0] - 2026-12-28
+
+### Added
+
+- A practice environment in which the open model can learn from its own tries, through the same loop, rules and gate as in normal use.
+- Points that depend only on what the website stored, with tests for ten fixed programs that solve the form, make mistakes or cheat.
+- `training/grpo.py` to train on a rented GPU, tried on a tiny test model only. No real model has been trained yet.
+- A learning trial without an AI model, with its chart.
+
 ## [0.8.0] - 2026-12-28
 
 ### Added
