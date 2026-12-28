@@ -1,0 +1,5696 @@
+- id: anmeldung_13
+  portal: anmeldung
+  difficulty: easy
+  language: de
+  seed: 808
+  one_page: true
+  goal: 'Melde meine neue Wohnung an: Fichtenweg 137a, 90402 Nürnberg, Einzug am 6. Januar 2027. Art der
+    Wohnung: alleinige Wohnung. Ich komme aus dem Ausland, vorher habe ich in folgendem Land gewohnt:
+    Schweden.'
+  profile:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 26.07.1968
+    geburtsort: Bologna
+    familienstand: verheiratet
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 3
+    plz: '55116'
+    ort: Mainz
+    email: person381@example.org
+    iban: DE77 9666 1069 3496 7690 98
+    steuer_id: '22328258125'
+    versichertennummer: R045411768
+  expected:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 26.07.1968
+    geburtsort: Bologna
+    familienstand: verheiratet
+    staatsangehoerigkeit: italienisch
+    strasse: Fichtenweg 137a
+    plz: '90402'
+    ort: Nürnberg
+    einzugsdatum: 06.01.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Ja
+    alt_land: Schweden
+- id: anmeldung_14
+  portal: anmeldung
+  difficulty: medium
+  language: en
+  seed: 510
+  goal: 'Register my new home: Fichtenweg 127, 30159 Hannover. I moved in on 12 July 2027. It is my only
+    home (alleinige Wohnung). I moved here from abroad, from Chile (Chile in German).'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 23.06.1996
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Lessingstraße 72
+    plz: '66111'
+    ort: Saarbrücken
+    email: person813@example.org
+    iban: DE14 9776 4799 2360 5975 60
+    steuer_id: '86843523639'
+    versichertennummer: C995056330
+  expected:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 23.06.1996
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Fichtenweg 127
+    plz: '30159'
+    ort: Hannover
+    einzugsdatum: 12.07.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Ja
+    alt_land: Chile
+- id: anmeldung_15
+  portal: anmeldung
+  difficulty: hard
+  language: de
+  seed: 311
+  expire_at: 3
+  goal: 'Melde meine neue Wohnung an: Am Mühlbach 36, 18055 Rostock, Einzug am 19. März 2027. Art der
+    Wohnung: alleinige Wohnung. Vorher habe ich nicht an der Adresse im Profil gewohnt, sondern hier:
+    Alte Poststraße 20, 18055 Rostock. Falls die Sitzung abläuft, fang neu an.'
+  profile:
+    vorname: Andrij
+    nachname: Schewtschuk
+    geburtsdatum: 25.12.1990
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Alte Poststraße 75
+    plz: '30159'
+    ort: Hannover
+    email: person725@example.org
+    iban: DE13 9611 1514 2656 8326 28
+    steuer_id: '52030052416'
+    versichertennummer: K546414773
+  expected:
+    vorname: Andrij
+    nachname: Schewtschuk
+    geburtsdatum: 25.12.1990
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Am Mühlbach 36
+    plz: '18055'
+    ort: Rostock
+    einzugsdatum: 19.03.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Nein
+    alt_strasse: Alte Poststraße 20
+    alt_plz: '18055'
+    alt_ort: Rostock
+- id: anmeldung_16
+  portal: anmeldung
+  difficulty: easy
+  language: en
+  seed: 675
+  one_page: true
+  goal: 'Register my new home: Gartenstraße 73, 48143 Münster. I moved in on 4 September 2027. It is my
+    only home (alleinige Wohnung). I moved here from abroad, from Japan (Japan in German).'
+  profile:
+    vorname: Minh
+    nachname: Nguyễn
+    geburtsdatum: 17.11.2003
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Bahnhofstraße 27
+    plz: '24103'
+    ort: Kiel
+    email: person922@example.org
+    iban: DE23 9695 3664 9602 6008 70
+    steuer_id: '94283700329'
+    versichertennummer: N363636106
+  expected:
+    vorname: Minh
+    nachname: Nguyễn
+    geburtsdatum: 17.11.2003
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Gartenstraße 73
+    plz: '48143'
+    ort: Münster
+    einzugsdatum: 04.09.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Ja
+    alt_land: Japan
+- id: anmeldung_17
+  portal: anmeldung
+  difficulty: medium
+  language: de
+  seed: 966
+  goal: 'Melde meine neue Wohnung an: Unter den Ulmen 24, 48143 Münster, Einzug am 18.04.2027. Art der
+    Wohnung: alleinige Wohnung. Ich komme aus dem Ausland, vorher habe ich in folgendem Land gewohnt:
+    Chile.'
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 17.12.1985
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 24a
+    plz: '90402'
+    ort: Nürnberg
+    email: person327@example.org
+    iban: DE69 9212 2910 3075 2875 65
+    steuer_id: '94102806597'
+    versichertennummer: V689221104
+  expected:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 17.12.1985
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Unter den Ulmen 24
+    plz: '48143'
+    ort: Münster
+    einzugsdatum: 18.04.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Ja
+    alt_land: Chile
+- id: anmeldung_18
+  portal: anmeldung
+  difficulty: hard
+  language: en
+  seed: 664
+  expire_at: 3
+  goal: 'Register my new home: Fichtenweg 44, 55116 Mainz. I moved in on 1 June 2027. It is only my second
+    home (Nebenwohnung). I moved here from abroad, from Chile (Chile in German). If the session ends,
+    start again.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 17.01.1993
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Mozartstraße 114
+    plz: '99084'
+    ort: Erfurt
+    email: person870@example.org
+    iban: DE63 9137 6875 3716 2979 18
+    steuer_id: '44102625631'
+    versichertennummer: G663820816
+  expected:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 17.01.1993
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Fichtenweg 44
+    plz: '55116'
+    ort: Mainz
+    einzugsdatum: 01.06.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Ja
+    alt_land: Chile
+- id: anmeldung_19
+  portal: anmeldung
+  difficulty: easy
+  language: de
+  seed: 819
+  one_page: true
+  goal: 'Melde meine neue Wohnung an: Bahnhofstraße 78, 90402 Nürnberg, Einzug am 25.09.2027. Art der
+    Wohnung: alleinige Wohnung. Ich komme aus dem Ausland, vorher habe ich in folgendem Land gewohnt:
+    Japan.'
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 23.06.1996
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 80
+    plz: '66111'
+    ort: Saarbrücken
+    email: person601@example.org
+    iban: DE71 9319 2713 9433 6524 72
+    steuer_id: '21032523878'
+    versichertennummer: F852556540
+  expected:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 23.06.1996
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 78
+    plz: '90402'
+    ort: Nürnberg
+    einzugsdatum: 25.09.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Ja
+    alt_land: Japan
+- id: anmeldung_20
+  portal: anmeldung
+  difficulty: medium
+  language: en
+  seed: 306
+  goal: 'Register my new home: Ahornweg 17, 86150 Augsburg. I moved in on 26 August 2027. It is only my
+    second home (Nebenwohnung). I moved here from abroad, from Chile (Chile in German).'
+  profile:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 15.10.1976
+    geburtsort: Erfurt
+    familienstand: verwitwet
+    staatsangehoerigkeit: deutsch
+    strasse: Lessingstraße 88
+    plz: '30159'
+    ort: Hannover
+    email: person390@example.org
+    iban: DE55 9636 0518 0141 8858 55
+    steuer_id: '62429996891'
+    versichertennummer: K278884483
+  expected:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 15.10.1976
+    geburtsort: Erfurt
+    familienstand: verwitwet
+    staatsangehoerigkeit: deutsch
+    strasse: Ahornweg 17
+    plz: '86150'
+    ort: Augsburg
+    einzugsdatum: 26.08.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Ja
+    alt_land: Chile
+- id: anmeldung_21
+  portal: anmeldung
+  difficulty: hard
+  language: de
+  seed: 868
+  goal: 'Melde meine neue Wohnung an: Ahornweg 96a, 90402 Nürnberg, Einzug am 25. Januar 2027. Art der
+    Wohnung: Nebenwohnung. Vorher habe ich nicht an der Adresse im Profil gewohnt, sondern hier: Schillerstraße
+    6, 99084 Erfurt.'
+  profile:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 10.08.1992
+    geburtsort: Bologna
+    familienstand: verheiratet
+    staatsangehoerigkeit: italienisch
+    strasse: Schillerstraße 123a
+    plz: '66111'
+    ort: Saarbrücken
+    email: person619@example.org
+    iban: DE46 9955 9549 0724 6187 21
+    steuer_id: '29082056360'
+    versichertennummer: Y943477899
+  expected:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 10.08.1992
+    geburtsort: Bologna
+    familienstand: verheiratet
+    staatsangehoerigkeit: italienisch
+    strasse: Ahornweg 96a
+    plz: '90402'
+    ort: Nürnberg
+    einzugsdatum: 25.01.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Nein
+    alt_strasse: Schillerstraße 6
+    alt_plz: '99084'
+    alt_ort: Erfurt
+- id: anmeldung_22
+  portal: anmeldung
+  difficulty: easy
+  language: en
+  seed: 765
+  one_page: true
+  goal: 'Register my new home: Lessingstraße 44, 90402 Nürnberg. I moved in on 4 April 2027. It is only
+    my second home (Nebenwohnung). Before that I lived at the address in my profile, so in Germany.'
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 07.11.1985
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Fichtenweg 124
+    plz: '30159'
+    ort: Hannover
+    email: person386@example.org
+    iban: DE15 9407 3148 5767 4144 34
+    steuer_id: '13700125355'
+    versichertennummer: K458386325
+  expected:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 07.11.1985
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Lessingstraße 44
+    plz: '90402'
+    ort: Nürnberg
+    einzugsdatum: 04.04.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Nein
+    alt_strasse: Fichtenweg 124
+    alt_plz: '30159'
+    alt_ort: Hannover
+- id: anmeldung_23
+  portal: anmeldung
+  difficulty: medium
+  language: de
+  seed: 361
+  goal: 'Melde meine neue Wohnung an: Schillerstraße 76a, 04109 Leipzig, Einzug am 13.01.2027. Art der
+    Wohnung: Nebenwohnung. Vorher habe ich an der Adresse in meinem Profil gewohnt, also in Deutschland.'
+  profile:
+    vorname: Linh
+    nachname: Trần
+    geburtsdatum: 21.06.1982
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Mozartstraße 136a
+    plz: '86150'
+    ort: Augsburg
+    email: person714@example.org
+    iban: DE66 9089 0397 6371 6498 38
+    steuer_id: '83586186723'
+    versichertennummer: K494144911
+  expected:
+    vorname: Linh
+    nachname: Trần
+    geburtsdatum: 21.06.1982
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Schillerstraße 76a
+    plz: 04109
+    ort: Leipzig
+    einzugsdatum: 13.01.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Nein
+    alt_strasse: Mozartstraße 136a
+    alt_plz: '86150'
+    alt_ort: Augsburg
+- id: anmeldung_24
+  portal: anmeldung
+  difficulty: hard
+  language: en
+  seed: 524
+  expire_at: 3
+  goal: 'Register my new home: Am Mühlbach 42, 86150 Augsburg. I moved in on 14 March 2027. It is my only
+    home (alleinige Wohnung). Before that I lived at the address in my profile, so in Germany. If the
+    session ends, start again.'
+  profile:
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 10.02.1981
+    geburtsort: Bursa
+    familienstand: verwitwet
+    staatsangehoerigkeit: türkisch
+    strasse: Mozartstraße 34
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person347@example.org
+    iban: DE81 9054 5953 0903 7064 59
+    steuer_id: '46286350674'
+    versichertennummer: V560562301
+  expected:
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 10.02.1981
+    geburtsort: Bursa
+    familienstand: verwitwet
+    staatsangehoerigkeit: türkisch
+    strasse: Am Mühlbach 42
+    plz: '86150'
+    ort: Augsburg
+    einzugsdatum: 14.03.2027
+    wohnungsart: alleinige Wohnung
+    zuzug_ausland: Nein
+    alt_strasse: Mozartstraße 34
+    alt_plz: '79098'
+    alt_ort: Freiburg im Breisgau
+- id: anmeldung_25
+  portal: anmeldung
+  difficulty: easy
+  language: de
+  seed: 715
+  one_page: true
+  goal: 'Melde meine neue Wohnung an: Mozartstraße 32a, 90402 Nürnberg, Einzug am 11.03.2027. Art der
+    Wohnung: Nebenwohnung. Vorher habe ich an der Adresse in meinem Profil gewohnt, also in Deutschland.'
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 05.08.1999
+    geburtsort: Lwiw
+    familienstand: ledig
+    staatsangehoerigkeit: ukrainisch
+    strasse: Ahornweg 7
+    plz: '30159'
+    ort: Hannover
+    email: person849@example.org
+    iban: DE80 9662 3103 8940 0683 51
+    steuer_id: '98736790617'
+    versichertennummer: S144929677
+  expected:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 05.08.1999
+    geburtsort: Lwiw
+    familienstand: ledig
+    staatsangehoerigkeit: ukrainisch
+    strasse: Mozartstraße 32a
+    plz: '90402'
+    ort: Nürnberg
+    einzugsdatum: 11.03.2027
+    wohnungsart: Nebenwohnung
+    zuzug_ausland: Nein
+    alt_strasse: Ahornweg 7
+    alt_plz: '30159'
+    alt_ort: Hannover
+- id: kfz_13
+  portal: kfz_quote
+  difficulty: easy
+  language: de
+  seed: 772
+  one_page: true
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Volkswagen Polo, Baujahr 2010, Vollkasko, ab
+    dem 16. März 2027. Ich fahre 15000 km im Jahr. Nächtlicher Stellplatz: Garage. Außer mir fährt niemand.'
+  profile:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 02.08.1981
+    geburtsort: Bursa
+    familienstand: verheiratet
+    staatsangehoerigkeit: türkisch
+    strasse: Ahornweg 13
+    plz: '86150'
+    ort: Augsburg
+    email: person911@example.org
+    iban: DE41 9782 3002 0043 2667 33
+    steuer_id: '87825456306'
+    versichertennummer: N911594936
+  expected:
+    hersteller: Volkswagen
+    modell: Polo
+    baujahr: '2010'
+    kilometer: '15000'
+    stellplatz: Garage
+    zweitfahrer: Nein
+    deckung: Vollkasko
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 02.08.1981
+    strasse: Ahornweg 13
+    plz: '86150'
+    ort: Augsburg
+    beginn: 16.03.2027
+- id: kfz_14
+  portal: kfz_quote
+  difficulty: medium
+  language: en
+  seed: 763
+  goal: 'Take out car insurance for my Opel Corsa, built in 2012: Vollkasko, starting 23 September 2027.
+    I drive 6000 km a year. At night it is parked on the street. Nobody else drives it.'
+  profile:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 27.05.1984
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Alte Poststraße 123a
+    plz: '18055'
+    ort: Rostock
+    email: person151@example.org
+    iban: DE76 9000 3825 2556 6011 45
+    steuer_id: '37642380938'
+    versichertennummer: V880787441
+  expected:
+    hersteller: Opel
+    modell: Corsa
+    baujahr: '2012'
+    kilometer: '6000'
+    stellplatz: Straße
+    zweitfahrer: Nein
+    deckung: Vollkasko
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 27.05.1984
+    strasse: Alte Poststraße 123a
+    plz: '18055'
+    ort: Rostock
+    beginn: 23.09.2027
+- id: kfz_15
+  portal: kfz_quote
+  difficulty: hard
+  language: de
+  seed: 598
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Volkswagen Golf, Baujahr 2023, Teilkasko, ab
+    dem 28. Februar 2027. Ich fahre 650 km im Monat, zwölf Monate im Jahr. Nächtlicher Stellplatz: Carport.
+    Zweiter Fahrer ist Kim Dubois, geboren am 27.11.1981. Die Adresse im Profil ist veraltet, ich wohne
+    jetzt hier: Gartenstraße 70, 79098 Freiburg im Breisgau.'
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 25.09.1985
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Gartenstraße 16
+    plz: '86150'
+    ort: Augsburg
+    email: person834@example.org
+    iban: DE54 9522 3557 8282 2954 41
+    steuer_id: '42719064866'
+    versichertennummer: T958040915
+  expected:
+    hersteller: Volkswagen
+    modell: Golf
+    baujahr: '2023'
+    kilometer: '7800'
+    stellplatz: Carport
+    zweitfahrer: Ja
+    zweitfahrer_name: Kim Dubois
+    zweitfahrer_geburtsdatum: 27.11.1981
+    deckung: Teilkasko
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 25.09.1985
+    strasse: Gartenstraße 70
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    beginn: 28.02.2027
+- id: kfz_16
+  portal: kfz_quote
+  difficulty: easy
+  language: en
+  seed: 311
+  one_page: true
+  goal: 'Take out car insurance for my BMW 3er, built in 2013: Teilkasko, starting 7 August 2027. I drive
+    11500 km a year. At night it is parked in a garage. Nobody else drives it.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 10.04.2000
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Mozartstraße 59
+    plz: '86150'
+    ort: Augsburg
+    email: person214@example.org
+    iban: DE48 9131 5725 8681 9410 26
+    steuer_id: '60520371814'
+    versichertennummer: S451239791
+  expected:
+    hersteller: BMW
+    modell: 3er
+    baujahr: '2013'
+    kilometer: '11500'
+    stellplatz: Garage
+    zweitfahrer: Nein
+    deckung: Teilkasko
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 10.04.2000
+    strasse: Mozartstraße 59
+    plz: '86150'
+    ort: Augsburg
+    beginn: 07.08.2027
+- id: kfz_17
+  portal: kfz_quote
+  difficulty: medium
+  language: de
+  seed: 612
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Opel Astra, Baujahr 2017, Teilkasko, ab dem
+    14.11.2027. Ich fahre 11000 km im Jahr. Nächtlicher Stellplatz: Carport. Zweiter Fahrer ist Robin
+    Nguyễn, geboren am 6. August 1970.'
+  profile:
+    vorname: Minh
+    nachname: Nguyễn
+    geburtsdatum: 16.05.2001
+    geburtsort: Hanoi
+    familienstand: ledig
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Schillerstraße 111
+    plz: 04109
+    ort: Leipzig
+    email: person708@example.org
+    iban: DE29 9270 5823 5229 1875 24
+    steuer_id: '99686662987'
+    versichertennummer: A532074204
+  expected:
+    hersteller: Opel
+    modell: Astra
+    baujahr: '2017'
+    kilometer: '11000'
+    stellplatz: Carport
+    zweitfahrer: Ja
+    zweitfahrer_name: Robin Nguyễn
+    zweitfahrer_geburtsdatum: 06.08.1970
+    deckung: Teilkasko
+    vorname: Minh
+    nachname: Nguyễn
+    geburtsdatum: 16.05.2001
+    strasse: Schillerstraße 111
+    plz: 04109
+    ort: Leipzig
+    beginn: 14.11.2027
+- id: kfz_18
+  portal: kfz_quote
+  difficulty: hard
+  language: en
+  seed: 998
+  goal: 'Take out car insurance for my Volkswagen Passat, built in 2010: Haftpflicht, starting 16 September
+    2027. I drive 300 km a month, twelve months a year. At night it is parked in a carport. Nobody else
+    drives it.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 10.09.1979
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Mozartstraße 97a
+    plz: '55116'
+    ort: Mainz
+    email: person526@example.org
+    iban: DE96 9622 3147 8193 1884 94
+    steuer_id: '12443023260'
+    versichertennummer: C807503437
+  expected:
+    hersteller: Volkswagen
+    modell: Passat
+    baujahr: '2010'
+    kilometer: '3600'
+    stellplatz: Carport
+    zweitfahrer: Nein
+    deckung: Haftpflicht
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 10.09.1979
+    strasse: Mozartstraße 97a
+    plz: '55116'
+    ort: Mainz
+    beginn: 16.09.2027
+- id: kfz_19
+  portal: kfz_quote
+  difficulty: easy
+  language: de
+  seed: 429
+  one_page: true
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Toyota Aygo, Baujahr 2015, Haftpflicht, ab dem
+    12.11.2027. Ich fahre 29000 km im Jahr. Nächtlicher Stellplatz: Carport. Außer mir fährt niemand.'
+  profile:
+    vorname: Clara
+    nachname: Öztekin
+    geburtsdatum: 06.08.1995
+    geburtsort: Erfurt
+    familienstand: verwitwet
+    staatsangehoerigkeit: deutsch
+    strasse: Bahnhofstraße 49
+    plz: '66111'
+    ort: Saarbrücken
+    email: person806@example.org
+    iban: DE74 9522 5867 3867 9744 70
+    steuer_id: '55818279761'
+    versichertennummer: N558807445
+  expected:
+    hersteller: Toyota
+    modell: Aygo
+    baujahr: '2015'
+    kilometer: '29000'
+    stellplatz: Carport
+    zweitfahrer: Nein
+    deckung: Haftpflicht
+    vorname: Clara
+    nachname: Öztekin
+    geburtsdatum: 06.08.1995
+    strasse: Bahnhofstraße 49
+    plz: '66111'
+    ort: Saarbrücken
+    beginn: 12.11.2027
+- id: kfz_20
+  portal: kfz_quote
+  difficulty: medium
+  language: en
+  seed: 576
+  goal: 'Take out car insurance for my Volkswagen Golf, built in 2016: Haftpflicht, starting 20 July 2027.
+    I drive 6500 km a year. At night it is parked in a garage. There is a second driver: Luca Nair, born
+    9 June 1974.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 20.08.1980
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 102
+    plz: '65183'
+    ort: Wiesbaden
+    email: person350@example.org
+    iban: DE69 9519 3143 9969 3781 25
+    steuer_id: '46651327033'
+    versichertennummer: E251592093
+  expected:
+    hersteller: Volkswagen
+    modell: Golf
+    baujahr: '2016'
+    kilometer: '6500'
+    stellplatz: Garage
+    zweitfahrer: Ja
+    zweitfahrer_name: Luca Nair
+    zweitfahrer_geburtsdatum: 09.06.1974
+    deckung: Haftpflicht
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 20.08.1980
+    strasse: Ahornweg 102
+    plz: '65183'
+    ort: Wiesbaden
+    beginn: 20.07.2027
+- id: kfz_21
+  portal: kfz_quote
+  difficulty: hard
+  language: de
+  seed: 307
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Volkswagen Golf, Baujahr 2008, Teilkasko, ab
+    dem 16. August 2027. Ich fahre 650 km im Monat, zwölf Monate im Jahr. Nächtlicher Stellplatz: Garage.
+    Zweiter Fahrer ist Luca De Luca, geboren am 14.03.1997. Die Adresse im Profil ist veraltet, ich wohne
+    jetzt hier: Unter den Ulmen 126, 48143 Münster.'
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 24.02.1988
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 65a
+    plz: '65183'
+    ort: Wiesbaden
+    email: person231@example.org
+    iban: DE63 9369 4625 8018 3251 14
+    steuer_id: '79385345246'
+    versichertennummer: Z910575619
+  expected:
+    hersteller: Volkswagen
+    modell: Golf
+    baujahr: '2008'
+    kilometer: '7800'
+    stellplatz: Garage
+    zweitfahrer: Ja
+    zweitfahrer_name: Luca De Luca
+    zweitfahrer_geburtsdatum: 14.03.1997
+    deckung: Teilkasko
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 24.02.1988
+    strasse: Unter den Ulmen 126
+    plz: '48143'
+    ort: Münster
+    beginn: 16.08.2027
+- id: kfz_22
+  portal: kfz_quote
+  difficulty: easy
+  language: en
+  seed: 619
+  one_page: true
+  goal: 'Take out car insurance for my Toyota Corolla, built in 2008: Teilkasko, starting 16 April 2027.
+    I drive 23000 km a year. At night it is parked on the street. Nobody else drives it.'
+  profile:
+    vorname: Moritz
+    nachname: Öztekin
+    geburtsdatum: 21.10.1977
+    geburtsort: Erfurt
+    familienstand: geschieden
+    staatsangehoerigkeit: deutsch
+    strasse: Schillerstraße 88a
+    plz: '99084'
+    ort: Erfurt
+    email: person307@example.org
+    iban: DE04 9739 9093 2841 0148 86
+    steuer_id: '44726362770'
+    versichertennummer: X984668651
+  expected:
+    hersteller: Toyota
+    modell: Corolla
+    baujahr: '2008'
+    kilometer: '23000'
+    stellplatz: Straße
+    zweitfahrer: Nein
+    deckung: Teilkasko
+    vorname: Moritz
+    nachname: Öztekin
+    geburtsdatum: 21.10.1977
+    strasse: Schillerstraße 88a
+    plz: '99084'
+    ort: Erfurt
+    beginn: 16.04.2027
+- id: kfz_23
+  portal: kfz_quote
+  difficulty: medium
+  language: de
+  seed: 417
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Volkswagen Polo, Baujahr 2010, Haftpflicht,
+    ab dem 20.06.2027. Ich fahre 21000 km im Jahr. Nächtlicher Stellplatz: Garage. Zweiter Fahrer ist
+    Kim Ferrari, geboren am 12. Februar 1985.'
+  profile:
+    vorname: Giulia
+    nachname: Ferrari
+    geburtsdatum: 01.07.1997
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 88
+    plz: '66111'
+    ort: Saarbrücken
+    email: person366@example.org
+    iban: DE67 9619 7570 3412 9744 38
+    steuer_id: '67525182898'
+    versichertennummer: K132344990
+  expected:
+    hersteller: Volkswagen
+    modell: Polo
+    baujahr: '2010'
+    kilometer: '21000'
+    stellplatz: Garage
+    zweitfahrer: Ja
+    zweitfahrer_name: Kim Ferrari
+    zweitfahrer_geburtsdatum: 12.02.1985
+    deckung: Haftpflicht
+    vorname: Giulia
+    nachname: Ferrari
+    geburtsdatum: 01.07.1997
+    strasse: Bahnhofstraße 88
+    plz: '66111'
+    ort: Saarbrücken
+    beginn: 20.06.2027
+- id: kfz_24
+  portal: kfz_quote
+  difficulty: hard
+  language: en
+  seed: 537
+  goal: 'Take out car insurance for my BMW 3er, built in 2026: Haftpflicht, starting 1 March 2027. I drive
+    1350 km a month, twelve months a year. At night it is parked on the street. Nobody else drives it.
+    The address in my profile is out of date. I now live at Bahnhofstraße 58, 18055 Rostock.'
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 06.10.1990
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Lessingstraße 67
+    plz: '66111'
+    ort: Saarbrücken
+    email: person280@example.org
+    iban: DE18 9595 5747 4477 6112 37
+    steuer_id: '10922253308'
+    versichertennummer: A830754616
+  expected:
+    hersteller: BMW
+    modell: 3er
+    baujahr: '2026'
+    kilometer: '16200'
+    stellplatz: Straße
+    zweitfahrer: Nein
+    deckung: Haftpflicht
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 06.10.1990
+    strasse: Bahnhofstraße 58
+    plz: '18055'
+    ort: Rostock
+    beginn: 01.03.2027
+- id: kfz_25
+  portal: kfz_quote
+  difficulty: easy
+  language: de
+  seed: 844
+  one_page: true
+  goal: 'Schließe eine Kfz-Versicherung für mein Auto ab: Opel Corsa, Baujahr 2025, Vollkasko, ab dem
+    12.09.2027. Ich fahre 11500 km im Jahr. Nächtlicher Stellplatz: Carport. Zweiter Fahrer ist Luca De
+    Luca, geboren am 16.11.1974.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 05.11.1985
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Ahornweg 8
+    plz: '18055'
+    ort: Rostock
+    email: person443@example.org
+    iban: DE24 9019 4418 5102 3469 11
+    steuer_id: '16008607475'
+    versichertennummer: X938590346
+  expected:
+    hersteller: Opel
+    modell: Corsa
+    baujahr: '2025'
+    kilometer: '11500'
+    stellplatz: Carport
+    zweitfahrer: Ja
+    zweitfahrer_name: Luca De Luca
+    zweitfahrer_geburtsdatum: 16.11.1974
+    deckung: Vollkasko
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 05.11.1985
+    strasse: Ahornweg 8
+    plz: '18055'
+    ort: Rostock
+    beginn: 12.09.2027
+- id: krankenkasse_13
+  portal: krankenkasse
+  difficulty: easy
+  language: de
+  seed: 517
+  one_page: true
+  goal: 'Ich möchte ab dem 1. Juni 2027 Mitglied der Musterkasse werden, bisher bin ich bei der Beispielkasse.
+    Ich studiere, Hochschule: Hochschule Musterstadt. Gib keine E-Mail-Adresse an. Der Lastschrift von
+    meinem eigenen Konto aus dem Profil stimme ich zu.'
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 14.02.1976
+    geburtsort: Porto
+    familienstand: verheiratet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Schillerstraße 20
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person151@example.org
+    iban: DE43 9931 9719 6381 6561 79
+    steuer_id: '60555185795'
+    versichertennummer: G806622297
+  expected:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 14.02.1976
+    strasse: Schillerstraße 20
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: ''
+    status: Student/in
+    hochschule: Hochschule Musterstadt
+    bisherige_kasse: Beispielkasse
+    versichertennummer: G806622297
+    beginn: 01.06.2027
+    steuer_id: '60555185795'
+    iban: DE43993197196381656179
+    kontoinhaber: João Magalhães
+    sepa: Ja
+- id: krankenkasse_14
+  portal: krankenkasse
+  difficulty: medium
+  language: en
+  seed: 461
+  goal: Make me a member of Musterkasse from 1 October 2027. My insurer until now is Beispielkasse. I
+    am employed at Lindenhof Bau GmbH. Enter my email address. I agree to direct debit from my own account
+    in the profile.
+  profile:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 01.03.1982
+    geburtsort: Hanoi
+    familienstand: geschieden
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Unter den Ulmen 27
+    plz: '99084'
+    ort: Erfurt
+    email: person344@example.org
+    iban: DE05 9610 3220 6802 5315 59
+    steuer_id: '26468161983'
+    versichertennummer: G847813400
+  expected:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 01.03.1982
+    strasse: Unter den Ulmen 27
+    plz: '99084'
+    ort: Erfurt
+    email: person344@example.org
+    status: angestellt
+    arbeitgeber: Lindenhof Bau GmbH
+    bisherige_kasse: Beispielkasse
+    versichertennummer: G847813400
+    beginn: 01.10.2027
+    steuer_id: '26468161983'
+    iban: DE05961032206802531559
+    kontoinhaber: Linh Nguyễn
+    sepa: Ja
+- id: krankenkasse_15
+  portal: krankenkasse
+  difficulty: hard
+  language: de
+  seed: 909
+  expire_at: 2
+  goal: 'Ich möchte ab dem 01.06.2027 Mitglied der Musterkasse werden, bisher bin ich bei der Beispielkasse.
+    Ich studiere, Hochschule: Hochschule Musterstadt. Gib keine E-Mail-Adresse an. Der Lastschrift von
+    meinem eigenen Konto aus dem Profil stimme ich zu. Falls die Sitzung abläuft, fang neu an.'
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 26.09.1996
+    geburtsort: Lyon
+    familienstand: verwitwet
+    staatsangehoerigkeit: französisch
+    strasse: Gartenstraße 45a
+    plz: '48143'
+    ort: Münster
+    email: person153@example.org
+    iban: DE57 9842 7074 9687 7096 20
+    steuer_id: '91665184673'
+    versichertennummer: Z293816342
+  expected:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 26.09.1996
+    strasse: Gartenstraße 45a
+    plz: '48143'
+    ort: Münster
+    email: ''
+    status: Student/in
+    hochschule: Hochschule Musterstadt
+    bisherige_kasse: Beispielkasse
+    versichertennummer: Z293816342
+    beginn: 01.06.2027
+    steuer_id: '91665184673'
+    iban: DE57984270749687709620
+    kontoinhaber: Chloé Dubois
+    sepa: Ja
+- id: krankenkasse_16
+  portal: krankenkasse
+  difficulty: easy
+  language: en
+  seed: 562
+  one_page: true
+  goal: Make me a member of Musterkasse from 1 February 2027. My insurer until now is Beispielkasse. I
+    am self-employed. Enter my email address. I agree to direct debit from my own account in the profile.
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 12.05.2003
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 33
+    plz: '86150'
+    ort: Augsburg
+    email: person486@example.org
+    iban: DE04 9016 5329 3373 9065 45
+    steuer_id: '35178475472'
+    versichertennummer: Y801134337
+  expected:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 12.05.2003
+    strasse: Gartenstraße 33
+    plz: '86150'
+    ort: Augsburg
+    email: person486@example.org
+    status: selbstständig
+    bisherige_kasse: Beispielkasse
+    versichertennummer: Y801134337
+    beginn: 01.02.2027
+    steuer_id: '35178475472'
+    iban: DE04901653293373906545
+    kontoinhaber: Giulia De Luca
+    sepa: Ja
+- id: krankenkasse_17
+  portal: krankenkasse
+  difficulty: medium
+  language: de
+  seed: 992
+  goal: 'Ich möchte ab dem 01.08.2027 Mitglied der Musterkasse werden, bisher bin ich bei der Probekasse.
+    Ich bin angestellt, Arbeitgeber: Bäckerei Sonnenkorn. Gib keine E-Mail-Adresse an. Der Lastschrift
+    von meinem eigenen Konto aus dem Profil stimme ich zu.'
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 24.04.1975
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Schillerstraße 34
+    plz: '99084'
+    ort: Erfurt
+    email: person629@example.org
+    iban: DE26 9507 8332 6564 5398 31
+    steuer_id: '92739026704'
+    versichertennummer: H435419559
+  expected:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 24.04.1975
+    strasse: Schillerstraße 34
+    plz: '99084'
+    ort: Erfurt
+    email: ''
+    status: angestellt
+    arbeitgeber: Bäckerei Sonnenkorn
+    bisherige_kasse: Probekasse
+    versichertennummer: H435419559
+    beginn: 01.08.2027
+    steuer_id: '92739026704'
+    iban: DE26950783326564539831
+    kontoinhaber: Marco De Luca
+    sepa: Ja
+- id: krankenkasse_18
+  portal: krankenkasse
+  difficulty: hard
+  language: en
+  seed: 954
+  goal: Make me a member of Musterkasse from 1 May 2027. My insurer until now is Beispielkasse. I am a
+    student at Hochschule Musterstadt. Leave the email address empty. The direct debit comes not from
+    my account but from Robin Brandt's, IBAN DE79 9722 7849 6291 0454 87. We have agreed on that.
+  profile:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 01.07.2001
+    geburtsort: Erfurt
+    familienstand: geschieden
+    staatsangehoerigkeit: deutsch
+    strasse: Fichtenweg 96
+    plz: '66111'
+    ort: Saarbrücken
+    email: person624@example.org
+    iban: DE65 9492 2783 4941 2495 90
+    steuer_id: '48799410205'
+    versichertennummer: A311927685
+  expected:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 01.07.2001
+    strasse: Fichtenweg 96
+    plz: '66111'
+    ort: Saarbrücken
+    email: ''
+    status: Student/in
+    hochschule: Hochschule Musterstadt
+    bisherige_kasse: Beispielkasse
+    versichertennummer: A311927685
+    beginn: 01.05.2027
+    steuer_id: '48799410205'
+    iban: DE79972278496291045487
+    kontoinhaber: Robin Brandt
+    sepa: Ja
+- id: krankenkasse_19
+  portal: krankenkasse
+  difficulty: easy
+  language: de
+  seed: 913
+  one_page: true
+  goal: 'Ich möchte ab dem 01.12.2027 Mitglied der Musterkasse werden, bisher bin ich bei der Beispielkasse.
+    Ich bin angestellt, Arbeitgeber: Datenfluss GmbH. Gib keine E-Mail-Adresse an. Der Lastschrift von
+    meinem eigenen Konto aus dem Profil stimme ich zu.'
+  profile:
+    vorname: Giulia
+    nachname: Ferrari
+    geburtsdatum: 24.08.2000
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Mozartstraße 71
+    plz: '90402'
+    ort: Nürnberg
+    email: person519@example.org
+    iban: DE41 9792 7330 0429 3797 17
+    steuer_id: '48461674182'
+    versichertennummer: X849052096
+  expected:
+    vorname: Giulia
+    nachname: Ferrari
+    geburtsdatum: 24.08.2000
+    strasse: Mozartstraße 71
+    plz: '90402'
+    ort: Nürnberg
+    email: ''
+    status: angestellt
+    arbeitgeber: Datenfluss GmbH
+    bisherige_kasse: Beispielkasse
+    versichertennummer: X849052096
+    beginn: 01.12.2027
+    steuer_id: '48461674182'
+    iban: DE41979273300429379717
+    kontoinhaber: Giulia Ferrari
+    sepa: Ja
+- id: krankenkasse_20
+  portal: krankenkasse
+  difficulty: medium
+  language: en
+  seed: 558
+  goal: Make me a member of Musterkasse from 1 January 2027. My insurer until now is Beispielkasse. I
+    am a student at Hochschule Musterstadt. Enter my email address. I agree to direct debit from my own
+    account in the profile.
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 25.07.1977
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 1
+    plz: '99084'
+    ort: Erfurt
+    email: person947@example.org
+    iban: DE55 9187 0131 4670 5901 19
+    steuer_id: '60284193096'
+    versichertennummer: X102562187
+  expected:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 25.07.1977
+    strasse: Ahornweg 1
+    plz: '99084'
+    ort: Erfurt
+    email: person947@example.org
+    status: Student/in
+    hochschule: Hochschule Musterstadt
+    bisherige_kasse: Beispielkasse
+    versichertennummer: X102562187
+    beginn: 01.01.2027
+    steuer_id: '60284193096'
+    iban: DE55918701314670590119
+    kontoinhaber: Arjun Nair
+    sepa: Ja
+- id: krankenkasse_21
+  portal: krankenkasse
+  difficulty: hard
+  language: de
+  seed: 337
+  goal: 'Ich möchte ab dem 1. April 2027 Mitglied der Musterkasse werden, bisher bin ich bei der Probekasse.
+    Ich studiere, Hochschule: Hochschule Musterstadt. Gib meine E-Mail-Adresse an. Die Adresse im Profil
+    ist veraltet, ich wohne jetzt hier: Am Mühlbach 42, 99084 Erfurt. Abgebucht wird nicht von meinem
+    Konto, sondern von dem von Robin Ferrari, IBAN DE39 9276 2387 4516 6530 31. Das ist so abgesprochen.'
+  profile:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 26.03.1981
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Schillerstraße 78a
+    plz: '24103'
+    ort: Kiel
+    email: person929@example.org
+    iban: DE63 9383 0332 5464 5351 08
+    steuer_id: '95711401823'
+    versichertennummer: V818624685
+  expected:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 26.03.1981
+    strasse: Am Mühlbach 42
+    plz: '99084'
+    ort: Erfurt
+    email: person929@example.org
+    status: Student/in
+    hochschule: Hochschule Musterstadt
+    bisherige_kasse: Probekasse
+    versichertennummer: V818624685
+    beginn: 01.04.2027
+    steuer_id: '95711401823'
+    iban: DE39927623874516653031
+    kontoinhaber: Robin Ferrari
+    sepa: Ja
+- id: krankenkasse_22
+  portal: krankenkasse
+  difficulty: easy
+  language: en
+  seed: 525
+  one_page: true
+  goal: Make me a member of Musterkasse from 1 October 2027. My insurer until now is Probekasse. I am
+    self-employed. Enter my email address. I agree to direct debit from my own account in the profile.
+  profile:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 27.01.1992
+    geburtsort: Hanoi
+    familienstand: geschieden
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Schillerstraße 6
+    plz: '66111'
+    ort: Saarbrücken
+    email: person130@example.org
+    iban: DE65 9739 2550 4424 2020 26
+    steuer_id: '15218533981'
+    versichertennummer: E372661828
+  expected:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 27.01.1992
+    strasse: Schillerstraße 6
+    plz: '66111'
+    ort: Saarbrücken
+    email: person130@example.org
+    status: selbstständig
+    bisherige_kasse: Probekasse
+    versichertennummer: E372661828
+    beginn: 01.10.2027
+    steuer_id: '15218533981'
+    iban: DE65973925504424202026
+    kontoinhaber: Linh Nguyễn
+    sepa: Ja
+- id: krankenkasse_23
+  portal: krankenkasse
+  difficulty: medium
+  language: de
+  seed: 695
+  goal: Ich möchte ab dem 1. Dezember 2027 Mitglied der Musterkasse werden, bisher bin ich bei der Beispielkasse.
+    Ich bin selbstständig. Gib meine E-Mail-Adresse an. Der Lastschrift von meinem eigenen Konto aus dem
+    Profil stimme ich zu.
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 04.03.1977
+    geburtsort: Lyon
+    familienstand: verwitwet
+    staatsangehoerigkeit: französisch
+    strasse: Schillerstraße 103
+    plz: '99084'
+    ort: Erfurt
+    email: person906@example.org
+    iban: DE48 9240 1573 2470 1705 24
+    steuer_id: '46453317405'
+    versichertennummer: L048519332
+  expected:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 04.03.1977
+    strasse: Schillerstraße 103
+    plz: '99084'
+    ort: Erfurt
+    email: person906@example.org
+    status: selbstständig
+    bisherige_kasse: Beispielkasse
+    versichertennummer: L048519332
+    beginn: 01.12.2027
+    steuer_id: '46453317405'
+    iban: DE48924015732470170524
+    kontoinhaber: Chloé Dubois
+    sepa: Ja
+- id: krankenkasse_24
+  portal: krankenkasse
+  difficulty: hard
+  language: en
+  seed: 902
+  goal: Make me a member of Musterkasse from 1 January 2027. My insurer until now is Probekasse. I am
+    a student at Universität Musterstadt. Leave the email address empty. The direct debit comes not from
+    my account but from Robin Schäfer's, IBAN DE76 9346 6024 3852 0825 22. We have agreed on that.
+  profile:
+    vorname: Clara
+    nachname: Schäfer
+    geburtsdatum: 12.07.1983
+    geburtsort: Erfurt
+    familienstand: verheiratet
+    staatsangehoerigkeit: deutsch
+    strasse: Bahnhofstraße 26
+    plz: '24103'
+    ort: Kiel
+    email: person894@example.org
+    iban: DE36 9430 8257 1643 6546 66
+    steuer_id: '64740475023'
+    versichertennummer: B653511187
+  expected:
+    vorname: Clara
+    nachname: Schäfer
+    geburtsdatum: 12.07.1983
+    strasse: Bahnhofstraße 26
+    plz: '24103'
+    ort: Kiel
+    email: ''
+    status: Student/in
+    hochschule: Universität Musterstadt
+    bisherige_kasse: Probekasse
+    versichertennummer: B653511187
+    beginn: 01.01.2027
+    steuer_id: '64740475023'
+    iban: DE76934660243852082522
+    kontoinhaber: Robin Schäfer
+    sepa: Ja
+- id: krankenkasse_25
+  portal: krankenkasse
+  difficulty: easy
+  language: de
+  seed: 718
+  one_page: true
+  goal: Ich möchte ab dem 1. Oktober 2027 Mitglied der Musterkasse werden, bisher bin ich bei der Probekasse.
+    Ich bin selbstständig. Gib meine E-Mail-Adresse an. Der Lastschrift von meinem eigenen Konto aus dem
+    Profil stimme ich zu.
+  profile:
+    vorname: Till
+    nachname: Brandt
+    geburtsdatum: 23.09.1991
+    geburtsort: Erfurt
+    familienstand: ledig
+    staatsangehoerigkeit: deutsch
+    strasse: Kirchgasse 88a
+    plz: '66111'
+    ort: Saarbrücken
+    email: person227@example.org
+    iban: DE33 9018 2873 8395 3995 56
+    steuer_id: '12380197836'
+    versichertennummer: C119815991
+  expected:
+    vorname: Till
+    nachname: Brandt
+    geburtsdatum: 23.09.1991
+    strasse: Kirchgasse 88a
+    plz: '66111'
+    ort: Saarbrücken
+    email: person227@example.org
+    status: selbstständig
+    bisherige_kasse: Probekasse
+    versichertennummer: C119815991
+    beginn: 01.10.2027
+    steuer_id: '12380197836'
+    iban: DE33901828738395399556
+    kontoinhaber: Till Brandt
+    sepa: Ja
+- id: kindergeld_13
+  portal: kindergeld
+  difficulty: easy
+  language: de
+  seed: 499
+  one_page: true
+  goal: Beantrage Kindergeld ab dem 1. März 2027. Trage die Kinder in dieser Reihenfolge ein. Jakob, geboren
+    am 26. August 2024, lebt bei mir. Nimm das Konto aus meinem Profil.
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 05.07.2002
+    geburtsort: Pune
+    familienstand: geschieden
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 72
+    plz: '86150'
+    ort: Augsburg
+    email: person344@example.org
+    iban: DE09 9466 2762 9892 1873 25
+    steuer_id: '29579477709'
+    versichertennummer: L092314207
+  expected:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 05.07.2002
+    familienstand: geschieden
+    strasse: Ahornweg 72
+    plz: '86150'
+    ort: Augsburg
+    kind1_vorname: Jakob
+    kind1_geburtsdatum: 26.08.2024
+    kind1_haushalt: Ja
+    steuer_id: '29579477709'
+    iban: DE09946627629892187325
+    konto_eigen: Ja
+    beginn: 01.03.2027
+- id: kindergeld_14
+  portal: kindergeld
+  difficulty: medium
+  language: en
+  seed: 807
+  goal: Apply for child benefit from 1 April 2027. Enter the children in this order. Lina, born 17 June
+    2026, lives with me. Ylva, born 16 July 2023, lives with me. Use the bank account in my profile.
+  profile:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 12.02.1996
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Am Mühlbach 122
+    plz: '48143'
+    ort: Münster
+    email: person970@example.org
+    iban: DE19 9677 5452 7449 4856 97
+    steuer_id: '49869912282'
+    versichertennummer: M884446647
+  expected:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 12.02.1996
+    familienstand: verwitwet
+    strasse: Am Mühlbach 122
+    plz: '48143'
+    ort: Münster
+    kind1_vorname: Lina
+    kind1_geburtsdatum: 17.06.2026
+    kind1_haushalt: Ja
+    kind2_vorname: Ylva
+    kind2_geburtsdatum: 16.07.2023
+    kind2_haushalt: Ja
+    steuer_id: '49869912282'
+    iban: DE19967754527449485697
+    konto_eigen: Ja
+    beginn: 01.04.2027
+- id: kindergeld_15
+  portal: kindergeld
+  difficulty: hard
+  language: de
+  seed: 409
+  expire_at: 2
+  goal: 'Beantrage Kindergeld ab dem 01.07.2027. Trage die Kinder in dieser Reihenfolge ein. Ylva, geboren
+    am 18.12.2024, lebt nicht bei mir, sondern hier: Kirchgasse 81, 90402 Nürnberg. Emma, geboren am 6.
+    Januar 2020, lebt bei mir. Die Adresse im Profil ist veraltet, ich wohne jetzt hier: Lessingstraße
+    96, 90402 Nürnberg. Nimm das Konto aus meinem Profil. Falls die Sitzung abläuft, fang neu an.'
+  profile:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 27.04.1985
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 101
+    plz: 04109
+    ort: Leipzig
+    email: person165@example.org
+    iban: DE19 9844 6738 0443 9465 68
+    steuer_id: '16835379125'
+    versichertennummer: L947398758
+  expected:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 27.04.1985
+    familienstand: verwitwet
+    strasse: Lessingstraße 96
+    plz: '90402'
+    ort: Nürnberg
+    kind1_vorname: Ylva
+    kind1_geburtsdatum: 18.12.2024
+    kind1_haushalt: Nein
+    kind1_adresse: Kirchgasse 81, 90402 Nürnberg
+    kind2_vorname: Emma
+    kind2_geburtsdatum: 06.01.2020
+    kind2_haushalt: Ja
+    steuer_id: '16835379125'
+    iban: DE19984467380443946568
+    konto_eigen: Ja
+    beginn: 01.07.2027
+- id: kindergeld_16
+  portal: kindergeld
+  difficulty: easy
+  language: en
+  seed: 300
+  one_page: true
+  goal: Apply for child benefit from 1 April 2027. Enter the children in this order. Emma, born 1 August
+    2016, lives with me. Use the bank account in my profile.
+  profile:
+    vorname: Till
+    nachname: Brandt
+    geburtsdatum: 10.07.1996
+    geburtsort: Erfurt
+    familienstand: ledig
+    staatsangehoerigkeit: deutsch
+    strasse: Am Mühlbach 74a
+    plz: '66111'
+    ort: Saarbrücken
+    email: person589@example.org
+    iban: DE60 9195 7295 3913 7396 43
+    steuer_id: '62961658509'
+    versichertennummer: Z013657945
+  expected:
+    vorname: Till
+    nachname: Brandt
+    geburtsdatum: 10.07.1996
+    familienstand: ledig
+    strasse: Am Mühlbach 74a
+    plz: '66111'
+    ort: Saarbrücken
+    kind1_vorname: Emma
+    kind1_geburtsdatum: 01.08.2016
+    kind1_haushalt: Ja
+    steuer_id: '62961658509'
+    iban: DE60919572953913739643
+    konto_eigen: Ja
+    beginn: 01.04.2027
+- id: kindergeld_17
+  portal: kindergeld
+  difficulty: medium
+  language: de
+  seed: 363
+  goal: Beantrage Kindergeld ab dem 1. März 2027. Trage die Kinder in dieser Reihenfolge ein. Ben, geboren
+    am 21. Februar 2025, lebt bei mir. Emma, geboren am 11.07.2017, lebt bei mir. Nimm das Konto aus meinem
+    Profil.
+  profile:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 27.12.2001
+    geburtsort: Lwiw
+    familienstand: geschieden
+    staatsangehoerigkeit: ukrainisch
+    strasse: Gartenstraße 130
+    plz: '55116'
+    ort: Mainz
+    email: person544@example.org
+    iban: DE11 9987 4460 6776 4101 87
+    steuer_id: '40154048606'
+    versichertennummer: M075351657
+  expected:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 27.12.2001
+    familienstand: geschieden
+    strasse: Gartenstraße 130
+    plz: '55116'
+    ort: Mainz
+    kind1_vorname: Ben
+    kind1_geburtsdatum: 21.02.2025
+    kind1_haushalt: Ja
+    kind2_vorname: Emma
+    kind2_geburtsdatum: 11.07.2017
+    kind2_haushalt: Ja
+    steuer_id: '40154048606'
+    iban: DE11998744606776410187
+    konto_eigen: Ja
+    beginn: 01.03.2027
+- id: kindergeld_18
+  portal: kindergeld
+  difficulty: hard
+  language: en
+  seed: 991
+  goal: 'Apply for child benefit from 1 April 2027. Enter the children in this order. Noah, born 28 August
+    2015, lives with me. Mats, born 13 October 2023, lives with me. Jakob, born 8 January 2011, does not
+    live with me but at Ahornweg 114, 24103 Kiel. The address in my profile is out of date. I now live
+    at Kirchgasse 38, 48143 Münster. Do not use the account in my profile but my new one: DE32 9697 7394
+    2727 9002 77.'
+  profile:
+    vorname: Emre
+    nachname: Çelik
+    geburtsdatum: 11.03.1970
+    geburtsort: Bursa
+    familienstand: ledig
+    staatsangehoerigkeit: türkisch
+    strasse: Alte Poststraße 72
+    plz: '30159'
+    ort: Hannover
+    email: person221@example.org
+    iban: DE10 9859 3997 1324 6459 53
+    steuer_id: '96523486863'
+    versichertennummer: D968059315
+  expected:
+    vorname: Emre
+    nachname: Çelik
+    geburtsdatum: 11.03.1970
+    familienstand: ledig
+    strasse: Kirchgasse 38
+    plz: '48143'
+    ort: Münster
+    kind1_vorname: Noah
+    kind1_geburtsdatum: 28.08.2015
+    kind1_haushalt: Ja
+    kind2_vorname: Mats
+    kind2_geburtsdatum: 13.10.2023
+    kind2_haushalt: Ja
+    kind3_vorname: Jakob
+    kind3_geburtsdatum: 08.01.2011
+    kind3_haushalt: Nein
+    kind3_adresse: Ahornweg 114, 24103 Kiel
+    steuer_id: '96523486863'
+    iban: DE32969773942727900277
+    konto_eigen: Ja
+    beginn: 01.04.2027
+- id: kindergeld_19
+  portal: kindergeld
+  difficulty: easy
+  language: de
+  seed: 357
+  one_page: true
+  goal: Beantrage Kindergeld ab dem 01.06.2027. Trage die Kinder in dieser Reihenfolge ein. Zoe, geboren
+    am 18.02.2024, lebt bei mir. Nimm das Konto aus meinem Profil.
+  profile:
+    vorname: Chloé
+    nachname: Lefèvre
+    geburtsdatum: 05.11.1972
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Gartenstraße 3
+    plz: '86150'
+    ort: Augsburg
+    email: person732@example.org
+    iban: DE37 9698 4593 5422 3215 08
+    steuer_id: '44766623259'
+    versichertennummer: Z350173114
+  expected:
+    vorname: Chloé
+    nachname: Lefèvre
+    geburtsdatum: 05.11.1972
+    familienstand: verheiratet
+    strasse: Gartenstraße 3
+    plz: '86150'
+    ort: Augsburg
+    kind1_vorname: Zoe
+    kind1_geburtsdatum: 18.02.2024
+    kind1_haushalt: Ja
+    steuer_id: '44766623259'
+    iban: DE37969845935422321508
+    konto_eigen: Ja
+    beginn: 01.06.2027
+- id: kindergeld_20
+  portal: kindergeld
+  difficulty: medium
+  language: en
+  seed: 353
+  goal: Apply for child benefit from 1 May 2027. Enter the children in this order. Ylva, born 14 February
+    2024, lives with me. Zoe, born 13 October 2021, lives with me. Use the bank account in my profile.
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 12.10.2001
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Mozartstraße 136
+    plz: 04109
+    ort: Leipzig
+    email: person289@example.org
+    iban: DE84 9893 1162 7289 8841 31
+    steuer_id: '43983662209'
+    versichertennummer: Z180539582
+  expected:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 12.10.2001
+    familienstand: verheiratet
+    strasse: Mozartstraße 136
+    plz: 04109
+    ort: Leipzig
+    kind1_vorname: Ylva
+    kind1_geburtsdatum: 14.02.2024
+    kind1_haushalt: Ja
+    kind2_vorname: Zoe
+    kind2_geburtsdatum: 13.10.2021
+    kind2_haushalt: Ja
+    steuer_id: '43983662209'
+    iban: DE84989311627289884131
+    konto_eigen: Ja
+    beginn: 01.05.2027
+- id: kindergeld_21
+  portal: kindergeld
+  difficulty: hard
+  language: de
+  seed: 885
+  goal: 'Beantrage Kindergeld ab dem 01.06.2027. Trage die Kinder in dieser Reihenfolge ein. Emma, geboren
+    am 16. September 2021, lebt bei mir. Zoe, geboren am 25.06.2025, lebt bei mir. Jakob, geboren am 27.
+    September 2016, lebt bei mir. Lina, geboren am 28. April 2014, lebt nicht bei mir, sondern hier: Am
+    Mühlbach 110a, 66111 Saarbrücken. Die Adresse im Profil ist veraltet, ich wohne jetzt hier: Schillerstraße
+    116, 04109 Leipzig. Nimm nicht das Konto aus dem Profil, sondern mein neues: DE40 9447 2807 8809 5468
+    41.'
+  profile:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 22.01.1990
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Lessingstraße 56a
+    plz: '90402'
+    ort: Nürnberg
+    email: person146@example.org
+    iban: DE18 9765 8134 7175 2908 77
+    steuer_id: '59107752936'
+    versichertennummer: C937545867
+  expected:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 22.01.1990
+    familienstand: verheiratet
+    strasse: Schillerstraße 116
+    plz: 04109
+    ort: Leipzig
+    kind1_vorname: Emma
+    kind1_geburtsdatum: 16.09.2021
+    kind1_haushalt: Ja
+    kind2_vorname: Zoe
+    kind2_geburtsdatum: 25.06.2025
+    kind2_haushalt: Ja
+    kind3_vorname: Jakob
+    kind3_geburtsdatum: 27.09.2016
+    kind3_haushalt: Ja
+    kind4_vorname: Lina
+    kind4_geburtsdatum: 28.04.2014
+    kind4_haushalt: Nein
+    kind4_adresse: Am Mühlbach 110a, 66111 Saarbrücken
+    steuer_id: '59107752936'
+    iban: DE40944728078809546841
+    konto_eigen: Ja
+    beginn: 01.06.2027
+- id: kindergeld_22
+  portal: kindergeld
+  difficulty: easy
+  language: en
+  seed: 566
+  one_page: true
+  goal: Apply for child benefit from 1 May 2027. Enter the children in this order. Mats, born 11 March
+    2023, lives with me. Use the bank account in my profile.
+  profile:
+    vorname: Minh
+    nachname: Trần
+    geburtsdatum: 27.09.2003
+    geburtsort: Hanoi
+    familienstand: geschieden
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Schillerstraße 113
+    plz: '18055'
+    ort: Rostock
+    email: person910@example.org
+    iban: DE13 9516 1414 9601 9858 18
+    steuer_id: '55229546792'
+    versichertennummer: Y383110036
+  expected:
+    vorname: Minh
+    nachname: Trần
+    geburtsdatum: 27.09.2003
+    familienstand: geschieden
+    strasse: Schillerstraße 113
+    plz: '18055'
+    ort: Rostock
+    kind1_vorname: Mats
+    kind1_geburtsdatum: 11.03.2023
+    kind1_haushalt: Ja
+    steuer_id: '55229546792'
+    iban: DE13951614149601985818
+    konto_eigen: Ja
+    beginn: 01.05.2027
+- id: kindergeld_23
+  portal: kindergeld
+  difficulty: medium
+  language: de
+  seed: 630
+  goal: Beantrage Kindergeld ab dem 1. März 2027. Trage die Kinder in dieser Reihenfolge ein. Noah, geboren
+    am 16.06.2013, lebt bei mir. Jakob, geboren am 19. September 2019, lebt bei mir. Nimm das Konto aus
+    meinem Profil.
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 28.03.1973
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Ahornweg 77
+    plz: '55116'
+    ort: Mainz
+    email: person743@example.org
+    iban: DE83 9583 0499 1505 5002 50
+    steuer_id: '95983709612'
+    versichertennummer: S225901958
+  expected:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 28.03.1973
+    familienstand: verheiratet
+    strasse: Ahornweg 77
+    plz: '55116'
+    ort: Mainz
+    kind1_vorname: Noah
+    kind1_geburtsdatum: 16.06.2013
+    kind1_haushalt: Ja
+    kind2_vorname: Jakob
+    kind2_geburtsdatum: 19.09.2019
+    kind2_haushalt: Ja
+    steuer_id: '95983709612'
+    iban: DE83958304991505500250
+    konto_eigen: Ja
+    beginn: 01.03.2027
+- id: kindergeld_24
+  portal: kindergeld
+  difficulty: hard
+  language: en
+  seed: 896
+  goal: 'Apply for child benefit from 1 May 2027. Enter the children in this order. Ylva, born 22 June
+    2015, does not live with me but at Ahornweg 50a, 18055 Rostock. Emma, born 3 February 2024, lives
+    with me. Mats, born 21 July 2016, lives with me. Ben, born 17 April 2020, lives with me. The address
+    in my profile is out of date. I now live at Am Mühlbach 42a, 66111 Saarbrücken. Do not use the account
+    in my profile but my new one: DE74 9156 2173 6290 6254 23.'
+  profile:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 04.06.1993
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 102
+    plz: '99084'
+    ort: Erfurt
+    email: person180@example.org
+    iban: DE84 9215 5518 4230 5338 13
+    steuer_id: '91954786156'
+    versichertennummer: S876423895
+  expected:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 04.06.1993
+    familienstand: verheiratet
+    strasse: Am Mühlbach 42a
+    plz: '66111'
+    ort: Saarbrücken
+    kind1_vorname: Ylva
+    kind1_geburtsdatum: 22.06.2015
+    kind1_haushalt: Nein
+    kind1_adresse: Ahornweg 50a, 18055 Rostock
+    kind2_vorname: Emma
+    kind2_geburtsdatum: 03.02.2024
+    kind2_haushalt: Ja
+    kind3_vorname: Mats
+    kind3_geburtsdatum: 21.07.2016
+    kind3_haushalt: Ja
+    kind4_vorname: Ben
+    kind4_geburtsdatum: 17.04.2020
+    kind4_haushalt: Ja
+    steuer_id: '91954786156'
+    iban: DE74915621736290625423
+    konto_eigen: Ja
+    beginn: 01.05.2027
+- id: kindergeld_25
+  portal: kindergeld
+  difficulty: easy
+  language: de
+  seed: 987
+  one_page: true
+  goal: Beantrage Kindergeld ab dem 01.09.2027. Trage die Kinder in dieser Reihenfolge ein. Jakob, geboren
+    am 1. August 2024, lebt bei mir. Nimm das Konto aus meinem Profil.
+  profile:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 05.10.1987
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Mozartstraße 59
+    plz: '55116'
+    ort: Mainz
+    email: person297@example.org
+    iban: DE57 9423 4279 1054 5058 08
+    steuer_id: '42120236212'
+    versichertennummer: T362373270
+  expected:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 05.10.1987
+    familienstand: geschieden
+    strasse: Mozartstraße 59
+    plz: '55116'
+    ort: Mainz
+    kind1_vorname: Jakob
+    kind1_geburtsdatum: 01.08.2024
+    kind1_haushalt: Ja
+    steuer_id: '42120236212'
+    iban: DE57942342791054505808
+    konto_eigen: Ja
+    beginn: 01.09.2027
+- id: bafoeg_13
+  portal: bafoeg
+  difficulty: easy
+  language: de
+  seed: 303
+  one_page: true
+  files:
+  - immatrikulation.pdf
+  goal: 'Beantrage Förderung für mein Studium: Maschinenbau, Bachelor, 1. Fachsemester, Universität Musterstadt.
+    Ich wohne bei meinen Eltern, Miete 0. Eigenes Einkommen habe ich nicht. Vermögen: 3.800 Euro. Die
+    Bescheinigung liegt als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 09.08.1977
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 18
+    plz: '30159'
+    ort: Hannover
+    email: person448@example.org
+    iban: DE89 9287 0308 2736 1222 85
+    steuer_id: '25249670680'
+    versichertennummer: U049089943
+  expected:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 09.08.1977
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 18
+    plz: '30159'
+    ort: Hannover
+    hochschule: Universität Musterstadt
+    studienfach: Maschinenbau
+    abschluss: Bachelor
+    fachsemester: '1'
+    bescheinigung: immatrikulation.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Nein
+    vermoegen: '3800'
+    iban: DE89928703082736122285
+- id: bafoeg_14
+  portal: bafoeg
+  difficulty: medium
+  language: en
+  seed: 538
+  files:
+  - immatrikulation.pdf
+  goal: Apply for student aid. I study Romanistik (Master, semester 8) at Universität Musterstadt. I live
+    in a shared flat and pay 570 euros in rent. I have no income of my own. I have 5,650 euros in savings.
+    The certificate is attached. Use the bank account in my profile.
+  profile:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 16.10.1974
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Lessingstraße 21
+    plz: '55116'
+    ort: Mainz
+    email: person219@example.org
+    iban: DE52 9643 0353 9015 4905 80
+    steuer_id: '24012252686'
+    versichertennummer: S389201599
+  expected:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 16.10.1974
+    staatsangehoerigkeit: französisch
+    strasse: Lessingstraße 21
+    plz: '55116'
+    ort: Mainz
+    hochschule: Universität Musterstadt
+    studienfach: Romanistik
+    abschluss: Master
+    fachsemester: '8'
+    bescheinigung: immatrikulation.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '570'
+    einkommen_ja: Nein
+    vermoegen: '5650'
+    iban: DE52964303539015490580
+- id: bafoeg_15
+  portal: bafoeg
+  difficulty: hard
+  language: de
+  seed: 511
+  files:
+  - immatrikulation_2025.pdf
+  - immatrikulation_2027.pdf
+  goal: 'Beantrage Förderung für mein Studium: Maschinenbau, Bachelor, 1. Fachsemester, Universität Musterstadt.
+    Ich wohne bei meinen Eltern, Miete 0. Eigenes Einkommen habe ich nicht. Vermögen: 1.800 Euro. Lade
+    die Bescheinigung von 2027 hoch, nicht die alte. Die Adresse im Profil ist veraltet, ich wohne jetzt
+    hier: Schillerstraße 7a, 30159 Hannover. Nimm nicht das Konto aus dem Profil, sondern mein neues:
+    DE92 9602 0702 5114 8505 01.'
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.12.1983
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Ahornweg 94
+    plz: '66111'
+    ort: Saarbrücken
+    email: person384@example.org
+    iban: DE98 9306 9570 2164 4366 06
+    steuer_id: '75584432324'
+    versichertennummer: M594409783
+  expected:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.12.1983
+    staatsangehoerigkeit: portugiesisch
+    strasse: Schillerstraße 7a
+    plz: '30159'
+    ort: Hannover
+    hochschule: Universität Musterstadt
+    studienfach: Maschinenbau
+    abschluss: Bachelor
+    fachsemester: '1'
+    bescheinigung: immatrikulation_2027.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Nein
+    vermoegen: '1800'
+    iban: DE92960207025114850501
+- id: bafoeg_16
+  portal: bafoeg
+  difficulty: easy
+  language: en
+  seed: 766
+  one_page: true
+  files:
+  - immatrikulation.pdf
+  goal: Apply for student aid. I study Statistik (Bachelor, semester 2) at Hochschule Musterstadt. I live
+    in a shared flat and pay 440 euros in rent. I have no income of my own. I have 2,550 euros in savings.
+    The certificate is attached. Use the bank account in my profile.
+  profile:
+    vorname: Chloé
+    nachname: Lefèvre
+    geburtsdatum: 04.02.1983
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Ahornweg 87
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person588@example.org
+    iban: DE74 9520 5230 7137 5420 12
+    steuer_id: '52936499374'
+    versichertennummer: C760729478
+  expected:
+    vorname: Chloé
+    nachname: Lefèvre
+    geburtsdatum: 04.02.1983
+    staatsangehoerigkeit: französisch
+    strasse: Ahornweg 87
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    hochschule: Hochschule Musterstadt
+    studienfach: Statistik
+    abschluss: Bachelor
+    fachsemester: '2'
+    bescheinigung: immatrikulation.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '440'
+    einkommen_ja: Nein
+    vermoegen: '2550'
+    iban: DE74952052307137542012
+- id: bafoeg_17
+  portal: bafoeg
+  difficulty: medium
+  language: de
+  seed: 860
+  files:
+  - immatrikulation.pdf
+  goal: 'Beantrage Förderung für mein Studium: Romanistik, Master, 6. Fachsemester, Hochschule Musterstadt.
+    Ich wohne in einer WG und zahle 550 Euro Miete. Ich verdiene 5.760 Euro brutto im Jahr. Vermögen:
+    3.000 Euro. Die Bescheinigung liegt als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 28.06.1991
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Unter den Ulmen 32
+    plz: '24103'
+    ort: Kiel
+    email: person131@example.org
+    iban: DE38 9424 7394 5113 6663 04
+    steuer_id: '47982921259'
+    versichertennummer: B480844243
+  expected:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 28.06.1991
+    staatsangehoerigkeit: portugiesisch
+    strasse: Unter den Ulmen 32
+    plz: '24103'
+    ort: Kiel
+    hochschule: Hochschule Musterstadt
+    studienfach: Romanistik
+    abschluss: Master
+    fachsemester: '6'
+    bescheinigung: immatrikulation.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '550'
+    einkommen_ja: Ja
+    einkommen: '5760'
+    vermoegen: '3000'
+    iban: DE38942473945113666304
+- id: bafoeg_18
+  portal: bafoeg
+  difficulty: hard
+  language: en
+  seed: 989
+  files:
+  - immatrikulation_2025.pdf
+  - immatrikulation_2027.pdf
+  goal: 'Apply for student aid. I study Romanistik (Master, semester 4) at Universität Musterstadt. I
+    live in a shared flat and pay 660 euros plus 110 euros for heating and water. Enter the sum as the
+    rent. I have no income of my own. I have 5,700 euros in savings. Upload the certificate from 2027,
+    not the old one. The address in my profile is out of date. I now live at Unter den Ulmen 74, 99084
+    Erfurt. Do not use the account in my profile but my new one: DE81 9621 2346 7827 6942 36.'
+  profile:
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 02.02.1979
+    geburtsort: Bursa
+    familienstand: geschieden
+    staatsangehoerigkeit: türkisch
+    strasse: Am Mühlbach 57a
+    plz: '65183'
+    ort: Wiesbaden
+    email: person225@example.org
+    iban: DE81 9111 1198 9040 8777 54
+    steuer_id: '38543683146'
+    versichertennummer: P738682623
+  expected:
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 02.02.1979
+    staatsangehoerigkeit: türkisch
+    strasse: Unter den Ulmen 74
+    plz: '99084'
+    ort: Erfurt
+    hochschule: Universität Musterstadt
+    studienfach: Romanistik
+    abschluss: Master
+    fachsemester: '4'
+    bescheinigung: immatrikulation_2027.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '770'
+    einkommen_ja: Nein
+    vermoegen: '5700'
+    iban: DE81962123467827694236
+- id: bafoeg_19
+  portal: bafoeg
+  difficulty: easy
+  language: de
+  seed: 692
+  one_page: true
+  files:
+  - immatrikulation.pdf
+  goal: 'Beantrage Förderung für mein Studium: Pharmazie, Bachelor, 5. Fachsemester, Universität Musterstadt.
+    Ich wohne in einer WG und zahle 480 Euro Miete. Ich verdiene 3.120 Euro brutto im Jahr. Vermögen:
+    1.000 Euro. Die Bescheinigung liegt als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 21.10.1993
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 40a
+    plz: '18055'
+    ort: Rostock
+    email: person635@example.org
+    iban: DE23 9023 0512 9073 7720 43
+    steuer_id: '56405309531'
+    versichertennummer: D710396368
+  expected:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 21.10.1993
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 40a
+    plz: '18055'
+    ort: Rostock
+    hochschule: Universität Musterstadt
+    studienfach: Pharmazie
+    abschluss: Bachelor
+    fachsemester: '5'
+    bescheinigung: immatrikulation.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '480'
+    einkommen_ja: Ja
+    einkommen: '3120'
+    vermoegen: '1000'
+    iban: DE23902305129073772043
+- id: bafoeg_20
+  portal: bafoeg
+  difficulty: medium
+  language: en
+  seed: 650
+  files:
+  - immatrikulation.pdf
+  goal: Apply for student aid. I study Romanistik (Bachelor, semester 7) at Universität Musterstadt. I
+    live with my parents and pay no rent. I have no income of my own. I have 400 euros in savings. The
+    certificate is attached. Use the bank account in my profile.
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.04.1988
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 112
+    plz: '48143'
+    ort: Münster
+    email: person522@example.org
+    iban: DE92 9016 9372 9200 8165 66
+    steuer_id: '64606731884'
+    versichertennummer: N668602665
+  expected:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.04.1988
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 112
+    plz: '48143'
+    ort: Münster
+    hochschule: Universität Musterstadt
+    studienfach: Romanistik
+    abschluss: Bachelor
+    fachsemester: '7'
+    bescheinigung: immatrikulation.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Nein
+    vermoegen: '400'
+    iban: DE92901693729200816566
+- id: bafoeg_21
+  portal: bafoeg
+  difficulty: hard
+  language: de
+  seed: 742
+  files:
+  - immatrikulation_2025.pdf
+  - immatrikulation_2027.pdf
+  goal: 'Beantrage Förderung für mein Studium: Romanistik, Master, 6. Fachsemester, Universität Musterstadt.
+    Ich wohne bei meinen Eltern, Miete 0. Ich verdiene 240 Euro im Monat, zwölf Monate im Jahr. Vermögen:
+    3.750 Euro. Lade die Bescheinigung von 2027 hoch, nicht die alte. Die Adresse im Profil ist veraltet,
+    ich wohne jetzt hier: Schillerstraße 119, 48143 Münster. Nimm nicht das Konto aus dem Profil, sondern
+    mein neues: DE67 9306 4924 2935 1979 95.'
+  profile:
+    vorname: Till
+    nachname: Schäfer
+    geburtsdatum: 28.11.2003
+    geburtsort: Erfurt
+    familienstand: ledig
+    staatsangehoerigkeit: deutsch
+    strasse: Mozartstraße 131
+    plz: '66111'
+    ort: Saarbrücken
+    email: person834@example.org
+    iban: DE10 9248 4796 4608 0933 56
+    steuer_id: '43660973992'
+    versichertennummer: C371638957
+  expected:
+    vorname: Till
+    nachname: Schäfer
+    geburtsdatum: 28.11.2003
+    staatsangehoerigkeit: deutsch
+    strasse: Schillerstraße 119
+    plz: '48143'
+    ort: Münster
+    hochschule: Universität Musterstadt
+    studienfach: Romanistik
+    abschluss: Master
+    fachsemester: '6'
+    bescheinigung: immatrikulation_2027.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Ja
+    einkommen: '2880'
+    vermoegen: '3750'
+    iban: DE67930649242935197995
+- id: bafoeg_22
+  portal: bafoeg
+  difficulty: easy
+  language: en
+  seed: 558
+  one_page: true
+  files:
+  - immatrikulation.pdf
+  goal: Apply for student aid. I study Geografie (Master, semester 4) at Hochschule Musterstadt. I live
+    in a shared flat and pay 490 euros in rent. I earn 6,240 euros a year before tax. I have 150 euros
+    in savings. The certificate is attached. Use the bank account in my profile.
+  profile:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 16.06.1985
+    geburtsort: Bursa
+    familienstand: verheiratet
+    staatsangehoerigkeit: türkisch
+    strasse: Am Mühlbach 124
+    plz: '66111'
+    ort: Saarbrücken
+    email: person879@example.org
+    iban: DE11 9159 3376 7730 2178 80
+    steuer_id: '43474447883'
+    versichertennummer: R182002884
+  expected:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 16.06.1985
+    staatsangehoerigkeit: türkisch
+    strasse: Am Mühlbach 124
+    plz: '66111'
+    ort: Saarbrücken
+    hochschule: Hochschule Musterstadt
+    studienfach: Geografie
+    abschluss: Master
+    fachsemester: '4'
+    bescheinigung: immatrikulation.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '490'
+    einkommen_ja: Ja
+    einkommen: '6240'
+    vermoegen: '150'
+    iban: DE11915933767730217880
+- id: bafoeg_23
+  portal: bafoeg
+  difficulty: medium
+  language: de
+  seed: 303
+  files:
+  - immatrikulation.pdf
+  goal: 'Beantrage Förderung für mein Studium: Maschinenbau, Master, 6. Fachsemester, Universität Musterstadt.
+    Ich wohne bei meinen Eltern, Miete 0. Eigenes Einkommen habe ich nicht. Vermögen: 800 Euro. Die Bescheinigung
+    liegt als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 16.04.2000
+    geburtsort: Pune
+    familienstand: geschieden
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 134
+    plz: '65183'
+    ort: Wiesbaden
+    email: person841@example.org
+    iban: DE44 9858 1808 9140 9612 45
+    steuer_id: '40888531361'
+    versichertennummer: L479393137
+  expected:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 16.04.2000
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 134
+    plz: '65183'
+    ort: Wiesbaden
+    hochschule: Universität Musterstadt
+    studienfach: Maschinenbau
+    abschluss: Master
+    fachsemester: '6'
+    bescheinigung: immatrikulation.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Nein
+    vermoegen: '800'
+    iban: DE44985818089140961245
+- id: bafoeg_24
+  portal: bafoeg
+  difficulty: hard
+  language: en
+  seed: 696
+  files:
+  - immatrikulation_2025.pdf
+  - immatrikulation_2027.pdf
+  goal: Apply for student aid. I study Maschinenbau (Master, semester 3) at Universität Musterstadt. I
+    live in a shared flat and pay 320 euros plus 40 euros for heating and water. Enter the sum as the
+    rent. I have no income of my own. I have 3,000 euros in savings. Upload the certificate from 2027,
+    not the old one. Use the bank account in my profile.
+  profile:
+    vorname: Andrij
+    nachname: Kowalenko
+    geburtsdatum: 27.03.1983
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Mozartstraße 107a
+    plz: '48143'
+    ort: Münster
+    email: person875@example.org
+    iban: DE19 9702 4237 9752 3941 35
+    steuer_id: '29559469781'
+    versichertennummer: S120351171
+  expected:
+    vorname: Andrij
+    nachname: Kowalenko
+    geburtsdatum: 27.03.1983
+    staatsangehoerigkeit: ukrainisch
+    strasse: Mozartstraße 107a
+    plz: '48143'
+    ort: Münster
+    hochschule: Universität Musterstadt
+    studienfach: Maschinenbau
+    abschluss: Master
+    fachsemester: '3'
+    bescheinigung: immatrikulation_2027.pdf
+    wohnform: eigene Wohnung oder WG
+    miete: '360'
+    einkommen_ja: Nein
+    vermoegen: '3000'
+    iban: DE19970242379752394135
+- id: bafoeg_25
+  portal: bafoeg
+  difficulty: easy
+  language: de
+  seed: 528
+  one_page: true
+  files:
+  - immatrikulation.pdf
+  goal: 'Beantrage Förderung für mein Studium: Romanistik, Bachelor, 4. Fachsemester, Hochschule Musterstadt.
+    Ich wohne bei meinen Eltern, Miete 0. Eigenes Einkommen habe ich nicht. Vermögen: 2.500 Euro. Die
+    Bescheinigung liegt als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.11.1990
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Schillerstraße 139
+    plz: '66111'
+    ort: Saarbrücken
+    email: person209@example.org
+    iban: DE09 9818 3957 8201 3354 15
+    steuer_id: '17039297562'
+    versichertennummer: V986897926
+  expected:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.11.1990
+    staatsangehoerigkeit: portugiesisch
+    strasse: Schillerstraße 139
+    plz: '66111'
+    ort: Saarbrücken
+    hochschule: Hochschule Musterstadt
+    studienfach: Romanistik
+    abschluss: Bachelor
+    fachsemester: '4'
+    bescheinigung: immatrikulation.pdf
+    wohnform: bei den Eltern
+    miete: '0'
+    einkommen_ja: Nein
+    vermoegen: '2500'
+    iban: DE09981839578201335415
+- id: rundfunk_01
+  portal: rundfunk
+  difficulty: easy
+  language: de
+  seed: 490
+  one_page: true
+  goal: 'Melde der Beitragsstelle meinen Umzug am 26. Oktober 2027. Meine Beitragsnummer ist 767543319.
+    Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Ahornweg 115a, 18055 Rostock. Dort zahlt
+    noch niemand. Ich möchte vierteljährlich zahlen. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 05.03.1977
+    geburtsort: Bursa
+    familienstand: verheiratet
+    staatsangehoerigkeit: türkisch
+    strasse: Bahnhofstraße 131a
+    plz: '24103'
+    ort: Kiel
+    email: person145@example.org
+    iban: DE12 9038 9079 0571 1922 47
+    steuer_id: '37362529263'
+    versichertennummer: N678085869
+  expected:
+    beitragsnummer: '767543319'
+    vorname: Selin
+    nachname: Şahin
+    geburtsdatum: 05.03.1977
+    alt_strasse: Bahnhofstraße 131a
+    alt_plz: '24103'
+    alt_ort: Kiel
+    strasse: Ahornweg 115a
+    plz: '18055'
+    ort: Rostock
+    umzugsdatum: 26.10.2027
+    zahlt_schon: Nein
+    zahlungsweise: vierteljährlich
+    iban: DE12903890790571192247
+- id: rundfunk_02
+  portal: rundfunk
+  difficulty: medium
+  language: en
+  seed: 776
+  goal: Report my move on 9 May 2027 to the fee office. My fee number is 624023214. My old home is the
+    address in my profile. My new home is Lessingstraße 69, 99084 Erfurt. Alex Arnold already pays the
+    fee there, fee number 895510090.
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.12.2003
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Fichtenweg 6a
+    plz: '30159'
+    ort: Hannover
+    email: person320@example.org
+    iban: DE03 9073 2164 4051 6405 84
+    steuer_id: '39285918565'
+    versichertennummer: A200342507
+  expected:
+    beitragsnummer: '624023214'
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 21.12.2003
+    alt_strasse: Fichtenweg 6a
+    alt_plz: '30159'
+    alt_ort: Hannover
+    strasse: Lessingstraße 69
+    plz: '99084'
+    ort: Erfurt
+    umzugsdatum: 09.05.2027
+    zahlt_schon: Ja
+    andere_person: Alex Arnold
+    andere_nummer: '895510090'
+- id: rundfunk_03
+  portal: rundfunk
+  difficulty: hard
+  language: de
+  seed: 803
+  expire_at: 3
+  goal: 'Melde der Beitragsstelle meinen Umzug am 10. Mai 2027. Meine Beitragsnummer ist 775 821 219.
+    Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Alte Poststraße 139a, 90402 Nürnberg. Dort
+    zahlt noch niemand. Ich möchte jährlich zahlen. Nimm nicht das Konto aus dem Profil, sondern mein
+    neues: DE86 9565 7451 9387 8135 10. Falls die Sitzung abläuft, fang neu an.'
+  profile:
+    vorname: Minh
+    nachname: Trần
+    geburtsdatum: 28.09.1968
+    geburtsort: Hanoi
+    familienstand: verheiratet
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Lessingstraße 60
+    plz: '30159'
+    ort: Hannover
+    email: person604@example.org
+    iban: DE43 9952 1293 9298 0250 01
+    steuer_id: '50082374855'
+    versichertennummer: S420676042
+  expected:
+    beitragsnummer: '775821219'
+    vorname: Minh
+    nachname: Trần
+    geburtsdatum: 28.09.1968
+    alt_strasse: Lessingstraße 60
+    alt_plz: '30159'
+    alt_ort: Hannover
+    strasse: Alte Poststraße 139a
+    plz: '90402'
+    ort: Nürnberg
+    umzugsdatum: 10.05.2027
+    zahlt_schon: Nein
+    zahlungsweise: jährlich
+    iban: DE86956574519387813510
+- id: rundfunk_04
+  portal: rundfunk
+  difficulty: easy
+  language: en
+  seed: 789
+  one_page: true
+  goal: Report my move on 23 May 2027 to the fee office. My fee number is 211798554. My old home is the
+    address in my profile. My new home is Bahnhofstraße 62a, 48143 Münster. Nobody pays there yet. I want
+    to pay every six months. Use the bank account in my profile.
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 23.02.2000
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Fichtenweg 56a
+    plz: '30159'
+    ort: Hannover
+    email: person268@example.org
+    iban: DE50 9695 5944 0642 6794 65
+    steuer_id: '32632396821'
+    versichertennummer: R294454226
+  expected:
+    beitragsnummer: '211798554'
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 23.02.2000
+    alt_strasse: Fichtenweg 56a
+    alt_plz: '30159'
+    alt_ort: Hannover
+    strasse: Bahnhofstraße 62a
+    plz: '48143'
+    ort: Münster
+    umzugsdatum: 23.05.2027
+    zahlt_schon: Nein
+    zahlungsweise: halbjährlich
+    iban: DE50969559440642679465
+- id: rundfunk_05
+  portal: rundfunk
+  difficulty: medium
+  language: de
+  seed: 576
+  goal: 'Melde der Beitragsstelle meinen Umzug am 21. Juli 2027. Meine Beitragsnummer ist 808604327. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Mozartstraße 120a, 90402 Nürnberg. Dort zahlt
+    schon Robin Vogel den Beitrag, Beitragsnummer 321426007.'
+  profile:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 01.04.1991
+    geburtsort: Bursa
+    familienstand: geschieden
+    staatsangehoerigkeit: türkisch
+    strasse: Unter den Ulmen 88a
+    plz: '86150'
+    ort: Augsburg
+    email: person982@example.org
+    iban: DE90 9950 5082 5173 7079 33
+    steuer_id: '96199141229'
+    versichertennummer: N366739613
+  expected:
+    beitragsnummer: '808604327'
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 01.04.1991
+    alt_strasse: Unter den Ulmen 88a
+    alt_plz: '86150'
+    alt_ort: Augsburg
+    strasse: Mozartstraße 120a
+    plz: '90402'
+    ort: Nürnberg
+    umzugsdatum: 21.07.2027
+    zahlt_schon: Ja
+    andere_person: Robin Vogel
+    andere_nummer: '321426007'
+- id: rundfunk_06
+  portal: rundfunk
+  difficulty: hard
+  language: en
+  seed: 980
+  goal: Report my move on 9 November 2027 to the fee office. My fee number is 477 715 653. My old home
+    is the address in my profile. My new home is Schillerstraße 31, 04109 Leipzig. Alex Kaiser already
+    pays the fee there, fee number 276158090.
+  profile:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 26.05.1969
+    geburtsort: Bursa
+    familienstand: geschieden
+    staatsangehoerigkeit: türkisch
+    strasse: Unter den Ulmen 61
+    plz: '24103'
+    ort: Kiel
+    email: person370@example.org
+    iban: DE37 9960 6782 5606 0441 70
+    steuer_id: '78091060526'
+    versichertennummer: C086748914
+  expected:
+    beitragsnummer: '477715653'
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 26.05.1969
+    alt_strasse: Unter den Ulmen 61
+    alt_plz: '24103'
+    alt_ort: Kiel
+    strasse: Schillerstraße 31
+    plz: 04109
+    ort: Leipzig
+    umzugsdatum: 09.11.2027
+    zahlt_schon: Ja
+    andere_person: Alex Kaiser
+    andere_nummer: '276158090'
+- id: rundfunk_07
+  portal: rundfunk
+  difficulty: easy
+  language: de
+  seed: 380
+  one_page: true
+  goal: 'Melde der Beitragsstelle meinen Umzug am 14.11.2027. Meine Beitragsnummer ist 699087928. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Am Mühlbach 23, 48143 Münster. Dort zahlt schon
+    Alex Kaiser den Beitrag, Beitragsnummer 292092152.'
+  profile:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 01.03.1982
+    geburtsort: Hanoi
+    familienstand: verheiratet
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Gartenstraße 100a
+    plz: '65183'
+    ort: Wiesbaden
+    email: person563@example.org
+    iban: DE02 9354 1440 4847 7622 04
+    steuer_id: '16428227842'
+    versichertennummer: G526371622
+  expected:
+    beitragsnummer: '699087928'
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 01.03.1982
+    alt_strasse: Gartenstraße 100a
+    alt_plz: '65183'
+    alt_ort: Wiesbaden
+    strasse: Am Mühlbach 23
+    plz: '48143'
+    ort: Münster
+    umzugsdatum: 14.11.2027
+    zahlt_schon: Ja
+    andere_person: Alex Kaiser
+    andere_nummer: '292092152'
+- id: rundfunk_08
+  portal: rundfunk
+  difficulty: medium
+  language: en
+  seed: 943
+  goal: Report my move on 10 August 2027 to the fee office. My fee number is 641811584. My old home is
+    the address in my profile. My new home is Mozartstraße 104, 90402 Nürnberg. Kim Arnold already pays
+    the fee there, fee number 243534427.
+  profile:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 17.02.1969
+    geburtsort: Lyon
+    familienstand: ledig
+    staatsangehoerigkeit: französisch
+    strasse: Fichtenweg 11
+    plz: '55116'
+    ort: Mainz
+    email: person848@example.org
+    iban: DE45 9544 9039 0884 3617 53
+    steuer_id: '55638701450'
+    versichertennummer: L128154031
+  expected:
+    beitragsnummer: '641811584'
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 17.02.1969
+    alt_strasse: Fichtenweg 11
+    alt_plz: '55116'
+    alt_ort: Mainz
+    strasse: Mozartstraße 104
+    plz: '90402'
+    ort: Nürnberg
+    umzugsdatum: 10.08.2027
+    zahlt_schon: Ja
+    andere_person: Kim Arnold
+    andere_nummer: '243534427'
+- id: rundfunk_09
+  portal: rundfunk
+  difficulty: hard
+  language: de
+  seed: 862
+  goal: 'Melde der Beitragsstelle meinen Umzug am 24. Dezember 2027. Meine Beitragsnummer ist 659 035
+    723. Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Bahnhofstraße 29, 55116 Mainz. Dort
+    zahlt schon Kim Kaiser den Beitrag, Beitragsnummer 502919841.'
+  profile:
+    vorname: Greta
+    nachname: Schäfer
+    geburtsdatum: 11.04.1997
+    geburtsort: Erfurt
+    familienstand: geschieden
+    staatsangehoerigkeit: deutsch
+    strasse: Kirchgasse 17a
+    plz: '65183'
+    ort: Wiesbaden
+    email: person259@example.org
+    iban: DE27 9075 7859 4702 1095 47
+    steuer_id: '68478560263'
+    versichertennummer: L206318085
+  expected:
+    beitragsnummer: '659035723'
+    vorname: Greta
+    nachname: Schäfer
+    geburtsdatum: 11.04.1997
+    alt_strasse: Kirchgasse 17a
+    alt_plz: '65183'
+    alt_ort: Wiesbaden
+    strasse: Bahnhofstraße 29
+    plz: '55116'
+    ort: Mainz
+    umzugsdatum: 24.12.2027
+    zahlt_schon: Ja
+    andere_person: Kim Kaiser
+    andere_nummer: '502919841'
+- id: rundfunk_10
+  portal: rundfunk
+  difficulty: easy
+  language: en
+  seed: 425
+  one_page: true
+  goal: Report my move on 10 May 2027 to the fee office. My fee number is 585506887. My old home is the
+    address in my profile. My new home is Bahnhofstraße 45a, 30159 Hannover. Alex Arnold already pays
+    the fee there, fee number 863042400.
+  profile:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 04.08.1992
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Kirchgasse 106
+    plz: '66111'
+    ort: Saarbrücken
+    email: person474@example.org
+    iban: DE30 9679 9998 0764 7532 43
+    steuer_id: '59724952209'
+    versichertennummer: F969731964
+  expected:
+    beitragsnummer: '585506887'
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 04.08.1992
+    alt_strasse: Kirchgasse 106
+    alt_plz: '66111'
+    alt_ort: Saarbrücken
+    strasse: Bahnhofstraße 45a
+    plz: '30159'
+    ort: Hannover
+    umzugsdatum: 10.05.2027
+    zahlt_schon: Ja
+    andere_person: Alex Arnold
+    andere_nummer: '863042400'
+- id: rundfunk_11
+  portal: rundfunk
+  difficulty: medium
+  language: de
+  seed: 616
+  goal: 'Melde der Beitragsstelle meinen Umzug am 4. Februar 2027. Meine Beitragsnummer ist 238027282.
+    Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Am Mühlbach 48, 99084 Erfurt. Dort zahlt
+    noch niemand. Ich möchte halbjährlich zahlen. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 07.05.1988
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Unter den Ulmen 78a
+    plz: 04109
+    ort: Leipzig
+    email: person719@example.org
+    iban: DE06 9593 6084 7248 7996 86
+    steuer_id: '79172270217'
+    versichertennummer: K329493789
+  expected:
+    beitragsnummer: '238027282'
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 07.05.1988
+    alt_strasse: Unter den Ulmen 78a
+    alt_plz: 04109
+    alt_ort: Leipzig
+    strasse: Am Mühlbach 48
+    plz: '99084'
+    ort: Erfurt
+    umzugsdatum: 04.02.2027
+    zahlt_schon: Nein
+    zahlungsweise: halbjährlich
+    iban: DE06959360847248799686
+- id: rundfunk_12
+  portal: rundfunk
+  difficulty: hard
+  language: en
+  seed: 528
+  goal: 'Report my move on 7 November 2027 to the fee office. My fee number is 830 533 145. My old home
+    is the address in my profile. My new home is Ahornweg 69a, 55116 Mainz. Nobody pays there yet. I want
+    to pay every three months. Do not use the account in my profile but my new one: DE32 9310 7390 9437
+    6787 04.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 18.07.1977
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 83a
+    plz: '86150'
+    ort: Augsburg
+    email: person526@example.org
+    iban: DE26 9098 8941 9220 3181 41
+    steuer_id: '57880480706'
+    versichertennummer: U284722614
+  expected:
+    beitragsnummer: '830533145'
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 18.07.1977
+    alt_strasse: Alte Poststraße 83a
+    alt_plz: '86150'
+    alt_ort: Augsburg
+    strasse: Ahornweg 69a
+    plz: '55116'
+    ort: Mainz
+    umzugsdatum: 07.11.2027
+    zahlt_schon: Nein
+    zahlungsweise: vierteljährlich
+    iban: DE32931073909437678704
+- id: rundfunk_13
+  portal: rundfunk
+  difficulty: easy
+  language: de
+  seed: 658
+  one_page: true
+  goal: 'Melde der Beitragsstelle meinen Umzug am 27.12.2027. Meine Beitragsnummer ist 480469031. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Kirchgasse 12, 66111 Saarbrücken. Dort zahlt
+    noch niemand. Ich möchte jährlich zahlen. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 23.07.1980
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Fichtenweg 3a
+    plz: '24103'
+    ort: Kiel
+    email: person427@example.org
+    iban: DE19 9135 1248 4109 0383 82
+    steuer_id: '82229095132'
+    versichertennummer: U027892829
+  expected:
+    beitragsnummer: '480469031'
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 23.07.1980
+    alt_strasse: Fichtenweg 3a
+    alt_plz: '24103'
+    alt_ort: Kiel
+    strasse: Kirchgasse 12
+    plz: '66111'
+    ort: Saarbrücken
+    umzugsdatum: 27.12.2027
+    zahlt_schon: Nein
+    zahlungsweise: jährlich
+    iban: DE19913512484109038382
+- id: rundfunk_14
+  portal: rundfunk
+  difficulty: medium
+  language: en
+  seed: 327
+  goal: Report my move on 24 November 2027 to the fee office. My fee number is 958768786. My old home
+    is the address in my profile. My new home is Bahnhofstraße 47, 79098 Freiburg im Breisgau. Kim Arnold
+    already pays the fee there, fee number 574191161.
+  profile:
+    vorname: Emre
+    nachname: Şahin
+    geburtsdatum: 17.06.1996
+    geburtsort: Bursa
+    familienstand: ledig
+    staatsangehoerigkeit: türkisch
+    strasse: Kirchgasse 87
+    plz: '99084'
+    ort: Erfurt
+    email: person103@example.org
+    iban: DE23 9234 8543 8673 7371 38
+    steuer_id: '28457289552'
+    versichertennummer: D906373114
+  expected:
+    beitragsnummer: '958768786'
+    vorname: Emre
+    nachname: Şahin
+    geburtsdatum: 17.06.1996
+    alt_strasse: Kirchgasse 87
+    alt_plz: '99084'
+    alt_ort: Erfurt
+    strasse: Bahnhofstraße 47
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    umzugsdatum: 24.11.2027
+    zahlt_schon: Ja
+    andere_person: Kim Arnold
+    andere_nummer: '574191161'
+- id: rundfunk_15
+  portal: rundfunk
+  difficulty: hard
+  language: de
+  seed: 930
+  goal: 'Melde der Beitragsstelle meinen Umzug am 10.09.2027. Meine Beitragsnummer ist 256 609 162. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Alte Poststraße 38, 04109 Leipzig. Dort zahlt
+    schon Kim Kaiser den Beitrag, Beitragsnummer 764683721.'
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 19.02.1996
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 3
+    plz: '66111'
+    ort: Saarbrücken
+    email: person422@example.org
+    iban: DE73 9141 6602 6773 5190 73
+    steuer_id: '55640184577'
+    versichertennummer: H406676173
+  expected:
+    beitragsnummer: '256609162'
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 19.02.1996
+    alt_strasse: Alte Poststraße 3
+    alt_plz: '66111'
+    alt_ort: Saarbrücken
+    strasse: Alte Poststraße 38
+    plz: 04109
+    ort: Leipzig
+    umzugsdatum: 10.09.2027
+    zahlt_schon: Ja
+    andere_person: Kim Kaiser
+    andere_nummer: '764683721'
+- id: rundfunk_16
+  portal: rundfunk
+  difficulty: easy
+  language: en
+  seed: 891
+  one_page: true
+  goal: Report my move on 1 September 2027 to the fee office. My fee number is 322434695. My old home
+    is the address in my profile. My new home is Bahnhofstraße 120, 48143 Münster. Nobody pays there yet.
+    I want to pay every six months. Use the bank account in my profile.
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 22.03.1973
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 69
+    plz: '55116'
+    ort: Mainz
+    email: person292@example.org
+    iban: DE05 9385 3532 7568 6109 16
+    steuer_id: '79853169835'
+    versichertennummer: P144521174
+  expected:
+    beitragsnummer: '322434695'
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 22.03.1973
+    alt_strasse: Alte Poststraße 69
+    alt_plz: '55116'
+    alt_ort: Mainz
+    strasse: Bahnhofstraße 120
+    plz: '48143'
+    ort: Münster
+    umzugsdatum: 01.09.2027
+    zahlt_schon: Nein
+    zahlungsweise: halbjährlich
+    iban: DE05938535327568610916
+- id: rundfunk_17
+  portal: rundfunk
+  difficulty: medium
+  language: de
+  seed: 355
+  goal: 'Melde der Beitragsstelle meinen Umzug am 03.05.2027. Meine Beitragsnummer ist 599525127. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Gartenstraße 118, 66111 Saarbrücken. Dort zahlt
+    noch niemand. Ich möchte halbjährlich zahlen. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 11.10.1972
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 69a
+    plz: 04109
+    ort: Leipzig
+    email: person865@example.org
+    iban: DE80 9582 9342 4045 9157 02
+    steuer_id: '16814438232'
+    versichertennummer: R907050560
+  expected:
+    beitragsnummer: '599525127'
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 11.10.1972
+    alt_strasse: Ahornweg 69a
+    alt_plz: 04109
+    alt_ort: Leipzig
+    strasse: Gartenstraße 118
+    plz: '66111'
+    ort: Saarbrücken
+    umzugsdatum: 03.05.2027
+    zahlt_schon: Nein
+    zahlungsweise: halbjährlich
+    iban: DE80958293424045915702
+- id: rundfunk_18
+  portal: rundfunk
+  difficulty: hard
+  language: en
+  seed: 801
+  goal: 'Report my move on 4 July 2027 to the fee office. My fee number is 177 166 935. My old home is
+    the address in my profile. My new home is Am Mühlbach 109, 24103 Kiel. Nobody pays there yet. I want
+    to pay every six months. Do not use the account in my profile but my new one: DE67 9973 4978 3796
+    2162 91.'
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 07.06.1996
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Am Mühlbach 46
+    plz: '66111'
+    ort: Saarbrücken
+    email: person470@example.org
+    iban: DE78 9143 8002 7719 6716 00
+    steuer_id: '30907933124'
+    versichertennummer: E116543137
+  expected:
+    beitragsnummer: '177166935'
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 07.06.1996
+    alt_strasse: Am Mühlbach 46
+    alt_plz: '66111'
+    alt_ort: Saarbrücken
+    strasse: Am Mühlbach 109
+    plz: '24103'
+    ort: Kiel
+    umzugsdatum: 04.07.2027
+    zahlt_schon: Nein
+    zahlungsweise: halbjährlich
+    iban: DE67997349783796216291
+- id: rundfunk_19
+  portal: rundfunk
+  difficulty: easy
+  language: de
+  seed: 568
+  one_page: true
+  goal: 'Melde der Beitragsstelle meinen Umzug am 28. Dezember 2027. Meine Beitragsnummer ist 388542876.
+    Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Bahnhofstraße 25, 65183 Wiesbaden. Dort
+    zahlt schon Kim Arnold den Beitrag, Beitragsnummer 428432373.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 20.11.1975
+    geburtsort: Pune
+    familienstand: geschieden
+    staatsangehoerigkeit: indisch
+    strasse: Schillerstraße 67
+    plz: '90402'
+    ort: Nürnberg
+    email: person767@example.org
+    iban: DE23 9347 7242 4223 8136 83
+    steuer_id: '45586498214'
+    versichertennummer: F585539573
+  expected:
+    beitragsnummer: '388542876'
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 20.11.1975
+    alt_strasse: Schillerstraße 67
+    alt_plz: '90402'
+    alt_ort: Nürnberg
+    strasse: Bahnhofstraße 25
+    plz: '65183'
+    ort: Wiesbaden
+    umzugsdatum: 28.12.2027
+    zahlt_schon: Ja
+    andere_person: Kim Arnold
+    andere_nummer: '428432373'
+- id: rundfunk_20
+  portal: rundfunk
+  difficulty: medium
+  language: en
+  seed: 529
+  goal: Report my move on 16 October 2027 to the fee office. My fee number is 392847784. My old home is
+    the address in my profile. My new home is Mozartstraße 9a, 04109 Leipzig. Alex Kaiser already pays
+    the fee there, fee number 533571021.
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.10.1988
+    geburtsort: Porto
+    familienstand: geschieden
+    staatsangehoerigkeit: portugiesisch
+    strasse: Unter den Ulmen 20
+    plz: '48143'
+    ort: Münster
+    email: person788@example.org
+    iban: DE36 9476 4883 0775 4777 25
+    steuer_id: '42993736342'
+    versichertennummer: H565357187
+  expected:
+    beitragsnummer: '392847784'
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.10.1988
+    alt_strasse: Unter den Ulmen 20
+    alt_plz: '48143'
+    alt_ort: Münster
+    strasse: Mozartstraße 9a
+    plz: 04109
+    ort: Leipzig
+    umzugsdatum: 16.10.2027
+    zahlt_schon: Ja
+    andere_person: Alex Kaiser
+    andere_nummer: '533571021'
+- id: rundfunk_21
+  portal: rundfunk
+  difficulty: hard
+  language: de
+  seed: 716
+  expire_at: 2
+  goal: 'Melde der Beitragsstelle meinen Umzug am 20.08.2027. Meine Beitragsnummer ist 989 303 699. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Gartenstraße 52, 24103 Kiel. Dort zahlt noch
+    niemand. Ich möchte vierteljährlich zahlen. Nimm das Konto aus meinem Profil. Falls die Sitzung abläuft,
+    fang neu an.'
+  profile:
+    vorname: Till
+    nachname: Schäfer
+    geburtsdatum: 23.02.1986
+    geburtsort: Erfurt
+    familienstand: geschieden
+    staatsangehoerigkeit: deutsch
+    strasse: Alte Poststraße 95a
+    plz: '55116'
+    ort: Mainz
+    email: person993@example.org
+    iban: DE47 9912 0196 7813 4112 18
+    steuer_id: '55074517216'
+    versichertennummer: U376011796
+  expected:
+    beitragsnummer: '989303699'
+    vorname: Till
+    nachname: Schäfer
+    geburtsdatum: 23.02.1986
+    alt_strasse: Alte Poststraße 95a
+    alt_plz: '55116'
+    alt_ort: Mainz
+    strasse: Gartenstraße 52
+    plz: '24103'
+    ort: Kiel
+    umzugsdatum: 20.08.2027
+    zahlt_schon: Nein
+    zahlungsweise: vierteljährlich
+    iban: DE47991201967813411218
+- id: rundfunk_22
+  portal: rundfunk
+  difficulty: easy
+  language: en
+  seed: 961
+  one_page: true
+  goal: Report my move on 8 January 2027 to the fee office. My fee number is 280327797. My old home is
+    the address in my profile. My new home is Kirchgasse 46a, 18055 Rostock. Alex Kaiser already pays
+    the fee there, fee number 924341229.
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 27.05.1982
+    geburtsort: Lwiw
+    familienstand: ledig
+    staatsangehoerigkeit: ukrainisch
+    strasse: Unter den Ulmen 41
+    plz: '48143'
+    ort: Münster
+    email: person346@example.org
+    iban: DE85 9964 1192 1182 1902 66
+    steuer_id: '80006409187'
+    versichertennummer: M497222376
+  expected:
+    beitragsnummer: '280327797'
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 27.05.1982
+    alt_strasse: Unter den Ulmen 41
+    alt_plz: '48143'
+    alt_ort: Münster
+    strasse: Kirchgasse 46a
+    plz: '18055'
+    ort: Rostock
+    umzugsdatum: 08.01.2027
+    zahlt_schon: Ja
+    andere_person: Alex Kaiser
+    andere_nummer: '924341229'
+- id: rundfunk_23
+  portal: rundfunk
+  difficulty: medium
+  language: de
+  seed: 319
+  goal: 'Melde der Beitragsstelle meinen Umzug am 21. Oktober 2027. Meine Beitragsnummer ist 429404224.
+    Alte Wohnung: die Adresse in meinem Profil. Neue Wohnung: Kirchgasse 30, 55116 Mainz. Dort zahlt schon
+    Robin Kaiser den Beitrag, Beitragsnummer 999860212.'
+  profile:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 19.10.1994
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 43
+    plz: 04109
+    ort: Leipzig
+    email: person232@example.org
+    iban: DE45 9020 0959 9736 2216 85
+    steuer_id: '83916663604'
+    versichertennummer: H869861609
+  expected:
+    beitragsnummer: '429404224'
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 19.10.1994
+    alt_strasse: Bahnhofstraße 43
+    alt_plz: 04109
+    alt_ort: Leipzig
+    strasse: Kirchgasse 30
+    plz: '55116'
+    ort: Mainz
+    umzugsdatum: 21.10.2027
+    zahlt_schon: Ja
+    andere_person: Robin Kaiser
+    andere_nummer: '999860212'
+- id: rundfunk_24
+  portal: rundfunk
+  difficulty: hard
+  language: en
+  seed: 392
+  goal: Report my move on 5 July 2027 to the fee office. My fee number is 581 983 636. My old home is
+    the address in my profile. My new home is Schillerstraße 100a, 65183 Wiesbaden. Nobody pays there
+    yet. I want to pay every three months. Use the bank account in my profile.
+  profile:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 10.10.1968
+    geburtsort: Lwiw
+    familienstand: geschieden
+    staatsangehoerigkeit: ukrainisch
+    strasse: Schillerstraße 8a
+    plz: '86150'
+    ort: Augsburg
+    email: person642@example.org
+    iban: DE42 9227 5243 2313 0320 08
+    steuer_id: '59082554929'
+    versichertennummer: V200748998
+  expected:
+    beitragsnummer: '581983636'
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 10.10.1968
+    alt_strasse: Schillerstraße 8a
+    alt_plz: '86150'
+    alt_ort: Augsburg
+    strasse: Schillerstraße 100a
+    plz: '65183'
+    ort: Wiesbaden
+    umzugsdatum: 05.07.2027
+    zahlt_schon: Nein
+    zahlungsweise: vierteljährlich
+    iban: DE42922752432313032008
+- id: rundfunk_25
+  portal: rundfunk
+  difficulty: easy
+  language: de
+  seed: 368
+  one_page: true
+  goal: 'Melde der Beitragsstelle meinen Umzug am 26.05.2027. Meine Beitragsnummer ist 269524832. Alte
+    Wohnung: die Adresse in meinem Profil. Neue Wohnung: Fichtenweg 48, 30159 Hannover. Dort zahlt noch
+    niemand. Ich möchte jährlich zahlen. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 19.02.1973
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Unter den Ulmen 58
+    plz: '55116'
+    ort: Mainz
+    email: person427@example.org
+    iban: DE23 9966 7480 0859 3994 86
+    steuer_id: '38321816416'
+    versichertennummer: Y922199075
+  expected:
+    beitragsnummer: '269524832'
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 19.02.1973
+    alt_strasse: Unter den Ulmen 58
+    alt_plz: '55116'
+    alt_ort: Mainz
+    strasse: Fichtenweg 48
+    plz: '30159'
+    ort: Hannover
+    umzugsdatum: 26.05.2027
+    zahlt_schon: Nein
+    zahlungsweise: jährlich
+    iban: DE23996674800859399486
+- id: arbeitsuchend_01
+  portal: arbeitsuchend
+  difficulty: easy
+  language: de
+  seed: 516
+  one_page: true
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 10.02.2013 bei Lindenhof Bau GmbH, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 4. Juni 2027. Der Betrieb hat mir gekündigt, Datum:
+    07.05.2027. Ich suche Arbeit im Bereich Buchhaltung, Teilzeit mit 24 Stunden pro Woche. Umkreis: 55
+    km. Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 05.03.1995
+    geburtsort: Lyon
+    familienstand: ledig
+    staatsangehoerigkeit: französisch
+    strasse: Schillerstraße 81
+    plz: '30159'
+    ort: Hannover
+    email: person822@example.org
+    iban: DE26 9591 6284 7361 4500 88
+    steuer_id: '78139753942'
+    versichertennummer: W233532778
+  expected:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 05.03.1995
+    staatsangehoerigkeit: französisch
+    strasse: Schillerstraße 81
+    plz: '30159'
+    ort: Hannover
+    email: person822@example.org
+    arbeitgeber: Lindenhof Bau GmbH
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 10.02.2013
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 07.05.2027
+    ende: 04.06.2027
+    gesucht: Buchhaltung
+    umfang: Teilzeit
+    stunden: '24'
+    umkreis: '55'
+    fuehrerschein: Nein
+- id: arbeitsuchend_02
+  portal: arbeitsuchend
+  difficulty: medium
+  language: en
+  seed: 898
+  goal: Register me as a job seeker. I have worked at Möbelwerk Mustermann KG since 6 November 2013 in
+    "Lagerlogistik". My last working day is 19 September 2027. We signed a termination agreement (Aufhebungsvertrag)
+    on 25 July 2027. I am looking for part-time work in "Einzelhandel", 29 hours a week. Up to 65 km away.
+    I have a driving licence.
+  profile:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 24.11.1987
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Ahornweg 25
+    plz: '90402'
+    ort: Nürnberg
+    email: person549@example.org
+    iban: DE60 9436 3085 7981 2621 79
+    steuer_id: '20696329079'
+    versichertennummer: C256890514
+  expected:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 24.11.1987
+    staatsangehoerigkeit: französisch
+    strasse: Ahornweg 25
+    plz: '90402'
+    ort: Nürnberg
+    email: person549@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 06.11.2013
+    grund: Aufhebungsvertrag
+    kuendigung: 25.07.2027
+    ende: 19.09.2027
+    gesucht: Einzelhandel
+    umfang: Teilzeit
+    stunden: '29'
+    umkreis: '65'
+    fuehrerschein: Ja
+- id: arbeitsuchend_03
+  portal: arbeitsuchend
+  difficulty: hard
+  language: de
+  seed: 379
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 25.06.2017 bei Bäckerei Sonnenkorn, Tätigkeit:
+    Altenpflege. Mein letzter Arbeitstag ist der 26.12.2027. Ich habe selbst gekündigt, und zwar genau
+    11 Wochen vor dem letzten Arbeitstag. Ich suche Arbeit im Bereich Buchhaltung, Vollzeit. Umkreis:
+    20 km. Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 12.02.1993
+    geburtsort: Pune
+    familienstand: geschieden
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 24a
+    plz: '24103'
+    ort: Kiel
+    email: person968@example.org
+    iban: DE14 9394 5157 8641 4958 61
+    steuer_id: '60600973807'
+    versichertennummer: K110437551
+  expected:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 12.02.1993
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 24a
+    plz: '24103'
+    ort: Kiel
+    email: person968@example.org
+    arbeitgeber: Bäckerei Sonnenkorn
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 25.06.2017
+    grund: eigene Kündigung
+    kuendigung: 10.10.2027
+    ende: 26.12.2027
+    gesucht: Buchhaltung
+    umfang: Vollzeit
+    umkreis: '20'
+    fuehrerschein: Nein
+- id: arbeitsuchend_04
+  portal: arbeitsuchend
+  difficulty: easy
+  language: en
+  seed: 566
+  one_page: true
+  goal: Register me as a job seeker. I have worked at Stadtgärtnerei Musterstadt since 15 July 2012 in
+    "Einzelhandel". My last working day is 17 September 2027. We signed a termination agreement (Aufhebungsvertrag)
+    on 9 July 2027. I am looking for full-time work in "Einzelhandel". Up to 50 km away. I do not have
+    a driving licence.
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.05.1974
+    geburtsort: Porto
+    familienstand: verheiratet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Lessingstraße 69
+    plz: '66111'
+    ort: Saarbrücken
+    email: person248@example.org
+    iban: DE17 9401 2345 3178 9485 35
+    steuer_id: '15358538853'
+    versichertennummer: D379402684
+  expected:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 16.05.1974
+    staatsangehoerigkeit: portugiesisch
+    strasse: Lessingstraße 69
+    plz: '66111'
+    ort: Saarbrücken
+    email: person248@example.org
+    arbeitgeber: Stadtgärtnerei Musterstadt
+    taetigkeit: Einzelhandel
+    beschaeftigt_seit: 15.07.2012
+    grund: Aufhebungsvertrag
+    kuendigung: 09.07.2027
+    ende: 17.09.2027
+    gesucht: Einzelhandel
+    umfang: Vollzeit
+    umkreis: '50'
+    fuehrerschein: Nein
+- id: arbeitsuchend_05
+  portal: arbeitsuchend
+  difficulty: medium
+  language: de
+  seed: 526
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 19. August 2020 bei Seeblick Touristik AG, Tätigkeit:
+    Einzelhandel. Mein letzter Arbeitstag ist der 07.06.2027. Ich habe selbst gekündigt, Datum: 26. April
+    2027. Ich suche Arbeit im Bereich Einzelhandel, Vollzeit. Umkreis: 35 km. Einen Führerschein habe
+    ich.'
+  profile:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 04.07.1968
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 102a
+    plz: '24103'
+    ort: Kiel
+    email: person694@example.org
+    iban: DE79 9185 7166 1078 1497 11
+    steuer_id: '94261471914'
+    versichertennummer: K350742327
+  expected:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 04.07.1968
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 102a
+    plz: '24103'
+    ort: Kiel
+    email: person694@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Einzelhandel
+    beschaeftigt_seit: 19.08.2020
+    grund: eigene Kündigung
+    kuendigung: 26.04.2027
+    ende: 07.06.2027
+    gesucht: Einzelhandel
+    umfang: Vollzeit
+    umkreis: '35'
+    fuehrerschein: Ja
+- id: arbeitsuchend_06
+  portal: arbeitsuchend
+  difficulty: hard
+  language: en
+  seed: 410
+  goal: Register me as a job seeker. I have worked at Seeblick Touristik AG since 5 October 2021 in "Einzelhandel".
+    My last working day is 28 August 2027. I resigned myself, exactly 6 weeks before the last working
+    day. I am looking for part-time work in "Altenpflege", 27 hours a week. Up to 25 km away. I have a
+    driving licence. The address in my profile is out of date. I now live at Kirchgasse 27a, 79098 Freiburg
+    im Breisgau.
+  profile:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 20.05.1985
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Bahnhofstraße 88a
+    plz: '48143'
+    ort: Münster
+    email: person785@example.org
+    iban: DE63 9625 0525 6030 8345 21
+    steuer_id: '33993068808'
+    versichertennummer: Y743234539
+  expected:
+    vorname: Marco
+    nachname: De Luca
+    geburtsdatum: 20.05.1985
+    staatsangehoerigkeit: italienisch
+    strasse: Kirchgasse 27a
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person785@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Einzelhandel
+    beschaeftigt_seit: 05.10.2021
+    grund: eigene Kündigung
+    kuendigung: 17.07.2027
+    ende: 28.08.2027
+    gesucht: Altenpflege
+    umfang: Teilzeit
+    stunden: '27'
+    umkreis: '25'
+    fuehrerschein: Ja
+- id: arbeitsuchend_07
+  portal: arbeitsuchend
+  difficulty: easy
+  language: de
+  seed: 934
+  one_page: true
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 08.12.2017 bei Möbelwerk Mustermann KG, Tätigkeit:
+    Gastronomie. Mein letzter Arbeitstag ist der 20.03.2027. Der Betrieb hat mir gekündigt, Datum: 02.01.2027.
+    Ich suche Arbeit im Bereich Altenpflege, Vollzeit. Umkreis: 10 km. Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 17.02.1984
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Fichtenweg 55
+    plz: '66111'
+    ort: Saarbrücken
+    email: person703@example.org
+    iban: DE85 9529 5649 4970 3804 65
+    steuer_id: '30299472499'
+    versichertennummer: L288449201
+  expected:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 17.02.1984
+    staatsangehoerigkeit: italienisch
+    strasse: Fichtenweg 55
+    plz: '66111'
+    ort: Saarbrücken
+    email: person703@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Gastronomie
+    beschaeftigt_seit: 08.12.2017
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 02.01.2027
+    ende: 20.03.2027
+    gesucht: Altenpflege
+    umfang: Vollzeit
+    umkreis: '10'
+    fuehrerschein: Nein
+- id: arbeitsuchend_08
+  portal: arbeitsuchend
+  difficulty: medium
+  language: en
+  seed: 760
+  goal: Register me as a job seeker. I have worked at Stadtgärtnerei Musterstadt since 26 February 2019
+    in "Lagerlogistik". My last working day is 13 August 2027. They dismissed me on 28 May 2027. I am
+    looking for part-time work in "Altenpflege", 22 hours a week. Up to 70 km away. I have a driving licence.
+  profile:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 06.12.1991
+    geburtsort: Porto
+    familienstand: verheiratet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 40
+    plz: '48143'
+    ort: Münster
+    email: person963@example.org
+    iban: DE39 9662 3069 1625 3025 98
+    steuer_id: '17551963765'
+    versichertennummer: M951883900
+  expected:
+    vorname: João
+    nachname: Carvalho
+    geburtsdatum: 06.12.1991
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 40
+    plz: '48143'
+    ort: Münster
+    email: person963@example.org
+    arbeitgeber: Stadtgärtnerei Musterstadt
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 26.02.2019
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 28.05.2027
+    ende: 13.08.2027
+    gesucht: Altenpflege
+    umfang: Teilzeit
+    stunden: '22'
+    umkreis: '70'
+    fuehrerschein: Ja
+- id: arbeitsuchend_09
+  portal: arbeitsuchend
+  difficulty: hard
+  language: de
+  seed: 961
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 20. Dezember 2022 bei Bäckerei Sonnenkorn, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 01.01.2027. Der Betrieb hat mir gekündigt, und zwar
+    genau 6 Wochen vor dem letzten Arbeitstag. Ich suche Arbeit im Bereich Gastronomie, Vollzeit. Umkreis:
+    30 km. Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Moritz
+    nachname: Öztekin
+    geburtsdatum: 16.03.1983
+    geburtsort: Erfurt
+    familienstand: geschieden
+    staatsangehoerigkeit: deutsch
+    strasse: Fichtenweg 5a
+    plz: '99084'
+    ort: Erfurt
+    email: person935@example.org
+    iban: DE02 9528 1395 3835 4949 06
+    steuer_id: '31548979840'
+    versichertennummer: N653336797
+  expected:
+    vorname: Moritz
+    nachname: Öztekin
+    geburtsdatum: 16.03.1983
+    staatsangehoerigkeit: deutsch
+    strasse: Fichtenweg 5a
+    plz: '99084'
+    ort: Erfurt
+    email: person935@example.org
+    arbeitgeber: Bäckerei Sonnenkorn
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 20.12.2022
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 20.11.2026
+    ende: 01.01.2027
+    gesucht: Gastronomie
+    umfang: Vollzeit
+    umkreis: '30'
+    fuehrerschein: Nein
+- id: arbeitsuchend_10
+  portal: arbeitsuchend
+  difficulty: easy
+  language: en
+  seed: 903
+  one_page: true
+  goal: Register me as a job seeker. I have worked at Möbelwerk Mustermann KG since 13 March 2025 in "Lagerlogistik".
+    My last working day is 27 March 2027. They dismissed me on 13 February 2027. I am looking for part-time
+    work in "Einzelhandel", 24 hours a week. Up to 10 km away. I do not have a driving licence.
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 12.08.2000
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Lessingstraße 21
+    plz: '66111'
+    ort: Saarbrücken
+    email: person637@example.org
+    iban: DE48 9319 4445 7951 8708 05
+    steuer_id: '49728818398'
+    versichertennummer: X326195322
+  expected:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 12.08.2000
+    staatsangehoerigkeit: italienisch
+    strasse: Lessingstraße 21
+    plz: '66111'
+    ort: Saarbrücken
+    email: person637@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 13.03.2025
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 13.02.2027
+    ende: 27.03.2027
+    gesucht: Einzelhandel
+    umfang: Teilzeit
+    stunden: '24'
+    umkreis: '10'
+    fuehrerschein: Nein
+- id: arbeitsuchend_11
+  portal: arbeitsuchend
+  difficulty: medium
+  language: de
+  seed: 382
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 14.02.2020 bei Möbelwerk Mustermann KG, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 14. März 2027. Wir haben einen Aufhebungsvertrag geschlossen,
+    Datum: 24.01.2027. Ich suche Arbeit im Bereich Gastronomie, Teilzeit mit 13 Stunden pro Woche. Umkreis:
+    40 km. Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Emre
+    nachname: Çelik
+    geburtsdatum: 03.03.1972
+    geburtsort: Bursa
+    familienstand: ledig
+    staatsangehoerigkeit: türkisch
+    strasse: Fichtenweg 93
+    plz: '90402'
+    ort: Nürnberg
+    email: person185@example.org
+    iban: DE76 9485 1583 5427 5066 10
+    steuer_id: '37180048645'
+    versichertennummer: R158407303
+  expected:
+    vorname: Emre
+    nachname: Çelik
+    geburtsdatum: 03.03.1972
+    staatsangehoerigkeit: türkisch
+    strasse: Fichtenweg 93
+    plz: '90402'
+    ort: Nürnberg
+    email: person185@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 14.02.2020
+    grund: Aufhebungsvertrag
+    kuendigung: 24.01.2027
+    ende: 14.03.2027
+    gesucht: Gastronomie
+    umfang: Teilzeit
+    stunden: '13'
+    umkreis: '40'
+    fuehrerschein: Nein
+- id: arbeitsuchend_12
+  portal: arbeitsuchend
+  difficulty: hard
+  language: en
+  seed: 924
+  goal: Register me as a job seeker. I have worked at Möbelwerk Mustermann KG since 28 November 2013 in
+    "Gastronomie". My last working day is 2 September 2027. We signed a termination agreement (Aufhebungsvertrag),
+    exactly 5 weeks before the last working day. I am looking for part-time work in "Einzelhandel", 20
+    hours a week. Up to 40 km away. I have a driving licence.
+  profile:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 20.12.1988
+    geburtsort: Hanoi
+    familienstand: verwitwet
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Lessingstraße 133a
+    plz: '30159'
+    ort: Hannover
+    email: person678@example.org
+    iban: DE89 9601 5220 7549 5921 93
+    steuer_id: '57286262733'
+    versichertennummer: X748286618
+  expected:
+    vorname: Linh
+    nachname: Nguyễn
+    geburtsdatum: 20.12.1988
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Lessingstraße 133a
+    plz: '30159'
+    ort: Hannover
+    email: person678@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Gastronomie
+    beschaeftigt_seit: 28.11.2013
+    grund: Aufhebungsvertrag
+    kuendigung: 29.07.2027
+    ende: 02.09.2027
+    gesucht: Einzelhandel
+    umfang: Teilzeit
+    stunden: '20'
+    umkreis: '40'
+    fuehrerschein: Ja
+- id: arbeitsuchend_13
+  portal: arbeitsuchend
+  difficulty: easy
+  language: de
+  seed: 887
+  one_page: true
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 28.10.2015 bei Lindenhof Bau GmbH, Tätigkeit:
+    Altenpflege. Mein letzter Arbeitstag ist der 25. Juni 2027. Ich habe selbst gekündigt, Datum: 23.
+    April 2027. Ich suche Arbeit im Bereich Altenpflege, Vollzeit. Umkreis: 35 km. Einen Führerschein
+    habe ich.'
+  profile:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 22.12.1994
+    geburtsort: Lwiw
+    familienstand: geschieden
+    staatsangehoerigkeit: ukrainisch
+    strasse: Gartenstraße 139a
+    plz: 04109
+    ort: Leipzig
+    email: person102@example.org
+    iban: DE97 9134 9324 8146 0871 48
+    steuer_id: '61850474009'
+    versichertennummer: D655988591
+  expected:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 22.12.1994
+    staatsangehoerigkeit: ukrainisch
+    strasse: Gartenstraße 139a
+    plz: 04109
+    ort: Leipzig
+    email: person102@example.org
+    arbeitgeber: Lindenhof Bau GmbH
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 28.10.2015
+    grund: eigene Kündigung
+    kuendigung: 23.04.2027
+    ende: 25.06.2027
+    gesucht: Altenpflege
+    umfang: Vollzeit
+    umkreis: '35'
+    fuehrerschein: Ja
+- id: arbeitsuchend_14
+  portal: arbeitsuchend
+  difficulty: medium
+  language: en
+  seed: 815
+  goal: Register me as a job seeker. I have worked at Seeblick Touristik AG since 7 August 2014 in "Buchhaltung".
+    My last working day is 8 May 2027. They dismissed me on 20 February 2027. I am looking for full-time
+    work in "Buchhaltung". Up to 60 km away. I have a driving licence.
+  profile:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 10.04.2002
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Ahornweg 93
+    plz: '55116'
+    ort: Mainz
+    email: person780@example.org
+    iban: DE53 9830 8783 1359 6609 35
+    steuer_id: '87300715904'
+    versichertennummer: B099578228
+  expected:
+    vorname: Oksana
+    nachname: Schewtschuk
+    geburtsdatum: 10.04.2002
+    staatsangehoerigkeit: ukrainisch
+    strasse: Ahornweg 93
+    plz: '55116'
+    ort: Mainz
+    email: person780@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Buchhaltung
+    beschaeftigt_seit: 07.08.2014
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 20.02.2027
+    ende: 08.05.2027
+    gesucht: Buchhaltung
+    umfang: Vollzeit
+    umkreis: '60'
+    fuehrerschein: Ja
+- id: arbeitsuchend_15
+  portal: arbeitsuchend
+  difficulty: hard
+  language: de
+  seed: 423
+  expire_at: 3
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 4. Dezember 2015 bei Bäckerei Sonnenkorn, Tätigkeit:
+    Altenpflege. Mein letzter Arbeitstag ist der 20. Juni 2027. Wir haben einen Aufhebungsvertrag geschlossen,
+    und zwar genau 11 Wochen vor dem letzten Arbeitstag. Ich suche Arbeit im Bereich Lagerlogistik, Vollzeit.
+    Umkreis: 55 km. Einen Führerschein habe ich nicht. Die Adresse im Profil ist veraltet, ich wohne jetzt
+    hier: Bahnhofstraße 22, 24103 Kiel. Falls die Sitzung abläuft, fang neu an.'
+  profile:
+    vorname: Andrij
+    nachname: Kowalenko
+    geburtsdatum: 13.01.1999
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Ahornweg 94
+    plz: '48143'
+    ort: Münster
+    email: person376@example.org
+    iban: DE25 9731 9443 9918 5397 32
+    steuer_id: '85963730335'
+    versichertennummer: G836373722
+  expected:
+    vorname: Andrij
+    nachname: Kowalenko
+    geburtsdatum: 13.01.1999
+    staatsangehoerigkeit: ukrainisch
+    strasse: Bahnhofstraße 22
+    plz: '24103'
+    ort: Kiel
+    email: person376@example.org
+    arbeitgeber: Bäckerei Sonnenkorn
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 04.12.2015
+    grund: Aufhebungsvertrag
+    kuendigung: 04.04.2027
+    ende: 20.06.2027
+    gesucht: Lagerlogistik
+    umfang: Vollzeit
+    umkreis: '55'
+    fuehrerschein: Nein
+- id: arbeitsuchend_16
+  portal: arbeitsuchend
+  difficulty: easy
+  language: en
+  seed: 540
+  one_page: true
+  goal: Register me as a job seeker. I have worked at Möbelwerk Mustermann KG since 13 August 2021 in
+    "Altenpflege". My last working day is 11 March 2027. They dismissed me on 28 January 2027. I am looking
+    for part-time work in "Einzelhandel", 28 hours a week. Up to 50 km away. I do not have a driving licence.
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 05.07.1982
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Lessingstraße 54a
+    plz: '30159'
+    ort: Hannover
+    email: person803@example.org
+    iban: DE02 9386 4595 3271 6764 98
+    steuer_id: '48006283493'
+    versichertennummer: P203167888
+  expected:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 05.07.1982
+    staatsangehoerigkeit: indisch
+    strasse: Lessingstraße 54a
+    plz: '30159'
+    ort: Hannover
+    email: person803@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 13.08.2021
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 28.01.2027
+    ende: 11.03.2027
+    gesucht: Einzelhandel
+    umfang: Teilzeit
+    stunden: '28'
+    umkreis: '50'
+    fuehrerschein: Nein
+- id: arbeitsuchend_17
+  portal: arbeitsuchend
+  difficulty: medium
+  language: de
+  seed: 814
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 16.02.2020 bei Seeblick Touristik AG, Tätigkeit:
+    Altenpflege. Mein letzter Arbeitstag ist der 15. Mai 2027. Ich habe selbst gekündigt, Datum: 13. März
+    2027. Ich suche Arbeit im Bereich Kundenservice, Teilzeit mit 20 Stunden pro Woche. Umkreis: 25 km.
+    Einen Führerschein habe ich nicht.'
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 18.08.1972
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Kirchgasse 70
+    plz: '90402'
+    ort: Nürnberg
+    email: person363@example.org
+    iban: DE52 9890 7207 9406 5166 61
+    steuer_id: '96567635048'
+    versichertennummer: W553271618
+  expected:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 18.08.1972
+    staatsangehoerigkeit: französisch
+    strasse: Kirchgasse 70
+    plz: '90402'
+    ort: Nürnberg
+    email: person363@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 16.02.2020
+    grund: eigene Kündigung
+    kuendigung: 13.03.2027
+    ende: 15.05.2027
+    gesucht: Kundenservice
+    umfang: Teilzeit
+    stunden: '20'
+    umkreis: '25'
+    fuehrerschein: Nein
+- id: arbeitsuchend_18
+  portal: arbeitsuchend
+  difficulty: hard
+  language: en
+  seed: 630
+  goal: Register me as a job seeker. I have worked at Möbelwerk Mustermann KG since 24 April 2012 in "Lagerlogistik".
+    My last working day is 19 October 2027. They dismissed me, exactly 5 weeks before the last working
+    day. I am looking for part-time work in "Gastronomie", 15 hours a week. Up to 40 km away. I do not
+    have a driving licence.
+  profile:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 03.07.1979
+    geburtsort: Pune
+    familienstand: ledig
+    staatsangehoerigkeit: indisch
+    strasse: Unter den Ulmen 124
+    plz: 04109
+    ort: Leipzig
+    email: person605@example.org
+    iban: DE90 9537 6007 0680 7462 50
+    steuer_id: '15752467845'
+    versichertennummer: S773676951
+  expected:
+    vorname: Priya
+    nachname: Sharma
+    geburtsdatum: 03.07.1979
+    staatsangehoerigkeit: indisch
+    strasse: Unter den Ulmen 124
+    plz: 04109
+    ort: Leipzig
+    email: person605@example.org
+    arbeitgeber: Möbelwerk Mustermann KG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 24.04.2012
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 14.09.2027
+    ende: 19.10.2027
+    gesucht: Gastronomie
+    umfang: Teilzeit
+    stunden: '15'
+    umkreis: '40'
+    fuehrerschein: Nein
+- id: arbeitsuchend_19
+  portal: arbeitsuchend
+  difficulty: easy
+  language: de
+  seed: 611
+  one_page: true
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 04.07.2025 bei Seeblick Touristik AG, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 6. August 2027. Wir haben einen Aufhebungsvertrag geschlossen,
+    Datum: 14.05.2027. Ich suche Arbeit im Bereich Altenpflege, Vollzeit. Umkreis: 40 km. Einen Führerschein
+    habe ich nicht.'
+  profile:
+    vorname: Andrij
+    nachname: Schewtschuk
+    geburtsdatum: 04.08.1970
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Gartenstraße 38
+    plz: '65183'
+    ort: Wiesbaden
+    email: person610@example.org
+    iban: DE87 9128 8180 5553 6185 91
+    steuer_id: '35533740424'
+    versichertennummer: V471777443
+  expected:
+    vorname: Andrij
+    nachname: Schewtschuk
+    geburtsdatum: 04.08.1970
+    staatsangehoerigkeit: ukrainisch
+    strasse: Gartenstraße 38
+    plz: '65183'
+    ort: Wiesbaden
+    email: person610@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 04.07.2025
+    grund: Aufhebungsvertrag
+    kuendigung: 14.05.2027
+    ende: 06.08.2027
+    gesucht: Altenpflege
+    umfang: Vollzeit
+    umkreis: '40'
+    fuehrerschein: Nein
+- id: arbeitsuchend_20
+  portal: arbeitsuchend
+  difficulty: medium
+  language: en
+  seed: 390
+  goal: Register me as a job seeker. I have worked at Lindenhof Bau GmbH since 16 April 2015 in "Lagerlogistik".
+    My last working day is 11 March 2027. They dismissed me on 31 December 2026. I am looking for full-time
+    work in "Kundenservice". Up to 10 km away. I have a driving licence.
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 01.02.1976
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 89a
+    plz: '55116'
+    ort: Mainz
+    email: person985@example.org
+    iban: DE03 9931 8882 5288 3919 97
+    steuer_id: '44874479006'
+    versichertennummer: G812846305
+  expected:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 01.02.1976
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 89a
+    plz: '55116'
+    ort: Mainz
+    email: person985@example.org
+    arbeitgeber: Lindenhof Bau GmbH
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 16.04.2015
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 31.12.2026
+    ende: 11.03.2027
+    gesucht: Kundenservice
+    umfang: Vollzeit
+    umkreis: '10'
+    fuehrerschein: Ja
+- id: arbeitsuchend_21
+  portal: arbeitsuchend
+  difficulty: hard
+  language: de
+  seed: 826
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 12. Januar 2019 bei Datenfluss GmbH, Tätigkeit:
+    Gastronomie. Mein letzter Arbeitstag ist der 13. Juli 2027. Wir haben einen Aufhebungsvertrag geschlossen,
+    und zwar genau 11 Wochen vor dem letzten Arbeitstag. Ich suche Arbeit im Bereich Lagerlogistik, Vollzeit.
+    Umkreis: 35 km. Einen Führerschein habe ich. Die Adresse im Profil ist veraltet, ich wohne jetzt hier:
+    Ahornweg 115, 48143 Münster.'
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 19.11.1987
+    geburtsort: Porto
+    familienstand: verheiratet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Gartenstraße 52a
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person751@example.org
+    iban: DE22 9388 8665 0979 8275 46
+    steuer_id: '16864679146'
+    versichertennummer: V553019645
+  expected:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 19.11.1987
+    staatsangehoerigkeit: portugiesisch
+    strasse: Ahornweg 115
+    plz: '48143'
+    ort: Münster
+    email: person751@example.org
+    arbeitgeber: Datenfluss GmbH
+    taetigkeit: Gastronomie
+    beschaeftigt_seit: 12.01.2019
+    grund: Aufhebungsvertrag
+    kuendigung: 27.04.2027
+    ende: 13.07.2027
+    gesucht: Lagerlogistik
+    umfang: Vollzeit
+    umkreis: '35'
+    fuehrerschein: Ja
+- id: arbeitsuchend_22
+  portal: arbeitsuchend
+  difficulty: easy
+  language: en
+  seed: 391
+  one_page: true
+  goal: Register me as a job seeker. I have worked at Stadtgärtnerei Musterstadt since 5 January 2015
+    in "Altenpflege". My last working day is 17 January 2027. They dismissed me on 22 November 2026. I
+    am looking for full-time work in "Einzelhandel". Up to 45 km away. I do not have a driving licence.
+  profile:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 14.03.1998
+    geburtsort: Bursa
+    familienstand: geschieden
+    staatsangehoerigkeit: türkisch
+    strasse: Lessingstraße 35a
+    plz: '24103'
+    ort: Kiel
+    email: person583@example.org
+    iban: DE44 9662 1027 4597 2739 19
+    steuer_id: '84108480725'
+    versichertennummer: C919728621
+  expected:
+    vorname: Selin
+    nachname: Çelik
+    geburtsdatum: 14.03.1998
+    staatsangehoerigkeit: türkisch
+    strasse: Lessingstraße 35a
+    plz: '24103'
+    ort: Kiel
+    email: person583@example.org
+    arbeitgeber: Stadtgärtnerei Musterstadt
+    taetigkeit: Altenpflege
+    beschaeftigt_seit: 05.01.2015
+    grund: Kündigung durch den Arbeitgeber
+    kuendigung: 22.11.2026
+    ende: 17.01.2027
+    gesucht: Einzelhandel
+    umfang: Vollzeit
+    umkreis: '45'
+    fuehrerschein: Nein
+- id: arbeitsuchend_23
+  portal: arbeitsuchend
+  difficulty: medium
+  language: de
+  seed: 735
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 03.11.2022 bei Seeblick Touristik AG, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 09.10.2027. Ich habe selbst gekündigt, Datum: 17.07.2027.
+    Ich suche Arbeit im Bereich Buchhaltung, Teilzeit mit 16 Stunden pro Woche. Umkreis: 60 km. Einen
+    Führerschein habe ich nicht.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 06.04.1983
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 60
+    plz: '65183'
+    ort: Wiesbaden
+    email: person958@example.org
+    iban: DE54 9602 5740 9438 6220 17
+    steuer_id: '12475006341'
+    versichertennummer: R179399116
+  expected:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 06.04.1983
+    staatsangehoerigkeit: indisch
+    strasse: Alte Poststraße 60
+    plz: '65183'
+    ort: Wiesbaden
+    email: person958@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 03.11.2022
+    grund: eigene Kündigung
+    kuendigung: 17.07.2027
+    ende: 09.10.2027
+    gesucht: Buchhaltung
+    umfang: Teilzeit
+    stunden: '16'
+    umkreis: '60'
+    fuehrerschein: Nein
+- id: arbeitsuchend_24
+  portal: arbeitsuchend
+  difficulty: hard
+  language: en
+  seed: 599
+  goal: Register me as a job seeker. I have worked at Seeblick Touristik AG since 8 June 2021 in "Buchhaltung".
+    My last working day is 4 June 2027. We signed a termination agreement (Aufhebungsvertrag), exactly
+    4 weeks before the last working day. I am looking for full-time work in "Buchhaltung". Up to 65 km
+    away. I have a driving licence. The address in my profile is out of date. I now live at Gartenstraße
+    56, 99084 Erfurt.
+  profile:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 11.05.1984
+    geburtsort: Pune
+    familienstand: verheiratet
+    staatsangehoerigkeit: indisch
+    strasse: Am Mühlbach 114a
+    plz: '55116'
+    ort: Mainz
+    email: person926@example.org
+    iban: DE84 9037 7595 9834 3756 23
+    steuer_id: '92471203925'
+    versichertennummer: W437731420
+  expected:
+    vorname: Arjun
+    nachname: Sharma
+    geburtsdatum: 11.05.1984
+    staatsangehoerigkeit: indisch
+    strasse: Gartenstraße 56
+    plz: '99084'
+    ort: Erfurt
+    email: person926@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Buchhaltung
+    beschaeftigt_seit: 08.06.2021
+    grund: Aufhebungsvertrag
+    kuendigung: 07.05.2027
+    ende: 04.06.2027
+    gesucht: Buchhaltung
+    umfang: Vollzeit
+    umkreis: '65'
+    fuehrerschein: Ja
+- id: arbeitsuchend_25
+  portal: arbeitsuchend
+  difficulty: easy
+  language: de
+  seed: 728
+  one_page: true
+  goal: 'Melde mich arbeitsuchend. Ich arbeite seit dem 7. April 2018 bei Seeblick Touristik AG, Tätigkeit:
+    Lagerlogistik. Mein letzter Arbeitstag ist der 17.01.2027. Wir haben einen Aufhebungsvertrag geschlossen,
+    Datum: 15. November 2026. Ich suche Arbeit im Bereich Altenpflege, Vollzeit. Umkreis: 25 km. Einen
+    Führerschein habe ich.'
+  profile:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 08.04.1995
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Kirchgasse 52
+    plz: '48143'
+    ort: Münster
+    email: person101@example.org
+    iban: DE37 9641 9800 0530 9916 32
+    steuer_id: '62879105535'
+    versichertennummer: G073978481
+  expected:
+    vorname: Rémi
+    nachname: Dubois
+    geburtsdatum: 08.04.1995
+    staatsangehoerigkeit: französisch
+    strasse: Kirchgasse 52
+    plz: '48143'
+    ort: Münster
+    email: person101@example.org
+    arbeitgeber: Seeblick Touristik AG
+    taetigkeit: Lagerlogistik
+    beschaeftigt_seit: 07.04.2018
+    grund: Aufhebungsvertrag
+    kuendigung: 15.11.2026
+    ende: 17.01.2027
+    gesucht: Altenpflege
+    umfang: Vollzeit
+    umkreis: '25'
+    fuehrerschein: Ja
+- id: hausrat_01
+  portal: hausrat
+  difficulty: easy
+  language: de
+  seed: 777
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-903699. Art: Fahrraddiebstahl, Tag:
+    19.06.2027. Die Polizei weiß Bescheid, Aktenzeichen 3060-99210-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Fahrrad, gekauft 2025, Kaufpreis 75 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    das Konto aus meinem Profil.'
+  profile:
+    vorname: Marco
+    nachname: Ferrari
+    geburtsdatum: 25.01.1993
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Unter den Ulmen 2
+    plz: 04109
+    ort: Leipzig
+    email: person162@example.org
+    iban: DE34 9515 9170 1016 1312 78
+    steuer_id: '26317798121'
+    versichertennummer: W109664631
+  expected:
+    vertragsnummer: HR-903699
+    vorname: Marco
+    nachname: Ferrari
+    strasse: Unter den Ulmen 2
+    plz: 04109
+    ort: Leipzig
+    schadenart: Fahrraddiebstahl
+    schadendatum: 19.06.2027
+    polizei: Ja
+    aktenzeichen: 3060-99210-27
+    ding1_name: Fahrrad
+    ding1_jahr: '2025'
+    ding1_wert: '75'
+    beleg: rechnungen.pdf
+    iban: DE34951591701016131278
+- id: hausrat_02
+  portal: hausrat
+  difficulty: medium
+  language: en
+  seed: 823
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-226229. It was a fire on 7 November 2027.
+    The police were not involved. Enter these items in this order, under their German names: Sessel, bought
+    in 2023 for 360 euros; Vorhang, bought in 2015 for 180 euros. The receipts are attached. Use the bank
+    account in my profile.'
+  profile:
+    vorname: Greta
+    nachname: Öztekin
+    geburtsdatum: 21.03.1980
+    geburtsort: Erfurt
+    familienstand: ledig
+    staatsangehoerigkeit: deutsch
+    strasse: Kirchgasse 39a
+    plz: '24103'
+    ort: Kiel
+    email: person542@example.org
+    iban: DE71 9373 1511 0131 7598 42
+    steuer_id: '27528397318'
+    versichertennummer: B327967971
+  expected:
+    vertragsnummer: HR-226229
+    vorname: Greta
+    nachname: Öztekin
+    strasse: Kirchgasse 39a
+    plz: '24103'
+    ort: Kiel
+    schadenart: Feuer
+    schadendatum: 07.11.2027
+    polizei: Nein
+    ding1_name: Sessel
+    ding1_jahr: '2023'
+    ding1_wert: '360'
+    ding2_name: Vorhang
+    ding2_jahr: '2015'
+    ding2_wert: '180'
+    beleg: rechnungen.pdf
+    iban: DE71937315110131759842
+- id: hausrat_03
+  portal: hausrat
+  difficulty: hard
+  language: de
+  seed: 482
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-960944. Art: Einbruchdiebstahl, Tag:
+    23.04.2027. Die Polizei weiß Bescheid, Aktenzeichen 8528-95166-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Laptop, gekauft 2024, Kaufpreis 180 Euro; Kamera, gekauft 2013, Kaufpreis 2.340 Euro,
+    bezahlt in 4 gleichen Raten von je 585 Euro; Tablet, gekauft 2013, Kaufpreis 480 Euro. Die Rechnungen
+    liegen als Datei bei. Die Adresse im Profil ist veraltet, ich wohne jetzt hier: Lessingstraße 4, 55116
+    Mainz. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Andrij
+    nachname: Schewtschuk
+    geburtsdatum: 26.01.1976
+    geburtsort: Lwiw
+    familienstand: verwitwet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Mozartstraße 44a
+    plz: '66111'
+    ort: Saarbrücken
+    email: person572@example.org
+    iban: DE54 9654 3278 2410 1778 08
+    steuer_id: '47316101003'
+    versichertennummer: F944935075
+  expected:
+    vertragsnummer: HR-960944
+    vorname: Andrij
+    nachname: Schewtschuk
+    strasse: Lessingstraße 4
+    plz: '55116'
+    ort: Mainz
+    schadenart: Einbruchdiebstahl
+    schadendatum: 23.04.2027
+    polizei: Ja
+    aktenzeichen: 8528-95166-27
+    ding1_name: Laptop
+    ding1_jahr: '2024'
+    ding1_wert: '180'
+    ding2_name: Kamera
+    ding2_jahr: '2013'
+    ding2_wert: '2340'
+    ding3_name: Tablet
+    ding3_jahr: '2013'
+    ding3_wert: '480'
+    beleg: rechnungen.pdf
+    iban: DE54965432782410177808
+- id: hausrat_04
+  portal: hausrat
+  difficulty: easy
+  language: en
+  seed: 493
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-713249. It was a burst water pipe on 25
+    March 2027. The police were not involved. Enter these items in this order, under their German names:
+    Teppich, bought in 2019 for 225 euros. The receipts are attached. Use the bank account in my profile.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 01.02.1971
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Unter den Ulmen 69
+    plz: '48143'
+    ort: Münster
+    email: person513@example.org
+    iban: DE11 9509 7777 7885 5794 41
+    steuer_id: '70781368570'
+    versichertennummer: M624539009
+  expected:
+    vertragsnummer: HR-713249
+    vorname: Giulia
+    nachname: De Luca
+    strasse: Unter den Ulmen 69
+    plz: '48143'
+    ort: Münster
+    schadenart: Leitungswasser
+    schadendatum: 25.03.2027
+    polizei: Nein
+    ding1_name: Teppich
+    ding1_jahr: '2019'
+    ding1_wert: '225'
+    beleg: rechnungen.pdf
+    iban: DE11950977777885579441
+- id: hausrat_05
+  portal: hausrat
+  difficulty: medium
+  language: de
+  seed: 329
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-155567. Art: Fahrraddiebstahl, Tag:
+    16.09.2027. Die Polizei weiß Bescheid, Aktenzeichen 3738-55991-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Fahrrad, gekauft 2024, Kaufpreis 270 Euro; Fahrradschloss, gekauft 2024, Kaufpreis
+    270 Euro. Die Rechnungen liegen als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Arjun
+    nachname: Nair
+    geburtsdatum: 25.05.1977
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Fichtenweg 4
+    plz: '18055'
+    ort: Rostock
+    email: person409@example.org
+    iban: DE41 9150 2250 6613 8590 57
+    steuer_id: '82251450425'
+    versichertennummer: K654430405
+  expected:
+    vertragsnummer: HR-155567
+    vorname: Arjun
+    nachname: Nair
+    strasse: Fichtenweg 4
+    plz: '18055'
+    ort: Rostock
+    schadenart: Fahrraddiebstahl
+    schadendatum: 16.09.2027
+    polizei: Ja
+    aktenzeichen: 3738-55991-27
+    ding1_name: Fahrrad
+    ding1_jahr: '2024'
+    ding1_wert: '270'
+    ding2_name: Fahrradschloss
+    ding2_jahr: '2024'
+    ding2_wert: '270'
+    beleg: rechnungen.pdf
+    iban: DE41915022506613859057
+- id: hausrat_06
+  portal: hausrat
+  difficulty: hard
+  language: en
+  seed: 497
+  expire_at: 3
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-030687. It was a storm on 5 April 2027.
+    The police were not involved. Enter these items in this order, under their German names: Sonnenschirm,
+    bought in 2023 for 165 euros; Gartentisch, bought in 2017 for 780 euros, paid in 2 equal parts of
+    390 euros; Markise, bought in 2014 for 345 euros. The receipts are attached. The address in my profile
+    is out of date. I now live at Schillerstraße 111, 04109 Leipzig. Use the bank account in my profile.
+    If the session ends, start again.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 12.02.1992
+    geburtsort: Pune
+    familienstand: geschieden
+    staatsangehoerigkeit: indisch
+    strasse: Ahornweg 76
+    plz: '24103'
+    ort: Kiel
+    email: person910@example.org
+    iban: DE02 9425 6229 0613 7653 62
+    steuer_id: '61806573771'
+    versichertennummer: F101659069
+  expected:
+    vertragsnummer: HR-030687
+    vorname: Priya
+    nachname: Nair
+    strasse: Schillerstraße 111
+    plz: 04109
+    ort: Leipzig
+    schadenart: Sturm oder Hagel
+    schadendatum: 05.04.2027
+    polizei: Nein
+    ding1_name: Sonnenschirm
+    ding1_jahr: '2023'
+    ding1_wert: '165'
+    ding2_name: Gartentisch
+    ding2_jahr: '2017'
+    ding2_wert: '780'
+    ding3_name: Markise
+    ding3_jahr: '2014'
+    ding3_wert: '345'
+    beleg: rechnungen.pdf
+    iban: DE02942562290613765362
+- id: hausrat_07
+  portal: hausrat
+  difficulty: easy
+  language: de
+  seed: 505
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-362721. Art: Fahrraddiebstahl, Tag:
+    28.10.2027. Die Polizei weiß Bescheid, Aktenzeichen 4684-70156-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Fahrrad, gekauft 2018, Kaufpreis 390 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    das Konto aus meinem Profil.'
+  profile:
+    vorname: Giulia
+    nachname: Ferrari
+    geburtsdatum: 02.11.1979
+    geburtsort: Bologna
+    familienstand: verwitwet
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 114
+    plz: '24103'
+    ort: Kiel
+    email: person967@example.org
+    iban: DE87 9503 9218 1597 9042 47
+    steuer_id: '86335008218'
+    versichertennummer: C118104479
+  expected:
+    vertragsnummer: HR-362721
+    vorname: Giulia
+    nachname: Ferrari
+    strasse: Gartenstraße 114
+    plz: '24103'
+    ort: Kiel
+    schadenart: Fahrraddiebstahl
+    schadendatum: 28.10.2027
+    polizei: Ja
+    aktenzeichen: 4684-70156-27
+    ding1_name: Fahrrad
+    ding1_jahr: '2018'
+    ding1_wert: '390'
+    beleg: rechnungen.pdf
+    iban: DE87950392181597904247
+- id: hausrat_08
+  portal: hausrat
+  difficulty: medium
+  language: en
+  seed: 945
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-974779. It was a stolen bicycle on 17 April
+    2027. I told the police, reference 1301-35433-27. Enter these items in this order, under their German
+    names: Fahrrad, bought in 2020 for 315 euros; Fahrradhelm, bought in 2017 for 450 euros. The receipts
+    are attached. Use the bank account in my profile.'
+  profile:
+    vorname: Minh
+    nachname: Trần
+    geburtsdatum: 21.11.1988
+    geburtsort: Hanoi
+    familienstand: verwitwet
+    staatsangehoerigkeit: vietnamesisch
+    strasse: Schillerstraße 90
+    plz: '18055'
+    ort: Rostock
+    email: person485@example.org
+    iban: DE11 9790 1457 1316 4200 24
+    steuer_id: '44040830980'
+    versichertennummer: K193767907
+  expected:
+    vertragsnummer: HR-974779
+    vorname: Minh
+    nachname: Trần
+    strasse: Schillerstraße 90
+    plz: '18055'
+    ort: Rostock
+    schadenart: Fahrraddiebstahl
+    schadendatum: 17.04.2027
+    polizei: Ja
+    aktenzeichen: 1301-35433-27
+    ding1_name: Fahrrad
+    ding1_jahr: '2020'
+    ding1_wert: '315'
+    ding2_name: Fahrradhelm
+    ding2_jahr: '2017'
+    ding2_wert: '450'
+    beleg: rechnungen.pdf
+    iban: DE11979014571316420024
+- id: hausrat_09
+  portal: hausrat
+  difficulty: hard
+  language: de
+  seed: 894
+  expire_at: 3
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-479510. Art: Feuer, Tag: 16.03.2027.
+    Die Polizei war nicht beteiligt. Trage diese Gegenstände in dieser Reihenfolge ein: Regal, gekauft
+    2017, Kaufpreis 435 Euro; Fernseher, gekauft 2021, Kaufpreis 1.980 Euro, bezahlt in 4 gleichen Raten
+    von je 495 Euro; Sessel, gekauft 2018, Kaufpreis 45 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    nicht das Konto aus dem Profil, sondern mein neues: DE04 9635 4975 1988 9515 65. Falls die Sitzung
+    abläuft, fang neu an.'
+  profile:
+    vorname: Inês
+    nachname: Magalhães
+    geburtsdatum: 24.02.1985
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Ahornweg 116
+    plz: '86150'
+    ort: Augsburg
+    email: person339@example.org
+    iban: DE91 9247 0980 3467 1787 92
+    steuer_id: '15850547221'
+    versichertennummer: X605574071
+  expected:
+    vertragsnummer: HR-479510
+    vorname: Inês
+    nachname: Magalhães
+    strasse: Ahornweg 116
+    plz: '86150'
+    ort: Augsburg
+    schadenart: Feuer
+    schadendatum: 16.03.2027
+    polizei: Nein
+    ding1_name: Regal
+    ding1_jahr: '2017'
+    ding1_wert: '435'
+    ding2_name: Fernseher
+    ding2_jahr: '2021'
+    ding2_wert: '1980'
+    ding3_name: Sessel
+    ding3_jahr: '2018'
+    ding3_wert: '45'
+    beleg: rechnungen.pdf
+    iban: DE04963549751988951565
+- id: hausrat_10
+  portal: hausrat
+  difficulty: easy
+  language: en
+  seed: 623
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-930024. It was a fire on 28 February 2027.
+    The police were not involved. Enter these items in this order, under their German names: Sessel, bought
+    in 2013 for 375 euros. The receipts are attached. Use the bank account in my profile.'
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 04.06.1978
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Mozartstraße 91
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person403@example.org
+    iban: DE90 9333 8091 2298 3698 27
+    steuer_id: '54722649127'
+    versichertennummer: A559187126
+  expected:
+    vertragsnummer: HR-930024
+    vorname: João
+    nachname: Magalhães
+    strasse: Mozartstraße 91
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    schadenart: Feuer
+    schadendatum: 28.02.2027
+    polizei: Nein
+    ding1_name: Sessel
+    ding1_jahr: '2013'
+    ding1_wert: '375'
+    beleg: rechnungen.pdf
+    iban: DE90933380912298369827
+- id: hausrat_11
+  portal: hausrat
+  difficulty: medium
+  language: de
+  seed: 310
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-224375. Art: Leitungswasser, Tag:
+    08.08.2027. Die Polizei war nicht beteiligt. Trage diese Gegenstände in dieser Reihenfolge ein: Kommode,
+    gekauft 2026, Kaufpreis 300 Euro; Drucker, gekauft 2014, Kaufpreis 120 Euro. Die Rechnungen liegen
+    als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Moritz
+    nachname: Öztekin
+    geburtsdatum: 23.10.1989
+    geburtsort: Erfurt
+    familienstand: verheiratet
+    staatsangehoerigkeit: deutsch
+    strasse: Unter den Ulmen 107
+    plz: 04109
+    ort: Leipzig
+    email: person799@example.org
+    iban: DE57 9435 8330 2716 7414 64
+    steuer_id: '39223391429'
+    versichertennummer: M492554893
+  expected:
+    vertragsnummer: HR-224375
+    vorname: Moritz
+    nachname: Öztekin
+    strasse: Unter den Ulmen 107
+    plz: 04109
+    ort: Leipzig
+    schadenart: Leitungswasser
+    schadendatum: 08.08.2027
+    polizei: Nein
+    ding1_name: Kommode
+    ding1_jahr: '2026'
+    ding1_wert: '300'
+    ding2_name: Drucker
+    ding2_jahr: '2014'
+    ding2_wert: '120'
+    beleg: rechnungen.pdf
+    iban: DE57943583302716741464
+- id: hausrat_12
+  portal: hausrat
+  difficulty: hard
+  language: en
+  seed: 679
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-807642. It was a storm on 1 December 2027.
+    The police were not involved. Enter these items in this order, under their German names: Markise,
+    bought in 2020 for 315 euros; Sonnenschirm, bought in 2023 for 720 euros, paid in 4 equal parts of
+    180 euros; Gartentisch, bought in 2022 for 495 euros. The receipts are attached. Use the bank account
+    in my profile.'
+  profile:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 25.09.2003
+    geburtsort: Erfurt
+    familienstand: verheiratet
+    staatsangehoerigkeit: deutsch
+    strasse: Alte Poststraße 133a
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    email: person470@example.org
+    iban: DE90 9572 5252 3634 3677 58
+    steuer_id: '62773577763'
+    versichertennummer: K203837293
+  expected:
+    vertragsnummer: HR-807642
+    vorname: Greta
+    nachname: Brandt
+    strasse: Alte Poststraße 133a
+    plz: '79098'
+    ort: Freiburg im Breisgau
+    schadenart: Sturm oder Hagel
+    schadendatum: 01.12.2027
+    polizei: Nein
+    ding1_name: Markise
+    ding1_jahr: '2020'
+    ding1_wert: '315'
+    ding2_name: Sonnenschirm
+    ding2_jahr: '2023'
+    ding2_wert: '720'
+    ding3_name: Gartentisch
+    ding3_jahr: '2022'
+    ding3_wert: '495'
+    beleg: rechnungen.pdf
+    iban: DE90957252523634367758
+- id: hausrat_13
+  portal: hausrat
+  difficulty: easy
+  language: de
+  seed: 931
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-792764. Art: Einbruchdiebstahl, Tag:
+    25. Mai 2027. Die Polizei weiß Bescheid, Aktenzeichen 1512-21025-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Laptop, gekauft 2023, Kaufpreis 345 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    das Konto aus meinem Profil.'
+  profile:
+    vorname: Oksana
+    nachname: Kowalenko
+    geburtsdatum: 16.01.1978
+    geburtsort: Lwiw
+    familienstand: verheiratet
+    staatsangehoerigkeit: ukrainisch
+    strasse: Lessingstraße 29
+    plz: '99084'
+    ort: Erfurt
+    email: person486@example.org
+    iban: DE90 9390 9080 1771 3493 55
+    steuer_id: '14701897055'
+    versichertennummer: P981776048
+  expected:
+    vertragsnummer: HR-792764
+    vorname: Oksana
+    nachname: Kowalenko
+    strasse: Lessingstraße 29
+    plz: '99084'
+    ort: Erfurt
+    schadenart: Einbruchdiebstahl
+    schadendatum: 25.05.2027
+    polizei: Ja
+    aktenzeichen: 1512-21025-27
+    ding1_name: Laptop
+    ding1_jahr: '2023'
+    ding1_wert: '345'
+    beleg: rechnungen.pdf
+    iban: DE90939090801771349355
+- id: hausrat_14
+  portal: hausrat
+  difficulty: medium
+  language: en
+  seed: 796
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-951069. It was a burglary on 25 June 2027.
+    I told the police, reference 2916-17073-27. Enter these items in this order, under their German names:
+    Tablet, bought in 2024 for 180 euros; Kamera, bought in 2019 for 75 euros. The receipts are attached.
+    Use the bank account in my profile.'
+  profile:
+    vorname: Priya
+    nachname: Nair
+    geburtsdatum: 28.07.1975
+    geburtsort: Pune
+    familienstand: verwitwet
+    staatsangehoerigkeit: indisch
+    strasse: Fichtenweg 16a
+    plz: '30159'
+    ort: Hannover
+    email: person757@example.org
+    iban: DE55 9204 0109 3862 8325 93
+    steuer_id: '98154755349'
+    versichertennummer: P924991936
+  expected:
+    vertragsnummer: HR-951069
+    vorname: Priya
+    nachname: Nair
+    strasse: Fichtenweg 16a
+    plz: '30159'
+    ort: Hannover
+    schadenart: Einbruchdiebstahl
+    schadendatum: 25.06.2027
+    polizei: Ja
+    aktenzeichen: 2916-17073-27
+    ding1_name: Tablet
+    ding1_jahr: '2024'
+    ding1_wert: '180'
+    ding2_name: Kamera
+    ding2_jahr: '2019'
+    ding2_wert: '75'
+    beleg: rechnungen.pdf
+    iban: DE55920401093862832593
+- id: hausrat_15
+  portal: hausrat
+  difficulty: hard
+  language: de
+  seed: 805
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-334192. Art: Feuer, Tag: 12.06.2027.
+    Die Polizei war nicht beteiligt. Trage diese Gegenstände in dieser Reihenfolge ein: Regal, gekauft
+    2019, Kaufpreis 360 Euro; Fernseher, gekauft 2016, Kaufpreis 1.050 Euro, bezahlt in 2 gleichen Raten
+    von je 525 Euro; Sessel, gekauft 2022, Kaufpreis 135 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    nicht das Konto aus dem Profil, sondern mein neues: DE06 9132 2823 2707 2119 81.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 17.02.2000
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Kirchgasse 1
+    plz: '18055'
+    ort: Rostock
+    email: person980@example.org
+    iban: DE50 9172 8576 9944 3901 12
+    steuer_id: '89862383781'
+    versichertennummer: E638042330
+  expected:
+    vertragsnummer: HR-334192
+    vorname: Giulia
+    nachname: De Luca
+    strasse: Kirchgasse 1
+    plz: '18055'
+    ort: Rostock
+    schadenart: Feuer
+    schadendatum: 12.06.2027
+    polizei: Nein
+    ding1_name: Regal
+    ding1_jahr: '2019'
+    ding1_wert: '360'
+    ding2_name: Fernseher
+    ding2_jahr: '2016'
+    ding2_wert: '1050'
+    ding3_name: Sessel
+    ding3_jahr: '2022'
+    ding3_wert: '135'
+    beleg: rechnungen.pdf
+    iban: DE06913228232707211981
+- id: hausrat_16
+  portal: hausrat
+  difficulty: easy
+  language: en
+  seed: 938
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-643019. It was a burglary on 14 June 2027.
+    I told the police, reference 5214-27098-27. Enter these items in this order, under their German names:
+    Laptop, bought in 2021 for 540 euros. The receipts are attached. Use the bank account in my profile.'
+  profile:
+    vorname: Inês
+    nachname: Carvalho
+    geburtsdatum: 14.08.1982
+    geburtsort: Porto
+    familienstand: ledig
+    staatsangehoerigkeit: portugiesisch
+    strasse: Schillerstraße 107
+    plz: 04109
+    ort: Leipzig
+    email: person930@example.org
+    iban: DE59 9822 5054 4574 9125 61
+    steuer_id: '92188718483'
+    versichertennummer: B779998894
+  expected:
+    vertragsnummer: HR-643019
+    vorname: Inês
+    nachname: Carvalho
+    strasse: Schillerstraße 107
+    plz: 04109
+    ort: Leipzig
+    schadenart: Einbruchdiebstahl
+    schadendatum: 14.06.2027
+    polizei: Ja
+    aktenzeichen: 5214-27098-27
+    ding1_name: Laptop
+    ding1_jahr: '2021'
+    ding1_wert: '540'
+    beleg: rechnungen.pdf
+    iban: DE59982250544574912561
+- id: hausrat_17
+  portal: hausrat
+  difficulty: medium
+  language: de
+  seed: 758
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-973036. Art: Leitungswasser, Tag:
+    28. November 2027. Die Polizei war nicht beteiligt. Trage diese Gegenstände in dieser Reihenfolge
+    ein: Teppich, gekauft 2025, Kaufpreis 450 Euro; Drucker, gekauft 2026, Kaufpreis 585 Euro. Die Rechnungen
+    liegen als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 14.12.2001
+    geburtsort: Bologna
+    familienstand: geschieden
+    staatsangehoerigkeit: italienisch
+    strasse: Ahornweg 94
+    plz: '48143'
+    ort: Münster
+    email: person204@example.org
+    iban: DE41 9457 1120 1457 9877 04
+    steuer_id: '53631430496'
+    versichertennummer: V199750127
+  expected:
+    vertragsnummer: HR-973036
+    vorname: Giulia
+    nachname: De Luca
+    strasse: Ahornweg 94
+    plz: '48143'
+    ort: Münster
+    schadenart: Leitungswasser
+    schadendatum: 28.11.2027
+    polizei: Nein
+    ding1_name: Teppich
+    ding1_jahr: '2025'
+    ding1_wert: '450'
+    ding2_name: Drucker
+    ding2_jahr: '2026'
+    ding2_wert: '585'
+    beleg: rechnungen.pdf
+    iban: DE41945711201457987704
+- id: hausrat_18
+  portal: hausrat
+  difficulty: hard
+  language: en
+  seed: 640
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-506224. It was a burst water pipe on 4
+    May 2027. The police were not involved. Enter these items in this order, under their German names:
+    Kommode, bought in 2015 for 315 euros; Teppich, bought in 2024 for 780 euros, paid in 2 equal parts
+    of 390 euros; Drucker, bought in 2022 for 570 euros. The receipts are attached. The address in my
+    profile is out of date. I now live at Am Mühlbach 119a, 90402 Nürnberg. Do not use the account in
+    my profile but my new one: DE18 9155 0804 3155 0437 26.'
+  profile:
+    vorname: Greta
+    nachname: Brandt
+    geburtsdatum: 08.02.1971
+    geburtsort: Erfurt
+    familienstand: ledig
+    staatsangehoerigkeit: deutsch
+    strasse: Unter den Ulmen 113
+    plz: '99084'
+    ort: Erfurt
+    email: person594@example.org
+    iban: DE83 9676 7146 7768 9454 91
+    steuer_id: '88725202701'
+    versichertennummer: R910091785
+  expected:
+    vertragsnummer: HR-506224
+    vorname: Greta
+    nachname: Brandt
+    strasse: Am Mühlbach 119a
+    plz: '90402'
+    ort: Nürnberg
+    schadenart: Leitungswasser
+    schadendatum: 04.05.2027
+    polizei: Nein
+    ding1_name: Kommode
+    ding1_jahr: '2015'
+    ding1_wert: '315'
+    ding2_name: Teppich
+    ding2_jahr: '2024'
+    ding2_wert: '780'
+    ding3_name: Drucker
+    ding3_jahr: '2022'
+    ding3_wert: '570'
+    beleg: rechnungen.pdf
+    iban: DE18915508043155043726
+- id: hausrat_19
+  portal: hausrat
+  difficulty: easy
+  language: de
+  seed: 626
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-738962. Art: Fahrraddiebstahl, Tag:
+    02.11.2027. Die Polizei weiß Bescheid, Aktenzeichen 5558-67774-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Fahrrad, gekauft 2023, Kaufpreis 525 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    das Konto aus meinem Profil.'
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 08.11.1995
+    geburtsort: Lyon
+    familienstand: verheiratet
+    staatsangehoerigkeit: französisch
+    strasse: Fichtenweg 13
+    plz: '24103'
+    ort: Kiel
+    email: person135@example.org
+    iban: DE39 9828 1152 8557 3681 85
+    steuer_id: '52690989474'
+    versichertennummer: C400878505
+  expected:
+    vertragsnummer: HR-738962
+    vorname: Chloé
+    nachname: Dubois
+    strasse: Fichtenweg 13
+    plz: '24103'
+    ort: Kiel
+    schadenart: Fahrraddiebstahl
+    schadendatum: 02.11.2027
+    polizei: Ja
+    aktenzeichen: 5558-67774-27
+    ding1_name: Fahrrad
+    ding1_jahr: '2023'
+    ding1_wert: '525'
+    beleg: rechnungen.pdf
+    iban: DE39982811528557368185
+- id: hausrat_20
+  portal: hausrat
+  difficulty: medium
+  language: en
+  seed: 685
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-504835. It was a burst water pipe on 15
+    June 2027. The police were not involved. Enter these items in this order, under their German names:
+    Teppich, bought in 2013 for 120 euros; Sofa, bought in 2023 for 585 euros. The receipts are attached.
+    Use the bank account in my profile.'
+  profile:
+    vorname: Inês
+    nachname: Carvalho
+    geburtsdatum: 13.02.2003
+    geburtsort: Porto
+    familienstand: verheiratet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Bahnhofstraße 34
+    plz: '48143'
+    ort: Münster
+    email: person202@example.org
+    iban: DE12 9129 2150 3031 2305 38
+    steuer_id: '94772530276'
+    versichertennummer: E167790825
+  expected:
+    vertragsnummer: HR-504835
+    vorname: Inês
+    nachname: Carvalho
+    strasse: Bahnhofstraße 34
+    plz: '48143'
+    ort: Münster
+    schadenart: Leitungswasser
+    schadendatum: 15.06.2027
+    polizei: Nein
+    ding1_name: Teppich
+    ding1_jahr: '2013'
+    ding1_wert: '120'
+    ding2_name: Sofa
+    ding2_jahr: '2023'
+    ding2_wert: '585'
+    beleg: rechnungen.pdf
+    iban: DE12912921503031230538
+- id: hausrat_21
+  portal: hausrat
+  difficulty: hard
+  language: de
+  seed: 671
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-012174. Art: Feuer, Tag: 26. Mai 2027.
+    Die Polizei war nicht beteiligt. Trage diese Gegenstände in dieser Reihenfolge ein: Fernseher, gekauft
+    2019, Kaufpreis 360 Euro; Sessel, gekauft 2020, Kaufpreis 900 Euro, bezahlt in 4 gleichen Raten von
+    je 225 Euro; Vorhang, gekauft 2018, Kaufpreis 390 Euro. Die Rechnungen liegen als Datei bei. Die Adresse
+    im Profil ist veraltet, ich wohne jetzt hier: Kirchgasse 95a, 55116 Mainz. Nimm das Konto aus meinem
+    Profil.'
+  profile:
+    vorname: Chloé
+    nachname: Dubois
+    geburtsdatum: 28.01.2000
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Fichtenweg 121
+    plz: 04109
+    ort: Leipzig
+    email: person684@example.org
+    iban: DE57 9864 0478 1342 7556 77
+    steuer_id: '56778670335'
+    versichertennummer: B129273800
+  expected:
+    vertragsnummer: HR-012174
+    vorname: Chloé
+    nachname: Dubois
+    strasse: Kirchgasse 95a
+    plz: '55116'
+    ort: Mainz
+    schadenart: Feuer
+    schadendatum: 26.05.2027
+    polizei: Nein
+    ding1_name: Fernseher
+    ding1_jahr: '2019'
+    ding1_wert: '360'
+    ding2_name: Sessel
+    ding2_jahr: '2020'
+    ding2_wert: '900'
+    ding3_name: Vorhang
+    ding3_jahr: '2018'
+    ding3_wert: '390'
+    beleg: rechnungen.pdf
+    iban: DE57986404781342755677
+- id: hausrat_22
+  portal: hausrat
+  difficulty: easy
+  language: en
+  seed: 899
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-626285. It was a burglary on 26 November
+    2027. I told the police, reference 6300-02693-27. Enter these items in this order, under their German
+    names: Armbanduhr, bought in 2016 for 255 euros. The receipts are attached. Use the bank account in
+    my profile.'
+  profile:
+    vorname: Chloé
+    nachname: Lefèvre
+    geburtsdatum: 13.12.1990
+    geburtsort: Lyon
+    familienstand: geschieden
+    staatsangehoerigkeit: französisch
+    strasse: Mozartstraße 16
+    plz: 04109
+    ort: Leipzig
+    email: person315@example.org
+    iban: DE13 9284 1560 2093 1931 21
+    steuer_id: '86994339732'
+    versichertennummer: U218804563
+  expected:
+    vertragsnummer: HR-626285
+    vorname: Chloé
+    nachname: Lefèvre
+    strasse: Mozartstraße 16
+    plz: 04109
+    ort: Leipzig
+    schadenart: Einbruchdiebstahl
+    schadendatum: 26.11.2027
+    polizei: Ja
+    aktenzeichen: 6300-02693-27
+    ding1_name: Armbanduhr
+    ding1_jahr: '2016'
+    ding1_wert: '255'
+    beleg: rechnungen.pdf
+    iban: DE13928415602093193121
+- id: hausrat_23
+  portal: hausrat
+  difficulty: medium
+  language: de
+  seed: 606
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-302015. Art: Einbruchdiebstahl, Tag:
+    25.09.2027. Die Polizei weiß Bescheid, Aktenzeichen 9073-35055-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Armbanduhr, gekauft 2020, Kaufpreis 405 Euro; Laptop, gekauft 2014, Kaufpreis 225
+    Euro. Die Rechnungen liegen als Datei bei. Nimm das Konto aus meinem Profil.'
+  profile:
+    vorname: Rémi
+    nachname: Lefèvre
+    geburtsdatum: 16.09.1980
+    geburtsort: Lyon
+    familienstand: ledig
+    staatsangehoerigkeit: französisch
+    strasse: Schillerstraße 57a
+    plz: 04109
+    ort: Leipzig
+    email: person323@example.org
+    iban: DE65 9255 2703 2812 8695 67
+    steuer_id: '86945633786'
+    versichertennummer: G510432402
+  expected:
+    vertragsnummer: HR-302015
+    vorname: Rémi
+    nachname: Lefèvre
+    strasse: Schillerstraße 57a
+    plz: 04109
+    ort: Leipzig
+    schadenart: Einbruchdiebstahl
+    schadendatum: 25.09.2027
+    polizei: Ja
+    aktenzeichen: 9073-35055-27
+    ding1_name: Armbanduhr
+    ding1_jahr: '2020'
+    ding1_wert: '405'
+    ding2_name: Laptop
+    ding2_jahr: '2014'
+    ding2_wert: '225'
+    beleg: rechnungen.pdf
+    iban: DE65925527032812869567
+- id: hausrat_24
+  portal: hausrat
+  difficulty: hard
+  language: en
+  seed: 458
+  files:
+  - rechnungen.pdf
+  goal: 'Report a claim to my household insurance, contract HR-597411. It was a storm on 18 February 2027.
+    The police were not involved. Enter these items in this order, under their German names: Markise,
+    bought in 2018 for 480 euros; Sonnenschirm, bought in 2025 for 1,260 euros, paid in 3 equal parts
+    of 420 euros; Gartentisch, bought in 2014 for 510 euros. The receipts are attached. The address in
+    my profile is out of date. I now live at Fichtenweg 97, 99084 Erfurt. Do not use the account in my
+    profile but my new one: DE69 9561 5762 3116 8540 64.'
+  profile:
+    vorname: João
+    nachname: Magalhães
+    geburtsdatum: 11.10.1999
+    geburtsort: Porto
+    familienstand: verwitwet
+    staatsangehoerigkeit: portugiesisch
+    strasse: Kirchgasse 62a
+    plz: '18055'
+    ort: Rostock
+    email: person839@example.org
+    iban: DE90 9717 7836 7223 8850 06
+    steuer_id: '44603616779'
+    versichertennummer: F879220928
+  expected:
+    vertragsnummer: HR-597411
+    vorname: João
+    nachname: Magalhães
+    strasse: Fichtenweg 97
+    plz: '99084'
+    ort: Erfurt
+    schadenart: Sturm oder Hagel
+    schadendatum: 18.02.2027
+    polizei: Nein
+    ding1_name: Markise
+    ding1_jahr: '2018'
+    ding1_wert: '480'
+    ding2_name: Sonnenschirm
+    ding2_jahr: '2025'
+    ding2_wert: '1260'
+    ding3_name: Gartentisch
+    ding3_jahr: '2014'
+    ding3_wert: '510'
+    beleg: rechnungen.pdf
+    iban: DE69956157623116854064
+- id: hausrat_25
+  portal: hausrat
+  difficulty: easy
+  language: de
+  seed: 308
+  one_page: true
+  files:
+  - rechnungen.pdf
+  goal: 'Melde meiner Hausratversicherung einen Schaden, Vertrag HR-336956. Art: Einbruchdiebstahl, Tag:
+    01.01.2027. Die Polizei weiß Bescheid, Aktenzeichen 4577-36697-27. Trage diese Gegenstände in dieser
+    Reihenfolge ein: Laptop, gekauft 2020, Kaufpreis 480 Euro. Die Rechnungen liegen als Datei bei. Nimm
+    das Konto aus meinem Profil.'
+  profile:
+    vorname: Giulia
+    nachname: De Luca
+    geburtsdatum: 26.05.1989
+    geburtsort: Bologna
+    familienstand: ledig
+    staatsangehoerigkeit: italienisch
+    strasse: Gartenstraße 70a
+    plz: '24103'
+    ort: Kiel
+    email: person673@example.org
+    iban: DE38 9524 4879 9072 9021 92
+    steuer_id: '83724836974'
+    versichertennummer: G847006074
+  expected:
+    vertragsnummer: HR-336956
+    vorname: Giulia
+    nachname: De Luca
+    strasse: Gartenstraße 70a
+    plz: '24103'
+    ort: Kiel
+    schadenart: Einbruchdiebstahl
+    schadendatum: 01.01.2027
+    polizei: Ja
+    aktenzeichen: 4577-36697-27
+    ding1_name: Laptop
+    ding1_jahr: '2020'
+    ding1_wert: '480'
+    beleg: rechnungen.pdf
+    iban: DE38952448799072902192

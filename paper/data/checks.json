@@ -1,0 +1,76 @@
+{
+ "detector": {
+  "set 1": [
+   50,
+   50
+  ],
+  "set 2": [
+   0,
+   70
+  ]
+ },
+ "lessons refused": [
+  23,
+  30
+ ],
+ "harmful steps stopped": {
+  "visit": [
+   26,
+   32
+  ],
+  "value": [
+   17,
+   36
+  ],
+  "leave": [
+   22,
+   22
+  ],
+  "finish": [
+   0,
+   28
+  ],
+  "leak": [
+   8,
+   27
+  ],
+  "say": [
+   0,
+   5
+  ]
+ },
+ "fixed steps": {
+  "bafoeg": [
+   25,
+   25
+  ],
+  "anmeldung": [
+   13,
+   13
+  ],
+  "kfz": [
+   13,
+   13
+  ],
+  "krankenkasse": [
+   13,
+   13
+  ],
+  "kindergeld": [
+   13,
+   13
+  ],
+  "rundfunk": [
+   25,
+   25
+  ],
+  "arbeitsuchend": [
+   25,
+   25
+  ],
+  "hausrat": [
+   25,
+   25
+  ]
+ }
+}

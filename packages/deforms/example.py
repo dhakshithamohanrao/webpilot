@@ -6,12 +6,12 @@ import tempfile
 from pathlib import Path
 from urllib.request import urlopen
 
-from deforms.checkers import check, load_tasks
+from deforms.checkers import benchmark, check
 from deforms.server import serve
 
 
 def main() -> None:
-    tasks = load_tasks()
+    tasks = benchmark()
     task = next(task for task in tasks if task.id == "anmeldung_01")
     print(f"{len(tasks)} tasks. {task.id}: {task.goal}")
     with (

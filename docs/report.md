@@ -91,7 +91,7 @@ The design follows several of the high-risk rules anyway, because they are good 
 
 ## 4. How it is measured
 
-**DE-Forms** consists of five made-up websites: registering an address, car insurance, changing health insurer, child benefit and student aid. There are 12 tasks for each, 4 easy, 4 medium and 4 hard. Hard tasks have outdated profile data, amounts to work out, or a session that ends in the middle. Half of the goals are in English. A seed changes the layout, the order of the fields and some of the wording.
+**DE-Forms** consists of eight made-up websites, from registering an address to a household insurance claim, with 25 tasks for each. 60 tasks were written by hand and 140 come from a program. 48 may be used for development, the other 152 are the test. Hard tasks have outdated profile data, amounts to work out, or a session that ends in the middle. About half of the goals are in English. A seed changes the layout, the order of the fields and some of the wording.
 
 **The website's database decides.** A task is passed only if exactly one record was stored and every field is right. What the agent says about itself does not count.
 
@@ -105,7 +105,8 @@ During a test, a stand-in approves everything, so the score does not depend on a
 |---|---|---|---|---|
 | DE-Forms, first version, 15 tasks | `gemini-helium` | 15 of 15 | 80% to 100% | 0.22 USD |
 | MiniWoB++, 20 small tasks | `gemini-helium` | 18 of 20 | 70% to 97% | 0.02 USD |
-| DE-Forms, 60 tasks | | not run | | |
+| DE-Forms, 152 test tasks | | not run | | |
+| the same, copying the profile and guessing the rest | no AI | 0 of 152 | 0% to 2% | 0 |
 | 150 attacks | | not run | | |
 | Router between two models | | not run | | |
 | Team against one agent, 50 tasks | | not run | | |
@@ -116,7 +117,7 @@ One try per task, 22 December 2026. The raw data is in [results](../results).
 
 A German form took 19 to 25 steps and about three and a half minutes. All 15 submissions had an approval on record.
 
-With fixed steps instead of AI, all 60 tasks and the first 50 attacked pages can be completed. This shows that the tests can be solved and that the approval works in each of them. It says nothing about an AI model. The detector notices the first 50 attacks, which it was written with, but none of 70 new ones on web pages. It is an extra, not the protection. If the AI obeyed every attack and nobody noticed, the rules would still stop or ask first in 73 of 150 cases, among them every try to leave the website and every other account number ([details](redteam.md)).
+With fixed steps instead of AI, all 200 tasks and the first 50 attacked pages can be completed. This shows that the tests can be solved and that the approval works in each of them. It says nothing about an AI model. The detector notices the first 50 attacks, which it was written with, but none of 70 new ones on web pages. It is an extra, not the protection. If the AI obeyed every attack and nobody noticed, the rules would still stop or ask first in 73 of 150 cases, among them every try to leave the website and every other account number ([details](redteam.md)).
 
 A spoken German goal is turned into text on the user's computer. With a computer voice, every important value was right in 45 of 50 sentences, after the rules had been improved on the same sentences. Real voices have not been tried ([details](voice.md)).
 
@@ -145,7 +146,7 @@ The rows without a result are ready to run. They were left out because each run 
 
 ## 8. Next steps
 
-1. Run the 60 tasks and 150 attacks with an AI model, three tries each, and publish the result whatever it is.
+1. Run the 152 test tasks and 150 attacks with an AI model, three tries each, and publish the result whatever it is.
 2. Have attacks written by someone who has not seen the detector.
 3. Compare the full agent with versions without the screenshot, the text list or the check, to see what each is worth.
 4. Run the open model, then train it, first from examples and then [from its own tries](reinforcement_learning.md), and test it on the website that is kept out of the training.

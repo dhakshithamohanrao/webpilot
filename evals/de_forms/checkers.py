@@ -16,6 +16,11 @@ TASK_FOLDER = Path(__file__).parent / "tasks"
 UPLOAD_FOLDER = Path(__file__).parent / "uploads"
 DOCUMENT_TASK_FOLDER = Path(__file__).parent / "document_tasks"
 DOCUMENT_FOLDER = Path(__file__).parent / "documents"
+TASKS_V2 = Path(__file__).parent / "tasks_v2.yaml"
+"""The 140 tasks that version 2 adds to the first 60. Frozen."""
+DEVELOPMENT = ("anmeldung", "kfz_quote", "krankenkasse", "kindergeld")
+"""Their first 48 tasks may be used for training and tuning. All other 152 are the test."""
+Split = Literal["all", "development", "test"]
 
 
 class Task(BaseModel):
@@ -62,6 +67,18 @@ class CheckResult(BaseModel):
 def load_tasks(folder: Path = TASK_FOLDER) -> list[Task]:
     paths = sorted(folder.glob("*.yaml"))
     return [Task.model_validate(yaml.safe_load(p.read_text(encoding="utf-8"))) for p in paths]
+
+
+def benchmark(split: Split = "all") -> list[Task]:
+    """Version 2: 200 tasks on eight websites."""
+    first = load_tasks()
+    ready = [task for task in first if task.portal in DEVELOPMENT]
+    if split == "development":
+        return ready
+    data = yaml.safe_load(TASKS_V2.read_text(encoding="utf-8"))
+    test = [task for task in first if task.portal not in DEVELOPMENT]
+    test += [Task.model_validate(task) for task in data]
+    return test if split == "test" else ready + test
 
 
 def missing_values(expected: dict[str, str], page_text: str) -> list[str]:

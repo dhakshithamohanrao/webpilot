@@ -1,0 +1,8 @@
+{
+  "agent": "Copy the profile, guess the rest",
+  "model": "no AI",
+  "date": "2026-12-28",
+  "link": "https://github.com/dhakshithamohanrao/webpilot/blob/main/evals/de_forms/baseline.py",
+  "note": "Does not read the goal. Shows what the forms give away for free",
+  "forms": "no_ai.jsonl"
+}

@@ -13,6 +13,7 @@ from evals.de_forms.portals import PORTALS
 from evals.de_forms.server import SESSION_SECONDS, Look, Records, create_app
 
 TASKS = load_tasks()
+OLD = {task.portal for task in TASKS}
 
 
 def submit(client: FlaskClient, task: Task) -> str:
@@ -35,9 +36,9 @@ def submit(client: FlaskClient, task: Task) -> str:
 
 
 def test_the_sixty_tasks_are_balanced() -> None:
-    assert Counter(task.portal for task in TASKS) == dict.fromkeys(PORTALS, 12)
+    assert Counter(task.portal for task in TASKS) == dict.fromkeys(OLD, 12)
     assert Counter((t.portal, t.difficulty) for t in TASKS) == {
-        (portal, level): 4 for portal in PORTALS for level in ("easy", "medium", "hard")
+        (portal, level): 4 for portal in OLD for level in ("easy", "medium", "hard")
     }
     assert Counter(task.language for task in TASKS) == {"de": 30, "en": 30}
     assert len({task.id for task in TASKS}) == len({task.goal for task in TASKS}) == 60

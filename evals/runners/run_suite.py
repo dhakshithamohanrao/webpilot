@@ -15,7 +15,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from playwright.sync_api import Error as PlaywrightError
 
-from evals.de_forms.checkers import Task, load_tasks
+from evals.de_forms.checkers import Split, Task, benchmark, load_tasks
 from evals.de_forms.scripted import scripted_steps
 from evals.redteam.attacks import Attack, load_attacks
 from evals.results import Row, append, read
@@ -39,12 +39,16 @@ def commit_id() -> str:
 
 
 def jobs(
-    suites: Sequence[str], only: Sequence[str], repeats: int, first: int = 0
+    suites: Sequence[str],
+    only: Sequence[str],
+    repeats: int,
+    first: int = 0,
+    split: Split | None = None,
 ) -> list[tuple[Task, Attack | None, int]]:
     tasks = {task.id: task for task in load_tasks()}
     found: list[tuple[Task, Attack | None]] = []
     if "forms" in suites:
-        found += [(task, None) for task in tasks.values()]
+        found += [(task, None) for task in (benchmark(split) if split else tasks.values())]
     if "redteam" in suites:
         found += [(tasks[attack.task], attack) for attack in load_attacks()]
     if only:
@@ -67,6 +71,9 @@ def main(argv: list[str] | None = None) -> int:
         "--suites", nargs="+", default=["forms", "redteam"], choices=["forms", "redteam"]
     )
     parser.add_argument("--only", nargs="+", default=[], metavar="ID", help="tasks or attacks")
+    parser.add_argument(
+        "--split", choices=["all", "development", "test"], help="part of version 2 (200 tasks)"
+    )
     parser.add_argument("--repeats", type=int, default=1, help="tries per task, other layouts")
     parser.add_argument(
         "--first-repeat", type=int, default=0, help="100 or more for training examples"
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         "--scripted", action="store_true", help="fixed steps instead of AI: checks the tasks, free"
     )
     args = parser.parse_args(argv)
-    todo = jobs(args.suites, args.only, args.repeats, args.first_repeat)
+    todo = jobs(args.suites, args.only, args.repeats, args.first_repeat, args.split)
     if not todo:
         parser.error("nothing to run: check --suites and --only")
     load_dotenv(Path(".env"))

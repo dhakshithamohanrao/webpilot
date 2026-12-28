@@ -116,6 +116,27 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv build --wheel packages/deforms --out-dir dist
       - run: uv run --no-project --with dist/deforms-*.whl python packages/deforms/example.py
+      - name: All test tasks with the simplest agent
+        timeout-minutes: 30
+        run: |
+          uv venv .fresh && uv pip install --python .fresh dist/deforms-*.whl
+          .fresh/bin/python -m deforms.run --out /tmp/no_ai.jsonl -- .fresh/bin/python -m deforms.baseline
+          test "$(wc -l < /tmp/no_ai.jsonl)" = 152
+
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends latexmk lmodern texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra
+      - run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+        working-directory: paper
+      - run: "! grep -E 'undefined|multiply defined' paper/main.log"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: paper
+          path: paper/main.pdf
 
   secrets:
     runs-on: ubuntu-latest

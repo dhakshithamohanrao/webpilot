@@ -25,7 +25,7 @@ What the agents write to each other is saved in `messages.jsonl` in the folder o
 
 ## 30 tasks with letters
 
-In [document_tasks](../evals/de_forms/document_tasks) the goal leaves out values that are only in a [letter](../evals/de_forms/documents): six letters for each of the five practice websites. Of each six, two have lines such as "Baujahr: 2019", one has a table, one is running text and two are crooked, grey scans. All contain values that are not needed. Fixed steps solve all 30, so they can be solved.
+In [document_tasks](../evals/de_forms/document_tasks) the goal leaves out values that are only in a [letter](../evals/de_forms/documents): six letters for each of the first five practice websites. Of each six, two have lines such as "Baujahr: 2019", one has a table, one is running text and two are crooked, grey scans. All contain values that are not needed. Fixed steps solve all 30, so they can be solved.
 
 A simple reader without AI finds all 44 needed values in the ten letters with lines, and none in the others (0 of 88). That is what the AI model has to add.
 

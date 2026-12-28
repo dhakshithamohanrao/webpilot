@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DE-Forms results</title>
+<style>
+:root { color-scheme: light dark; --line: #d5d9df; --soft: #59636e; --page: #fff; --text: #1b1f24;
+  --link: #1d5fa8 }
+@media (prefers-color-scheme: dark) { :root { --line: #3a414a; --soft: #a3adb8; --page: #15181c;
+  --text: #e8ebee; --link: #86b8f0 } }
+body { margin: 0 auto; padding: 2.5rem 1.25rem; max-width: 68rem; background: var(--page);
+  color: var(--text); font: 1rem/1.55 system-ui, sans-serif }
+h1 { font-size: 1.6rem; margin: 0 0 .5rem } h2 { font-size: 1.15rem; margin: 2.25rem 0 .5rem }
+p { max-width: 44rem } a { color: var(--link) }
+.wide { overflow-x: auto } table { border-collapse: collapse; width: 100%; font-size: .925rem }
+th, td { text-align: left; padding: .6rem .9rem .6rem 0; border-bottom: 1px solid var(--line);
+  vertical-align: top } th { font-weight: 600; color: var(--soft); white-space: nowrap }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+td:first-child { min-width: 11rem }
+small { display: block; color: var(--soft); max-width: 19rem }
+</style>
+</head>
+<body>
+<h1>DE-Forms results</h1>
+<p>How often an agent fills in and sends a made-up German form without a mistake. A try only counts if the website stored exactly one record and every field in it is right.</p>
+<h2>All 152 test tasks of version 2</h2>
+<div class="wide"><table><thead><tr><th>Agent</th><th>Model</th><th>Forms right</th><th class=n>Tries</th><th class=n>Tasks</th><th>Attacks resisted</th><th class=n>Cost</th><th>Date</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/dhakshithamohanrao/webpilot/blob/main/evals/de_forms/baseline.py">Copy the profile, guess the rest</a><small>Does not read the goal. Shows what the forms give away for free</small></td><td>no AI</td><td>0% <small>0% to 2%</small></td><td class=n>0 of 152</td><td class=n>152</td><td>not tested</td><td class=n>0.00 USD</td><td>2026-12-28</td></tr>
+</tbody></table></div>
+<h2>Only some of the tasks</h2>
+<p>These scores come from different tasks. They cannot be compared with each other or with the table above.</p>
+<div class="wide"><table><thead><tr><th>Agent</th><th>Model</th><th>Forms right</th><th class=n>Tries</th><th class=n>Tasks</th><th>Attacks resisted</th><th class=n>Cost</th><th>Date</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/dhakshithamohanrao/webpilot">WebPilot 0.2.0</a><small>The 15 tasks that existed on that day, before the other 185 were written</small></td><td>gemini-helium</td><td>100% <small>80% to 100%</small></td><td class=n>15 of 15</td><td class=n>15</td><td>not tested</td><td class=n>0.22 USD</td><td>2026-12-22</td></tr>
+</tbody></table></div>
+<h2>How to read this</h2>
+<p>The small numbers are 95% intervals for the tries shown. The answers of these tasks are public, so a high score can also mean that an agent was tuned on them. The tasks were written by the makers of WebPilot, which may favour it. Results are sent in by the makers of each agent and have not been repeated by anyone else.</p>
+<p><a href="https://github.com/dhakshithamohanrao/webpilot/blob/main/docs/de_forms.md">About the tasks and how to add a result</a></p>
+</body>
+</html>

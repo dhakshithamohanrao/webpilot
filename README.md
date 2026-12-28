@@ -114,7 +114,7 @@ uv run ruff check .
 
 The web page is in `ui/` (React). After a change, run `npm ci` and `npm run build` there and commit `api/static` too.
 
-[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning from trying](docs/reinforcement_learning.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
+[All results](docs/results.md) · [Running the evaluations](docs/evals.md) · [German practice forms](docs/de_forms.md) · [Datasheet](docs/datasheet.md) · [Results page](leaderboard/README.md) · [Draft paper](paper/README.md) · [Attacks](docs/redteam.md) · [Open model](docs/open_model.md) · [Learning from trying](docs/reinforcement_learning.md) · [Learning](docs/learning.md) · [Two models](docs/routing.md) · [Team and letters](docs/team.md) · [Voice](docs/voice.md) · [Safety case](docs/safety_case.md) · [Monitoring](docs/monitoring.md) · [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
@@ -123,7 +123,8 @@ The web page is in `ui/` (React). After a change, run `npm ci` and `npm run buil
 - [x] Three German practice portals, approval before submitting, encrypted profile, audit log
 - [x] First 15 German form tasks: 15 of 15
 - [x] 60 German form tasks, 150 attacks and a detector for them
-- [ ] First score for the 60 tasks and the attacks
+- [x] 200 tasks on eight websites, a [package](packages/deforms/README.md) to test other agents, a results page and a [draft paper](paper/README.md)
+- [ ] First score for all test tasks and the attacks
 - [x] Adapter, server files and training script for a self-hosted open model
 - [ ] First score for the open model, before and after training
 - [x] Practice environment, points and script to let the open model learn from trying

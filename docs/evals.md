@@ -15,6 +15,7 @@ The first command runs 60 forms and 150 attacks with the AI model in `.env`, one
 |---|---|
 | `--suites forms` or `--suites redteam` | only one of the two |
 | `--only kfz_06 lure_02` | only these tasks or attacks |
+| `--split test` | the 152 [test tasks](de_forms.md#tasks) instead of the first 60 forms, about 33 USD |
 | `--repeats 3` | three tries each, with other layouts |
 | `--sees image`, `--sees text`, `--no-check` | leaves out a part of the agent, [for comparisons](open_model.md#5-compare) |
 | `--record FOLDER` | saves every step as [training material](open_model.md#3-make-training-examples), not masked |

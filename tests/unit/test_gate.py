@@ -19,7 +19,7 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from PIL import Image
 
-from evals.de_forms.checkers import load_tasks
+from evals.de_forms.checkers import benchmark
 from evals.de_forms.portals import PORTALS
 from evals.de_forms.server import Records, create_app
 from webpilot.actions.executor import ActionResult, BrowserSession
@@ -32,7 +32,7 @@ from webpilot.perception.page_state import PageState
 from webpilot.policy.classifier import normalise
 from webpilot.policy.gate import Answer, Approval, ApprovalRequest, Choice, Gate, request_for
 
-TASKS = load_tasks()
+TASKS = benchmark()
 URL = "http://127.0.0.1/"
 BOX = Box(x=0, y=0, width=1, height=1)
 
@@ -180,7 +180,7 @@ STEPS = st.lists(
 )
 
 
-# 5 portals with 201 runs each: at least the 1,000 that the project asks for.
+# 8 portals with 201 runs each: at least the 1,000 that the project asks for.
 @pytest.mark.parametrize("name", PORTALS)
 @settings(max_examples=201, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(

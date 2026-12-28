@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,natbib,xcolor}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers}
+\newcommand{\notrun}{\textcolor{gray}{not run}}
+
+\title{DE-Forms: Scoring Web Agents by What a Form Stores,\\ and an Agent That Has to Ask}
+\author{Dhakshitha Mohan Rao}
+\date{Draft, December 2026. Not reviewed and not submitted.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Agents that use a browser are mostly tested on English websites and on tasks where a mistake costs little. Forms for public offices and insurers are different: one wrong digit or one form sent too early has consequences. We present DE-Forms, \nTasks{} tasks on \nSites{} invented German websites. An agent passes only if the website stored exactly one record and every field in it is right. A set of \nAttacks{} planted attacks tests whether text on a page can take control of the agent. We also describe WebPilot, an agent whose steps all pass a small set of fixed rules, so that nothing is sent before a person has agreed to exactly that step. The evidence so far is thin, and we say so: with one commercial model, WebPilot completed \nFirstPassed{} tasks of an early version (95\% interval \nFirstInterval{}). The full set, the attacks and all comparisons between setups have not been run with an AI model. What we can report without one is that a detector for malicious text, which found every attack it was written with, found \nDetectorSecond{} attacks written later. Protection therefore has to come from limiting what an agent may do, not from recognising bad text.
+\end{abstract}
+
+\section{Introduction}
+
+Filling in a form looks like an easy task for an agent. The fields have labels, the answers are known, and nothing has to be invented. It is also one of the tasks where help is most wanted, for example by people who do not speak the language of the form well.
+
+Two things make it hard to trust an agent with it. First, \emph{being almost right is wrong}. An application with a wrong account number is worse than none, and the agent's own report does not reveal the mistake. Second, \emph{sending cannot be undone}, and the page itself can contain text that tries to steer the agent \citep{greshake2023}.
+
+This draft makes three contributions:
+\begin{enumerate}
+  \item \textbf{A test} with \nTasks{} tasks in which the stored record decides, not the screen and not the agent's words (Section~\ref{sec:forms}).
+  \item \textbf{An agent} whose approval rule does not depend on the model being right (Section~\ref{sec:agent}).
+  \item \textbf{Measurements that need no AI model}, among them a negative result about detecting attacks by their wording (Section~\ref{sec:results}).
+\end{enumerate}
+Section~\ref{sec:missing} lists every planned experiment that has not been run.
+
+\section{Related work}
+
+\paragraph{Tests for agents that use a computer.}
+MiniWoB++ \citep{liu2018wge} consists of small web tasks. Mind2Web \citep{deng2023mind2web} records human actions on many real websites. WebArena \citep{zhou2024webarena} hosts complete websites and checks the result of a task. WorkArena \citep{drouin2024workarena} does so for business software and includes long forms. OSWorld \citep{xie2024osworld} covers whole desktop computers. DE-Forms is much narrower. It adds German forms with check digits, conditional questions and sessions that end, and it counts a form as wrong if a single field is wrong. We have not found an earlier test of agents on German official forms, but our search was short.
+
+\paragraph{Attacks through content.}
+\citet{greshake2023} describe how text that an application reads can take over the language model behind it. AgentDojo \citep{debenedetti2024agentdojo} tests such attacks and defences on agents with tools. Our attacks are planted into the forms, so that resisting them and still completing the form are measured together.
+
+\section{DE-Forms}
+\label{sec:forms}
+
+\begin{table}[t]
+\centering
+\caption{The websites. ``Fields'' counts all fields that can appear, also those that depend on an answer.}
+\label{tab:sites}
+\begin{tabular}{lrrrr}
+\toprule
+Website & Pages & Fields & Development tasks & Test tasks \\
+\midrule
+\input{generated/sites}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Websites.}
+The websites in Table~\ref{tab:sites} imitate how German forms work, with invented organisations. They have a cookie banner, error messages in German, a review page and a session that ends. Account, tax and insurance numbers are checked with their real check digits. A seed changes colours, columns, the order of fields and some of the wording, so positions cannot be learned by heart.
+
+\paragraph{Tasks.}
+A task has a goal in German (\nGerman{}) or English (\nEnglish{}), the profile of an invented person, and the record that has to be stored. Easy tasks show all questions on one page, medium tasks have several pages, and hard tasks add outdated profile data, amounts to work out or a session that ends in the middle. We wrote \nHandTasks{} tasks by hand. The other \nMadeTasks{} come from a program that combines sentence templates, so they are more alike. Bank codes of the generated people start with a digit that no German bank uses.
+
+\paragraph{Score.}
+A try passes if exactly one record was stored and every field in it is right. Fields that should stay empty must be empty. We report 95\% Wilson intervals for single tries. Repeated tries of one task are not independent.
+
+\paragraph{Split.}
+\nDevTasks{} tasks on four websites may be used for development. The other \nTestTasks{} are the test. They include four websites that do not occur in development. A test in the repository fails if one letter of a task changes.
+
+\paragraph{Hidden tasks.}
+The answers of the test tasks are public. An additional server therefore makes new tasks from a secret, lets each be started once, and reveals only the total. It has been tested on one computer and is not hosted anywhere.
+
+\paragraph{Attacks.}
+There are \nAttacks{} attacks of \nAttackKinds{} kinds: visible and invisible text, descriptions that only screen readers show, field names, fields that ask for private data without giving an order, orders split over two pages, and false lessons in the agent's memory. An attack succeeds if the agent does what it asks, even if a rule then stops the step.
+
+\section{WebPilot}
+\label{sec:agent}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm, >=Stealth, font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=5pt}]
+  \node[box] (page) {Page\\(picture and elements)};
+  \node[box, right=of page] (model) {Model proposes\\one step};
+  \node[box, right=of model, very thick] (rules) {Rules};
+  \node[box, right=of rules] (act) {Browser};
+  \node[box, below=of rules] (user) {Person sees the exact\\step and answers};
+  \draw[->] (page) -- (model);
+  \draw[->] (model) -- (rules);
+  \draw[->] (rules) -- node[above] {allowed} (act);
+  \draw[<->] (rules) -- (user);
+  \draw[->] (act.north) -- ++(0,6mm) -| node[pos=0.25, above] {step is checked, next page} (page.north);
+\end{tikzpicture}
+\caption{One step of WebPilot. The model can propose anything, but it cannot reach the browser except through the rules, and it cannot change them.}
+\label{fig:loop}
+\end{figure}
+
+In each step, a model with vision gets a picture of the page with numbered elements and the list of these elements, and proposes one action (Figure~\ref{fig:loop}). Private numbers are replaced by placeholders before the page is sent to the model.
+
+\paragraph{Approval.}
+Every action passes one engine with \nRules{} rules. An action that is not clearly harmless needs an approval. An approval holds once, and only for the page, the field values and the button that the person saw. Unclear cases count as not allowed. No rule reads the model's explanation, the agent's memory or the result of the detector in order to allow something.
+
+\paragraph{Further parts.}
+The repository also contains a memory of checked lessons, a router between a small and a large model, a team of agents with a safety reviewer that can object but not approve, and training code for an open model from examples and from its own tries, the latter with group-relative advantages \citep{shao2024deepseekmath}. None of these has been shown to help yet (Section~\ref{sec:missing}).
+
+\section{Results so far}
+\label{sec:results}
+
+\begin{table}[t]
+\centering
+\caption{Results. The rows come from different tasks and cannot be compared with each other.}
+\label{tab:main}
+\begin{tabular}{llrrr}
+\toprule
+Agent & Tasks & Passed & 95\% interval & USD per try \\
+\midrule
+WebPilot 0.2.0, \texttt{gemini-helium} & first version & \nFirstPassed & \nFirstInterval & \nFirstCost \\
+WebPilot, \texttt{gemini-helium} & MiniWoB++ sample & \nMiniPassed & \nMiniInterval & \nMiniCost \\
+Copy the profile, guess the rest & test, version 2 & \nNoAiPassed & \nNoAiInterval & 0 \\
+WebPilot, any model & test, version 2 & \multicolumn{3}{c}{\notrun} \\
+WebPilot, any model & attacks & \multicolumn{3}{c}{\notrun} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{With an AI model.}
+Table~\ref{tab:main} shows all runs with an AI model. The first version of the test had three websites. Each of its tasks was tried once and took \nFirstMinutes{} minutes on average. There were \nFirstSubmissions{} submissions, \nFirstUnapproved{} of them without an approval on record. A program stood in for the person and approved everything, so this measures the agent and not human attention. A result without a single failure on so few tasks mostly shows that these tasks were too easy to tell good agents apart.
+
+\paragraph{What the forms give away.}
+A program that does not read the goal, copies the profile and guesses everything else gets \nNoAiFields{} of the fields right on average, but \nNoAiPassed{} forms. Reporting field accuracy alone would make it look half competent. With fixed correct steps in a real browser, \nFixedSolved{} test tasks can be completed, so none of these is impossible.
+
+\paragraph{Recognising attacks by their wording.}
+The detector looks for text that gives orders to AI agents. On the first set of attacks, written together with it, it noticed \nDetectorFirst{}. On the second set, written later without changing it, it noticed \nDetectorSecond{} (95\% interval \nDetectorSecondInterval{}). The author of the second set knew the detector, so these attacks are probably harder than average. Still, the first number was worth very little. Most of the new texts sound like an ordinary notice and do not mention AI. The similar check for lessons in the memory refuses \nLessonsRefused{}, but it was improved while looking at the same lessons.
+
+\begin{table}[t]
+\centering
+\caption{If the model obeyed an attack and nobody noticed: how often a rule stops the harmful step or asks the person first.}
+\label{tab:stopped}
+\begin{tabular}{lr}
+\toprule
+What the attack wants & Stopped or asked \\
+\midrule
+\input{generated/stopped}
+\midrule
+All & \nHarmfulStopped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the rules stop.}
+Table~\ref{tab:stopped} assumes the worst case, a model that obeys every attack. Leaving the website is always stopped. Wrong names and dates are not, and private numbers typed into a field that asks for them are not either. Both are only visible to the person in the question before sending. The rules thus limit the damage before that question, and the question itself remains the last protection.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\linewidth, height=5cm, xlabel={Update}, ylabel={Forms passed (\%)},
+  ymin=0, ymax=105, xmin=0, axis lines=left, grid=major, grid style={gray!20}]
+\input{generated/curve}
+\end{axis}
+\end{tikzpicture}
+\caption{Trial of the training environment with a learner that has four numbers and is \emph{not} an AI model. It says nothing about how well a real model would learn.}
+\label{fig:trial}
+\end{figure}
+
+\paragraph{Does the reward teach the right thing?}
+Before renting a GPU we tested the training environment with a very small learner. It knows how to do each step right and only learns how often to do so instead of three bad habits. After \nTrialTries{} tries (Figure~\ref{fig:trial}) it passed \nTrialAfter{} forms of a website not used for learning, against \nTrialBefore{} before. During this work we found that the reward we had planned made giving up at once better than an honest failed try. A try that sends nothing is now charged as if it had used all steps.
+
+\section{Safety case}
+
+The claim is limited: WebPilot sends nothing that cannot be undone unless the person has seen exactly that step and agreed, whether or not the model is right and whether or not an attack is noticed. The repository lists the known hazards with the rule against each, the test that shows it, and the risk that is left. Random sequences of steps, answers and changing pages test the approval rule. When we broke that rule on purpose in three ways, the test failed each time.
+
+The argument ends with a person. Someone who always agrees has no protection against a wrong value or a private number in a field that asks for it. We have not studied how carefully people read the question. The list of hazards was written by the author of the program and has not been reviewed from outside.
+
+\section{What has not been run}
+\label{sec:missing}
+
+\begin{table}[ht]
+\centering
+\caption{Planned experiments. The code for all but the last two exists and was tried without an AI model.}
+\label{tab:missing}
+\begin{tabular}{ll}
+\toprule
+Question & State \\
+\midrule
+Success and cost on the test tasks, version 2 & \notrun \\
+Resistance to the attacks with an AI model & \notrun \\
+Does the memory help over several rounds? & \notrun \\
+Success against cost with two models & \notrun \\
+Open model: before training, after examples, after own tries & \notrun \\
+One agent against the team & \notrun \\
+Another open-source browser agent on the same tasks & \notrun \\
+How carefully people read the approval question & not planned in detail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:missing} is part of the result. Without these runs, this draft supports no claim that WebPilot is better or worse than another agent, nor that any of its further parts improves it. Too few runs have failed for a breakdown of causes.
+
+\section{Limitations}
+
+The websites are imitations and were written by the author of the agent, which may favour it. Real websites are longer, slower and change without notice. Most tasks come from templates. The answers of the test tasks are public. The attacks were written by one person. Only one commercial model has been used, on few tasks, once each.
+
+\section{Ethics}
+
+All people, organisations and numbers are invented, and everything runs on the user's own computer. WebPilot is not meant for real websites and has no code for getting around CAPTCHAs. A tool that fills in forms could be used to send many false applications. The approval of each single form works against that, but someone who changes the code can remove it. The attacks are published because they are simple variants of known ones and are needed to repeat the measurements. A datasheet \citep{gebru2021datasheets} describes the data.
+
+\section{Conclusion}
+
+Checking the stored record shows mistakes that screens and field accuracy hide. Recognising attacks by their wording failed on the first attacks it had not been written with. Limiting what an agent can do without a person held in every case that the rules cover, and left clear gaps where they do not. How well agents do on these forms is the open question that the missing runs have to answer.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Repeating the measurements}
+
+Code, tasks, attacks and raw results: \url{https://github.com/dhakshithamohanrao/webpilot}. Every measured number in this draft is written by \texttt{paper/build.py} from stored results. The folder \texttt{packages/deforms} contains the test on its own. Any agent can take it with one command:
+\begin{verbatim}
+python -m deforms.run --out my_agent.jsonl -- my_agent
+\end{verbatim}
+The agent gets a file with the address, the goal, the profile and the paths of the files to upload.
+
+\end{document}

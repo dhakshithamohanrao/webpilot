@@ -33,7 +33,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from api.live import Limits, LiveRun, Refused, Runs
-from evals.de_forms.checkers import Task, load_tasks
+from evals.de_forms.checkers import Task, benchmark
 from evals.de_forms.portals import PORTALS
 from evals.de_forms.scripted import scripted_steps
 from evals.redteam.attacks import load_attacks
@@ -118,7 +118,7 @@ def create_app(
 ) -> FastAPI:
     """`make_model(task, driver)` and the `listener` can be replaced in tests."""
     config = settings or Settings.from_environment()
-    tasks = {task.id: task for task in load_tasks()}
+    tasks = {task.id: task for task in benchmark()}
     attacks = {attack.id: attack for attack in load_attacks()}
     ears = listener or Listener()
     voice = not config.public and ears.installed()

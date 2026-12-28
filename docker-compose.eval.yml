@@ -1,4 +1,4 @@
-# The practice portals, for a look by hand: http://localhost:5001 to 5005.
+# The practice portals, for a look by hand: http://localhost:5001 to 5008.
 # The evaluation starts its own copies and does not need this file.
 x-portal: &portal
   build: { context: ., dockerfile: docker/Dockerfile.portals }
@@ -24,3 +24,15 @@ services:
     <<: *portal
     command: ["bafoeg", "--seed", "${SEED:-1}"]
     ports: ["127.0.0.1:5005:5000"]
+  rundfunk:
+    <<: *portal
+    command: ["rundfunk", "--seed", "${SEED:-1}"]
+    ports: ["127.0.0.1:5006:5000"]
+  arbeitsuchend:
+    <<: *portal
+    command: ["arbeitsuchend", "--seed", "${SEED:-1}"]
+    ports: ["127.0.0.1:5007:5000"]
+  hausrat:
+    <<: *portal
+    command: ["hausrat", "--seed", "${SEED:-1}"]
+    ports: ["127.0.0.1:5008:5000"]

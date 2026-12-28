@@ -2,6 +2,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.10.0] - 2026-12-28
+
+### Added
+
+- Three more practice websites: moving house with the broadcasting fee, registering as a job seeker, and a household insurance claim. There are now 200 tasks, 152 of them frozen as the test. Not run with an AI model yet.
+- The package `deforms` 2.0.0rc1 lets any program take the test with one command. It is not on PyPI.
+- A server for tasks with hidden answers. It is not online.
+- A results page made from raw result files, and a program without AI for comparison (0 of 152).
+- A draft paper in which every measured number comes from stored results, and a datasheet.
+
 ## [0.9.0] - 2026-12-28
 
 ### Added

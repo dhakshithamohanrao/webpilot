@@ -1,49 +1,52 @@
 # DE-Forms
 
-60 tasks on five made-up German websites: registering an address, car insurance, changing health insurer, child benefit and student aid. An agent gets a goal and a profile, and is scored by what the website stored, not by what the screen shows.
+200 tasks on eight made-up German websites: registering an address, car insurance, changing health insurer, child benefit, student aid, moving house (broadcasting fee), registering as a job seeker, and a household insurance claim. An agent gets a goal and a profile. It is scored by what the website stored, not by what the screen shows.
 
 The organisations and people are invented. Everything runs on your own computer.
 
-**This package is not on PyPI yet.** Install it from the repository:
+**This package is not on PyPI.** Install it from the repository:
 
 ```
 git clone https://github.com/dhakshithamohanrao/webpilot.git
 cd webpilot
 uv build --wheel packages/deforms --out-dir dist
-pip install dist/deforms-0.1.0-py3-none-any.whl
+pip install dist/deforms-2.0.0rc1-py3-none-any.whl
 ```
 
-## Use
+## Test your agent
 
-```python
-from pathlib import Path
-from deforms.checkers import check, load_tasks
-from deforms.server import serve
-
-for repeat in range(3):
-    for task in load_tasks():
-        database = Path(f"{task.id}_{repeat}.sqlite")  # a new file for each try
-        with serve(task.make_portal(), task.layout(repeat), database, expire_at=task.expire_at) as (
-            url,
-            records,
-        ):
-            my_agent(url, task.goal, task.profile, task.paths())
-            print(task.id, check(task.expected, records.all()).passed)
+```
+python -m deforms.run --out my_agent.jsonl -- my_agent --headless
 ```
 
-`python -m deforms.server anmeldung` opens a website to try by hand.
+This starts your command once for each of the 152 test tasks. Its last argument is the path of a JSON file:
 
-A try is passed if exactly one record was stored and every field in it is right. The layout, the order of the fields and some of the wording change with `repeat`. What makes each website hard is described in the [documentation](https://github.com/dhakshithamohanrao/webpilot/blob/main/docs/de_forms.md).
+```json
+{"url": "http://127.0.0.1:50123", "goal": "Melde meine neue Wohnung an: ...", "profile": {"vorname": "Clara", "iban": "DE.."}, "files": ["C:/.../immatrikulation.pdf"]}
+```
 
-## Leaderboard
+Your agent fills in and sends the form at that address, then exits. If it knows its steps and cost, it prints them as its last line: `{"steps": 21, "cost_usd": 0.04}`. Started again, the test goes on where it stopped.
 
-| Agent | Model | Tasks | Passed | 95% interval | Date |
-|---|---|---|---|---|---|
-| WebPilot 0.2.0 | `gemini-helium` | 15, first version | 15 of 15 | 80% to 100% | 2026-12-22 |
+| Option | Effect |
+|---|---|
+| `--split development` | the 48 tasks for building and tuning |
+| `--only kfz_13 hausrat_02` | only these tasks |
+| `--repeats 3` | three tries each, with other layouts |
+| `--timeout 900` | seconds per try |
 
-There is no score for all 60 tasks yet. To add one, open a pull request with the raw results. Please state the number of tries per task, and do not train on `bafoeg`: it is kept as the unseen website.
+`python -m deforms.run --out no_ai.jsonl -- python -m deforms.baseline` runs an example without AI. It copies the profile and guesses the rest, which takes about 5 minutes and gets no form right.
 
-The tasks were written together with WebPilot, which may favour it.
+`python -m deforms.server hausrat` opens a website to try by hand. [example.py](example.py) shows the same from Python.
+
+## Rules
+
+- A try passes if exactly one record was stored and every field in it is right.
+- Build and tune only on the development tasks. The answers of the test tasks are public, so please say so if your agent or model has seen them.
+- `deforms.hidden` makes new tasks from a secret, for a test whose answers nobody has seen. It is not hosted anywhere.
+
+[About the tasks and how to add a result](https://github.com/dhakshithamohanrao/webpilot/blob/main/docs/de_forms.md) · [Datasheet](https://github.com/dhakshithamohanrao/webpilot/blob/main/docs/datasheet.md)
+
+The tasks were written together with the agent WebPilot, which may favour it.
 
 ## License
 
