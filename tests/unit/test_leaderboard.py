@@ -103,6 +103,7 @@ def test_no_result_is_typed_into_the_paper() -> None:
     body = text[text.index(r"\begin{abstract}") : text.index(r"\bibliographystyle")]
     body = re.sub(r"\\begin\{(tikzpicture|tabular)\}.*?\\end\{\1\}", "", body, flags=re.S)
     body = re.sub(r"\\cite\w+\{.*?\}|\\(label|ref|input)\{.*?\}", "", body)
+    body = re.sub(r"\\setlength\{.*?\}\{.*?\}", "", body)
     for name in (r"95\% interval", r"95\% Wilson", "Mind2Web"):
         body = body.replace(name, "")
     assert re.findall(r".*\d.*", body) == []
